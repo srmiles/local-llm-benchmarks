@@ -8,7 +8,7 @@ All numbers below are measured on the same physical hardware. Unless a row says 
 
 | | Image | Notes |
 |---|---|---|
-| **Production** (promoted and verified 2026-11-05) | `llama.cpp:sycl-f16-5851a8e50-patched-dc0403520` (reports `b12123-dc0403520`) | five llama.cpp slots: llm.local `:8002` `:8004` `:8006`, llm2.local `:8004` `:8009`. **`:8011` Nemotron moved to `llama.cpp:sycl-f16-e339c7d31-clean` (unpatched, reports `b0-unknown`) on 2026-12-05: +32 % drafted decode (#73), on trial; rollback is the `5851a8e50` image.** Carries upstream [#31356](https://github.com/ggml-org/llama.cpp/pull/31356): **Gemma 4 E2B prefill 2.0–2.4×** ([A/B + promotion](models/tested/2026-11-05-5851a8e50-gemma4-graph-opt.md)) |
+| **Production** (promoted and verified 2026-11-05) | `llama.cpp:sycl-f16-5851a8e50-patched-dc0403520` (reports `b12123-dc0403520`) | four llama.cpp slots: llm.local `:8002` `:8004`, llm2.local `:8004` `:8009`. **`:8011` Nemotron moved to `llama.cpp:sycl-f16-e339c7d31-clean` (unpatched, reports `b0-unknown`) on 2026-12-05: +32 % drafted decode (#73), on trial; `:8006` E2B followed after the A/B (#75). Rollback is the `5851a8e50` image.** Carries upstream [#31356](https://github.com/ggml-org/llama.cpp/pull/31356): **Gemma 4 E2B prefill 2.0–2.4×** ([A/B + promotion](models/tested/2026-11-05-5851a8e50-gemma4-graph-opt.md)) |
 | **Rollback** | `llama.cpp:sycl-f16-9d1878a43-patched-def76ec9a` (`:8002`: `9ae73e68f-patched-3bd0de68e`) | `IMAGE=<tag> ./<launcher>`; the line is commented in each launcher |
 
 Build lineage, rebase notes and every past cutover: [`docs/updates.md`](docs/updates.md) · per-release tables: [`docs/build-history.md`](docs/build-history.md) · local `ggml-sycl` patches: [`configs/patches/`](configs/patches/README.md).
@@ -39,7 +39,7 @@ Card 1 carries four co-resident services (~20.5 GiB); card 2 runs Nemotron alone
 
 ## Latest
 
-- **2026-12-05** — **A/B of `e339c7d31-clean` vs prod:** Nemotron +31 % confirmed, E2B +7 % passes, Ornith ambiguous (MTP acceptance swing), **Gemma 4 26B regresses badly** (prefill −89 %). No further promotion yet (#75).
+- **2026-12-05** — **A/B of `e339c7d31-clean` vs prod:** Nemotron +31 % confirmed, E2B +7 % passes, Ornith ambiguous (MTP acceptance swing), **Gemma 4 26B regresses badly** (prefill −89 %). **`:8006` E2B promoted** after the A/B; Ornith, embed and llm2 stay on prod (#75).
 - **2026-12-05** — **Qwen4-35B-A3B** (35B/3B + 20B n-gram table kept in RAM) runs fully on GPU at UD-Q3_K_XL: **69.9 tok/s with MTP at 64K** (128K + MTP OOMs), 55.3 undrafted, vs Nemotron + MTP 130.8 on the same image (#74). **`:8011` Nemotron promoted to `e339c7d31-clean`** (#73).
 - **2026-12-05** — **Clean master `e339c7d31` runs Nemotron + MTP at 130.8 tok/s vs 98.9 on the prod image (+32 %), same window** (#73). Not promoted. **MiniCPM5-15B-A2.5B + DSpark** reaches 128.6 on that binary: parity with Nemotron in 7 GiB less VRAM, 30 % faster undrafted. Quality untested (#72).
 - **2026-11-22** — **Clover-35B-A3B** is fully on GPU, 70.3 tok/s undrafted (tg128 73.0 vs Nemotron 74.3 on the same binary), with no MTP head, so it does not displace Nemotron + MTP (#71). **Xing4.0-29B-A4B** is about 24 tok/s with prefill collapsing to 138 @12K, and **card 2 had a CCS reset** in its decode runs (#70).

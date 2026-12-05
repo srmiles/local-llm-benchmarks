@@ -15,6 +15,9 @@ Snapshot of the build notes as they stood in the README on 2026-10-24. Per-relea
 ## Updates
 
 
+- **2026-12-05** — **`:8006` E2B (categorise-c1) promoted to `llama.cpp:sycl-f16-e339c7d31-clean`** at 02:29 UTC via `promote-slot.sh` (log `/data/llm/launch/promote-e339c7d31-8006.log`). Health 200, `b0-unknown`. A real categorise request returned `**Repair**` at 70 / 104 tok/s. Rollback: `IMAGE=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ./start-llamacpp-sycl-categorise-card1.sh`.
+  - **llm2.local (192.168.1.252) was unreachable** at the time (no ping, SSH timeout), so the `categorise.srmiles.com` pool served 502 on about half of requests: its `:8009` member is down. This was not caused by the promotion; llm2 was not touched.
+  - Still on prod: `:8002` Ornith (ambiguous), `:8004` embed (no harness test), llm2 slots (B580 not benched).
 - **2026-12-05** — **[A/B before any further promotion](../models/tested/2026-12-05-e339c7d31-ab.md): `e339c7d31-clean` vs prod `5851a8e50-patched`, 4 models × 2 rounds, card 2, 00:41–01:22 UTC, 0 CCS resets.**
   - Nemotron +31 % (confirmed) and E2B +7 % both pass.
   - Ornith is ambiguous on MTP acceptance.
