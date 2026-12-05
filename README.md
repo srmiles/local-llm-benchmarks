@@ -16,23 +16,77 @@ Prefill and decode are single-stream tok/s from the repo harness (`bench-candida
 
 ### llm.local: 2× Arc Pro B60 24 GB
 
-| Model | Prefill t/s (2K · 12K) | Decode t/s | llama.cpp build |
-|---|---|---|---|
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" width="56" align="center"> [Nemotron 3.5 Lightning 30B-A3B](models/tested/nemotron-3.5-lightning-30b-a3b.md) Q4_0 + MTP · `:8011` | 1,857 · 2,049 | **130.6** | `e339c7d31` clean (reports `b0-unknown`) |
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68661bce022667cf9c7534fb/dwzGCqj9B7NGaJRO-NjjP.png" width="56" align="center"> [Ornith 1.5 9B](models/production/ornith-1.5-9b.md) Q4_K_M + MTP · `:8002` | 2,123 · 2,209 | 112.4 | `5851a8e50` patched (`b12123-dc0403520`) |
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="56" align="center"> [Gemma 4 E2B](models/production/gemma-4-e2b-categorise.md) QAT Q4_0 + MTP · `:8006` | 10,426 · 11,404 | 266.7 | `e339c7d31` clean (reports `b0-unknown`) |
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="56" align="center"> [EmbeddingGemma 300M](models/production/embeddinggemma-300m.md) QAT Q8_0 · `:8004` | 23,208 @ 1.8K ¹ | n/a (embedding) | `5851a8e50` patched (`b12123-dc0403520`) |
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" width="56" align="center"> [bge-reranker-v2-m3](models/production/bge-reranker-v2-m3.md) fp16 · `:8008` | 109 ms / 25 pairs ¹ | n/a (rerank) | not llama.cpp: TEI `xpu-ipex-nomemleak` |
+<table>
+<tr>
+<td align="center" valign="top" width="33%">
+<img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" width="96"><br>
+<b><a href="models/tested/nemotron-3.5-lightning-30b-a3b.md">Nemotron 3.5 Lightning 30B-A3B</a></b><br><sub>Q4_0 + MTP · :8011</sub><br><br>
+Prefill <b>1,857 / 2,049 t/s</b><br>
+Decode <b>130.6 t/s</b><br>
+<sub>llama.cpp <code>e339c7d31</code> clean</sub>
+</td>
+<td align="center" valign="top" width="33%">
+<img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68661bce022667cf9c7534fb/dwzGCqj9B7NGaJRO-NjjP.png" width="96"><br>
+<b><a href="models/production/ornith-1.5-9b.md">Ornith 1.5 9B</a></b><br><sub>Q4_K_M + MTP · :8002</sub><br><br>
+Prefill <b>2,123 / 2,209 t/s</b><br>
+Decode <b>112.4 t/s</b><br>
+<sub>llama.cpp <code>b12123-dc0403520</code></sub>
+</td>
+<td align="center" valign="top" width="33%">
+<img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="96"><br>
+<b><a href="models/production/gemma-4-e2b-categorise.md">Gemma 4 E2B</a></b><br><sub>QAT Q4_0 + MTP · :8006</sub><br><br>
+Prefill <b>10,426 / 11,404 t/s</b><br>
+Decode <b>266.7 t/s</b><br>
+<sub>llama.cpp <code>e339c7d31</code> clean</sub>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%">
+<img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="96"><br>
+<b><a href="models/production/embeddinggemma-300m.md">EmbeddingGemma 300M</a></b><br><sub>QAT Q8_0 · :8004</sub><br><br>
+Prefill <b>23,208 t/s @ 1.8K ¹</b><br>
+Decode <b>n/a (embedding)</b><br>
+<sub>llama.cpp <code>b12123-dc0403520</code></sub>
+</td>
+<td align="center" valign="top" width="33%">
+<img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" width="96"><br>
+<b><a href="models/production/bge-reranker-v2-m3.md">bge-reranker-v2-m3</a></b><br><sub>fp16 · :8008</sub><br><br>
+Prefill <b>109 ms / 25 pairs ¹</b><br>
+Decode <b>n/a (rerank)</b><br>
+<sub>llama.cpp n/a · TEI xpu-ipex</sub>
+</td>
+</tr>
+</table>
 
-LLM rows: mean of the two rounds of the [2026-12-05 A/B](models/tested/2026-12-05-e339c7d31-ab.md), run on the card-2 bench slot.
+Prefill is at 2K / 12K tokens. LLM cards: mean of the two rounds of the [2026-12-05 A/B](models/tested/2026-12-05-e339c7d31-ab.md), run on the card-2 bench slot.
 
 ### llm2.local: Arc B580 12 GB
 
-| Model | Prefill t/s | Decode t/s | llama.cpp build |
-|---|---|---|---|
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="56" align="center"> [Gemma 4 E2B](models/production/gemma-4-e2b-categorise.md) QAT Q4_0 + MTP · `:8009` | not measured on this build | ~240 ² | `5851a8e50` patched (`b12123-dc0403520`) |
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="56" align="center"> [EmbeddingGemma 300M](models/production/embeddinggemma-300m.md) QAT Q8_0 · `:8004` | not measured on this build | n/a (embedding) | `5851a8e50` patched (`b12123-dc0403520`) |
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" width="56" align="center"> [bge-reranker-v2-m3](models/production/bge-reranker-v2-m3.md) fp16 · `:8008` | not measured on this build | n/a (rerank) | not llama.cpp: TEI |
+<table>
+<tr>
+<td align="center" valign="top" width="33%">
+<img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="96"><br>
+<b><a href="models/production/gemma-4-e2b-categorise.md">Gemma 4 E2B</a></b><br><sub>QAT Q4_0 + MTP · :8009</sub><br><br>
+Prefill <b>not measured</b><br>
+Decode <b>~240 t/s ²</b><br>
+<sub>llama.cpp <code>b12123-dc0403520</code></sub>
+</td>
+<td align="center" valign="top" width="33%">
+<img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="96"><br>
+<b><a href="models/production/embeddinggemma-300m.md">EmbeddingGemma 300M</a></b><br><sub>QAT Q8_0 · :8004</sub><br><br>
+Prefill <b>not measured</b><br>
+Decode <b>n/a (embedding)</b><br>
+<sub>llama.cpp <code>b12123-dc0403520</code></sub>
+</td>
+<td align="center" valign="top" width="33%">
+<img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" width="96"><br>
+<b><a href="models/production/bge-reranker-v2-m3.md">bge-reranker-v2-m3</a></b><br><sub>fp16 · :8008</sub><br><br>
+Prefill <b>not measured</b><br>
+Decode <b>n/a (rerank)</b><br>
+<sub>llama.cpp n/a · TEI</sub>
+</td>
+</tr>
+</table>
 
 ¹ From the embedding / rerank tables below, measured on an earlier build.
 ² The steady-state rate of the promotion check on 2026-11-05 ([details](models/tested/2026-11-05-5851a8e50-gemma4-graph-opt.md)), not a harness run. llm2.local was unreachable on 2026-12-05, so its build could not be re-read live.
