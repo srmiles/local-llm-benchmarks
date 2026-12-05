@@ -39,6 +39,7 @@ Card 1 carries four co-resident services (~20.5 GiB); card 2 runs Nemotron alone
 
 ## Latest
 
+- **2026-12-05** — **A/B of `e339c7d31-clean` vs prod:** Nemotron +31 % confirmed, E2B +7 % passes, Ornith ambiguous (MTP acceptance swing), **Gemma 4 26B regresses badly** (prefill −89 %). No further promotion yet (#75).
 - **2026-12-05** — **Qwen4-35B-A3B** (35B/3B + 20B n-gram table kept in RAM) runs fully on GPU at UD-Q3_K_XL: **69.9 tok/s with MTP at 64K** (128K + MTP OOMs), 55.3 undrafted, vs Nemotron + MTP 130.8 on the same image (#74). **`:8011` Nemotron promoted to `e339c7d31-clean`** (#73).
 - **2026-12-05** — **Clean master `e339c7d31` runs Nemotron + MTP at 130.8 tok/s vs 98.9 on the prod image (+32 %), same window** (#73). Not promoted. **MiniCPM5-15B-A2.5B + DSpark** reaches 128.6 on that binary: parity with Nemotron in 7 GiB less VRAM, 30 % faster undrafted. Quality untested (#72).
 - **2026-11-22** — **Clover-35B-A3B** is fully on GPU, 70.3 tok/s undrafted (tg128 73.0 vs Nemotron 74.3 on the same binary), with no MTP head, so it does not displace Nemotron + MTP (#71). **Xing4.0-29B-A4B** is about 24 tok/s with prefill collapsing to 138 @12K, and **card 2 had a CCS reset** in its decode runs (#70).

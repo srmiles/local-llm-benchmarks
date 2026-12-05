@@ -1,0 +1,791 @@
+== 2026-12-05T00:41:28Z stopping llamacpp-nemotron ==
+llamacpp-nemotron
+card2 empty (dev 1, 415 MiB)
+=== [prod] ornith-1.5-9b : llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ===
+llamacpp-bench (ornith-1.5-9b) starting on :8020 card2 image=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520
+  },
+  "ts": "2026-12-05T00:41:29Z",
+  "load_seconds": 20.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 1381.0,
+      "tps_median": 1452.1
+    },
+    "2000": {
+      "n": 1805,
+      "tps_mean": 2085.1,
+      "tps_median": 2138.3
+    },
+    "5000": {
+      "n": 4475,
+      "tps_mean": 2153.8,
+      "tps_median": 2183.3
+    },
+    "12000": {
+      "n": 10696,
+      "tps_mean": 2225.8,
+      "tps_median": 2231.4
+    }
+  },
+  "decode": {
+    "mean": 113.04,
+    "median": 111.8,
+    "min": 77.39,
+    "max": 126.65,
+    "stdev": 12.98,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1700.0,
+    "draft_tokens": 5081.0,
+    "accepted": 4277.0,
+    "acceptance_pct": 84.2,
+    "accepted_per_draft": 2.52
+  },
+  "peak_vram_mib": 11920.2,
+  "peak_vram_gib": 11.64
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r1/ornith-1.5-9b-prod.json
+=== [prod] done ===
+card2 empty (dev 1, 415 MiB)
+=== [clean] ornith-1.5-9b : llama.cpp:sycl-f16-e339c7d31-clean ===
+llamacpp-bench (ornith-1.5-9b) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+  },
+  "ts": "2026-12-05T00:43:41Z",
+  "load_seconds": 10.0,
+  "prefill": {
+    "500": {
+      "n": 475,
+      "tps_mean": 1668.1,
+      "tps_median": 1732.1
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 2466.5,
+      "tps_median": 2504.4
+    },
+    "5000": {
+      "n": 4474,
+      "tps_mean": 2538.7,
+      "tps_median": 2574.6
+    },
+    "12000": {
+      "n": 10692,
+      "tps_mean": 2556.3,
+      "tps_median": 2557.2
+    }
+  },
+  "decode": {
+    "mean": 113.32,
+    "median": 113.69,
+    "min": 74.81,
+    "max": 138.11,
+    "stdev": 19.74,
+    "n": 19
+  },
+  "spec": {
+    "drafts": 1791.0,
+    "draft_tokens": 5361.0,
+    "accepted": 3885.0,
+    "acceptance_pct": 72.5,
+    "accepted_per_draft": 2.17
+  },
+  "peak_vram_mib": 12188.6,
+  "peak_vram_gib": 11.9
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r1/ornith-1.5-9b-clean.json
+=== [clean] done ===
+card2 empty (dev 1, 415 MiB)
+=== [prod] gemma-4-E2B : llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ===
+llamacpp-bench (gemma-4-E2B) starting on :8020 card2 image=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520
+  },
+  "ts": "2026-12-05T00:45:28Z",
+  "load_seconds": 15.0,
+  "prefill": {
+    "500": {
+      "n": 475,
+      "tps_mean": 5670.0,
+      "tps_median": 6539.9
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 8527.2,
+      "tps_median": 9915.4
+    },
+    "5000": {
+      "n": 4476,
+      "tps_mean": 9353.3,
+      "tps_median": 9918.0
+    },
+    "12000": {
+      "n": 10698,
+      "tps_mean": 10859.4,
+      "tps_median": 10882.4
+    }
+  },
+  "decode": {
+    "mean": 235.02,
+    "median": 225.15,
+    "min": 172.06,
+    "max": 278.27,
+    "stdev": 31.01,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 497.0,
+    "draft_tokens": 1486.0,
+    "accepted": 1447.0,
+    "acceptance_pct": 97.4,
+    "accepted_per_draft": 2.91
+  },
+  "peak_vram_mib": 4640.4,
+  "peak_vram_gib": 4.53
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r1/gemma-4-E2B-prod.json
+=== [prod] done ===
+card2 empty (dev 1, 415 MiB)
+=== [clean] gemma-4-E2B : llama.cpp:sycl-f16-e339c7d31-clean ===
+llamacpp-bench (gemma-4-E2B) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+  },
+  "ts": "2026-12-05T00:46:14Z",
+  "load_seconds": 10.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 5916.1,
+      "tps_median": 7251.8
+    },
+    "2000": {
+      "n": 1809,
+      "tps_mean": 9381.2,
+      "tps_median": 10481.4
+    },
+    "5000": {
+      "n": 4476,
+      "tps_mean": 9849.2,
+      "tps_median": 10577.9
+    },
+    "12000": {
+      "n": 10698,
+      "tps_mean": 11404.6,
+      "tps_median": 11387.5
+    }
+  },
+  "decode": {
+    "mean": 246.08,
+    "median": 267.08,
+    "min": 149.87,
+    "max": 277.16,
+    "stdev": 35.83,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 860.0,
+    "draft_tokens": 2569.0,
+    "accepted": 2533.0,
+    "acceptance_pct": 98.6,
+    "accepted_per_draft": 2.95
+  },
+  "peak_vram_mib": 4730.5,
+  "peak_vram_gib": 4.62
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r1/gemma-4-E2B-clean.json
+=== [clean] done ===
+card2 empty (dev 1, 415 MiB)
+=== [prod] gemma-4-26B-A4B : llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ===
+llamacpp-bench (gemma-4-26B-A4B) starting on :8020 card2 image=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520
+  },
+  "ts": "2026-12-05T00:47:53Z",
+  "load_seconds": 20.0,
+  "prefill": {
+    "500": {
+      "n": 477,
+      "tps_mean": 844.7,
+      "tps_median": 918.3
+    },
+    "2000": {
+      "n": 1809,
+      "tps_mean": 1532.0,
+      "tps_median": 1605.8
+    },
+    "5000": {
+      "n": 4476,
+      "tps_mean": 1632.3,
+      "tps_median": 1642.7
+    },
+    "12000": {
+      "n": 10697,
+      "tps_mean": 1798.6,
+      "tps_median": 1800.0
+    }
+  },
+  "decode": {
+    "mean": 77.98,
+    "median": 88.62,
+    "min": 28.97,
+    "max": 97.77,
+    "stdev": 23.27,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1056.0,
+    "draft_tokens": 5261.0,
+    "accepted": 3804.0,
+    "acceptance_pct": 72.3,
+    "accepted_per_draft": 3.6
+  },
+  "peak_vram_mib": 21621.0,
+  "peak_vram_gib": 21.11
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r1/gemma-4-26B-A4B-prod.json
+=== [prod] done ===
+card2 empty (dev 1, 415 MiB)
+=== [clean] gemma-4-26B-A4B : llama.cpp:sycl-f16-e339c7d31-clean ===
+llamacpp-bench (gemma-4-26B-A4B) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+  },
+  "ts": "2026-12-05T00:50:18Z",
+  "load_seconds": 10.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 175.2,
+      "tps_median": 175.8
+    },
+    "2000": {
+      "n": 1808,
+      "tps_mean": 184.4,
+      "tps_median": 184.2
+    },
+    "5000": {
+      "n": 4475,
+      "tps_mean": 184.6,
+      "tps_median": 185.7
+    },
+    "12000": {
+      "n": 10697,
+      "tps_mean": 184.7,
+      "tps_median": 184.6
+    }
+  },
+  "decode": {
+    "mean": 59.59,
+    "median": 66.74,
+    "min": 26.24,
+    "max": 78.02,
+    "stdev": 16.26,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1193.0,
+    "draft_tokens": 5941.0,
+    "accepted": 3995.0,
+    "acceptance_pct": 67.2,
+    "accepted_per_draft": 3.35
+  },
+  "peak_vram_mib": 15735.1,
+  "peak_vram_gib": 15.37
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r1/gemma-4-26B-A4B-clean.json
+=== [clean] done ===
+card2 empty (dev 1, 415 MiB)
+=== [prod] nemotron-3.5-lightning : llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ===
+llamacpp-bench (nemotron-3.5-lightning) starting on :8020 card2 image=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520
+  },
+  "ts": "2026-12-05T00:57:57Z",
+  "load_seconds": 20.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 804.6,
+      "tps_median": 855.2
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 1631.0,
+      "tps_median": 1664.0
+    },
+    "5000": {
+      "n": 4474,
+      "tps_mean": 1779.3,
+      "tps_median": 1793.0
+    },
+    "12000": {
+      "n": 10695,
+      "tps_mean": 1962.9,
+      "tps_median": 1963.2
+    }
+  },
+  "decode": {
+    "mean": 97.59,
+    "median": 99.33,
+    "min": 69.02,
+    "max": 99.88,
+    "stdev": 6.79,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 727.0,
+    "draft_tokens": 4992.0,
+    "accepted": 4970.0,
+    "acceptance_pct": 99.6,
+    "accepted_per_draft": 6.84
+  },
+  "peak_vram_mib": 22978.5,
+  "peak_vram_gib": 22.44
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r1/nemotron-3.5-lightning-prod.json
+=== [prod] done ===
+card2 empty (dev 1, 415 MiB)
+=== [clean] nemotron-3.5-lightning : llama.cpp:sycl-f16-e339c7d31-clean ===
+llamacpp-bench (nemotron-3.5-lightning) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+  },
+  "ts": "2026-12-05T01:00:14Z",
+  "load_seconds": 15.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 969.2,
+      "tps_median": 1026.1
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 1818.4,
+      "tps_median": 1845.7
+    },
+    "5000": {
+      "n": 4473,
+      "tps_mean": 1937.3,
+      "tps_median": 1946.4
+    },
+    "12000": {
+      "n": 10696,
+      "tps_mean": 2050.8,
+      "tps_median": 2052.8
+    }
+  },
+  "decode": {
+    "mean": 130.49,
+    "median": 130.54,
+    "min": 128.91,
+    "max": 131.27,
+    "stdev": 0.63,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 760.0,
+    "draft_tokens": 5220.0,
+    "accepted": 5220.0,
+    "acceptance_pct": 100.0,
+    "accepted_per_draft": 6.87
+  },
+  "peak_vram_mib": 23181.5,
+  "peak_vram_gib": 22.64
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r1/nemotron-3.5-lightning-clean.json
+=== [clean] done ===
+card2 empty (dev 1, 415 MiB)
+=== [clean] ornith-1.5-9b : llama.cpp:sycl-f16-e339c7d31-clean ===
+llamacpp-bench (ornith-1.5-9b) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+  },
+  "ts": "2026-12-05T01:02:09Z",
+  "load_seconds": 10.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 1677.6,
+      "tps_median": 1756.6
+    },
+    "2000": {
+      "n": 1808,
+      "tps_mean": 2459.6,
+      "tps_median": 2517.2
+    },
+    "5000": {
+      "n": 4473,
+      "tps_mean": 2549.1,
+      "tps_median": 2587.1
+    },
+    "12000": {
+      "n": 10694,
+      "tps_mean": 2564.0,
+      "tps_median": 2562.5
+    }
+  },
+  "decode": {
+    "mean": 119.58,
+    "median": 122.82,
+    "min": 84.95,
+    "max": 138.41,
+    "stdev": 16.0,
+    "n": 19
+  },
+  "spec": {
+    "drafts": 1667.0,
+    "draft_tokens": 4988.0,
+    "accepted": 4010.0,
+    "acceptance_pct": 80.4,
+    "accepted_per_draft": 2.41
+  },
+  "peak_vram_mib": 12141.1,
+  "peak_vram_gib": 11.86
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r2/ornith-1.5-9b-clean.json
+=== [clean] done ===
+card2 empty (dev 1, 415 MiB)
+=== [prod] ornith-1.5-9b : llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ===
+llamacpp-bench (ornith-1.5-9b) starting on :8020 card2 image=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520
+  },
+  "ts": "2026-12-05T01:03:53Z",
+  "load_seconds": 10.0,
+  "prefill": {
+    "500": {
+      "n": 472,
+      "tps_mean": 1347.3,
+      "tps_median": 1397.0
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 2060.6,
+      "tps_median": 2108.0
+    },
+    "5000": {
+      "n": 4473,
+      "tps_mean": 2099.5,
+      "tps_median": 2119.2
+    },
+    "12000": {
+      "n": 10694,
+      "tps_mean": 2181.6,
+      "tps_median": 2185.6
+    }
+  },
+  "decode": {
+    "mean": 109.32,
+    "median": 113.01,
+    "min": 76.01,
+    "max": 126.49,
+    "stdev": 17.13,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1774.0,
+    "draft_tokens": 5313.0,
+    "accepted": 4193.0,
+    "acceptance_pct": 78.9,
+    "accepted_per_draft": 2.36
+  },
+  "peak_vram_mib": 12009.2,
+  "peak_vram_gib": 11.73
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r2/ornith-1.5-9b-prod.json
+=== [prod] done ===
+card2 empty (dev 1, 415 MiB)
+=== [clean] gemma-4-E2B : llama.cpp:sycl-f16-e339c7d31-clean ===
+llamacpp-bench (gemma-4-E2B) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+  },
+  "ts": "2026-12-05T01:05:52Z",
+  "load_seconds": 10.0,
+  "prefill": {
+    "500": {
+      "n": 477,
+      "tps_mean": 5992.9,
+      "tps_median": 7282.4
+    },
+    "2000": {
+      "n": 1810,
+      "tps_mean": 9168.3,
+      "tps_median": 10369.7
+    },
+    "5000": {
+      "n": 4476,
+      "tps_mean": 9557.7,
+      "tps_median": 10486.2
+    },
+    "12000": {
+      "n": 10697,
+      "tps_mean": 11391.9,
+      "tps_median": 11420.3
+    }
+  },
+  "decode": {
+    "mean": 243.19,
+    "median": 266.25,
+    "min": 173.57,
+    "max": 275.33,
+    "stdev": 33.29,
+    "n": 19
+  },
+  "spec": {
+    "drafts": 779.0,
+    "draft_tokens": 2326.0,
+    "accepted": 2301.0,
+    "acceptance_pct": 98.9,
+    "accepted_per_draft": 2.95
+  },
+  "peak_vram_mib": 4830.0,
+  "peak_vram_gib": 4.72
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r2/gemma-4-E2B-clean.json
+=== [clean] done ===
+card2 empty (dev 1, 415 MiB)
+=== [prod] gemma-4-E2B : llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ===
+llamacpp-bench (gemma-4-E2B) starting on :8020 card2 image=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520
+  },
+  "ts": "2026-12-05T01:06:37Z",
+  "load_seconds": 10.0,
+  "prefill": {
+    "500": {
+      "n": 476,
+      "tps_mean": 5792.0,
+      "tps_median": 6502.1
+    },
+    "2000": {
+      "n": 1809,
+      "tps_mean": 8429.8,
+      "tps_median": 9840.4
+    },
+    "5000": {
+      "n": 4474,
+      "tps_mean": 9432.6,
+      "tps_median": 10029.8
+    },
+    "12000": {
+      "n": 10698,
+      "tps_mean": 10985.4,
+      "tps_median": 10974.8
+    }
+  },
+  "decode": {
+    "mean": 249.15,
+    "median": 272.19,
+    "min": 164.49,
+    "max": 277.1,
+    "stdev": 34.25,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 925.0,
+    "draft_tokens": 2763.0,
+    "accepted": 2743.0,
+    "acceptance_pct": 99.3,
+    "accepted_per_draft": 2.97
+  },
+  "peak_vram_mib": 4646.6,
+  "peak_vram_gib": 4.54
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r2/gemma-4-E2B-prod.json
+=== [prod] done ===
+card2 empty (dev 1, 415 MiB)
+=== [clean] gemma-4-26B-A4B : llama.cpp:sycl-f16-e339c7d31-clean ===
+llamacpp-bench (gemma-4-26B-A4B) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+  },
+  "ts": "2026-12-05T01:07:24Z",
+  "load_seconds": 15.0,
+  "prefill": {
+    "500": {
+      "n": 476,
+      "tps_mean": 176.0,
+      "tps_median": 178.6
+    },
+    "2000": {
+      "n": 1811,
+      "tps_mean": 184.1,
+      "tps_median": 186.8
+    },
+    "5000": {
+      "n": 4476,
+      "tps_mean": 178.4,
+      "tps_median": 178.7
+    },
+    "12000": {
+      "n": 10698,
+      "tps_mean": 184.3,
+      "tps_median": 184.7
+    }
+  },
+  "decode": {
+    "mean": 56.35,
+    "median": 62.49,
+    "min": 26.9,
+    "max": 83.95,
+    "stdev": 19.46,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1236.0,
+    "draft_tokens": 6158.0,
+    "accepted": 3758.0,
+    "acceptance_pct": 61.0,
+    "accepted_per_draft": 3.04
+  },
+  "peak_vram_mib": 15873.0,
+  "peak_vram_gib": 15.5
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r2/gemma-4-26B-A4B-clean.json
+=== [clean] done ===
+card2 empty (dev 1, 415 MiB)
+=== [prod] gemma-4-26B-A4B : llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ===
+llamacpp-bench (gemma-4-26B-A4B) starting on :8020 card2 image=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520
+  },
+  "ts": "2026-12-05T01:15:13Z",
+  "load_seconds": 15.0,
+  "prefill": {
+    "500": {
+      "n": 475,
+      "tps_mean": 858.1,
+      "tps_median": 925.2
+    },
+    "2000": {
+      "n": 1809,
+      "tps_mean": 1525.8,
+      "tps_median": 1601.6
+    },
+    "5000": {
+      "n": 4477,
+      "tps_mean": 1638.2,
+      "tps_median": 1650.8
+    },
+    "12000": {
+      "n": 10697,
+      "tps_mean": 1804.5,
+      "tps_median": 1803.9
+    }
+  },
+  "decode": {
+    "mean": 79.06,
+    "median": 90.33,
+    "min": 23.68,
+    "max": 108.49,
+    "stdev": 25.05,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1247.0,
+    "draft_tokens": 6198.0,
+    "accepted": 4149.0,
+    "acceptance_pct": 66.9,
+    "accepted_per_draft": 3.33
+  },
+  "peak_vram_mib": 21807.4,
+  "peak_vram_gib": 21.3
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r2/gemma-4-26B-A4B-prod.json
+=== [prod] done ===
+card2 empty (dev 1, 415 MiB)
+=== [clean] nemotron-3.5-lightning : llama.cpp:sycl-f16-e339c7d31-clean ===
+llamacpp-bench (nemotron-3.5-lightning) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+  },
+  "ts": "2026-12-05T01:17:43Z",
+  "load_seconds": 15.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 941.7,
+      "tps_median": 1031.3
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 1834.4,
+      "tps_median": 1868.9
+    },
+    "5000": {
+      "n": 4475,
+      "tps_mean": 1942.9,
+      "tps_median": 1957.2
+    },
+    "12000": {
+      "n": 10696,
+      "tps_mean": 2047.7,
+      "tps_median": 2045.9
+    }
+  },
+  "decode": {
+    "mean": 130.28,
+    "median": 130.56,
+    "min": 126.67,
+    "max": 131.24,
+    "stdev": 1.07,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 762.0,
+    "draft_tokens": 5228.0,
+    "accepted": 5218.0,
+    "acceptance_pct": 99.8,
+    "accepted_per_draft": 6.85
+  },
+  "peak_vram_mib": 23181.5,
+  "peak_vram_gib": 22.64
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r2/nemotron-3.5-lightning-clean.json
+=== [clean] done ===
+card2 empty (dev 1, 415 MiB)
+=== [prod] nemotron-3.5-lightning : llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ===
+llamacpp-bench (nemotron-3.5-lightning) starting on :8020 card2 image=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520
+  },
+  "ts": "2026-12-05T01:19:38Z",
+  "load_seconds": 15.0,
+  "prefill": {
+    "500": {
+      "n": 475,
+      "tps_mean": 805.8,
+      "tps_median": 853.8
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 1620.7,
+      "tps_median": 1640.9
+    },
+    "5000": {
+      "n": 4474,
+      "tps_mean": 1777.9,
+      "tps_median": 1794.6
+    },
+    "12000": {
+      "n": 10698,
+      "tps_mean": 1953.8,
+      "tps_median": 1955.9
+    }
+  },
+  "decode": {
+    "mean": 99.24,
+    "median": 99.35,
+    "min": 96.17,
+    "max": 99.98,
+    "stdev": 0.77,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 761.0,
+    "draft_tokens": 5226.0,
+    "accepted": 5219.0,
+    "acceptance_pct": 99.9,
+    "accepted_per_draft": 6.86
+  },
+  "peak_vram_mib": 22978.5,
+  "peak_vram_gib": 22.44
+}
+
+wrote /data/llm/benchmarks/20261205-e339c7d31/r2/nemotron-3.5-lightning-prod.json
+=== [prod] done ===
+-- ccs resets this window: 0
+ALLDONE 2026-12-05T01:21:53Z
+== 2026-12-05T01:21:53Z restoring llamacpp-nemotron ==
+llamacpp-nemotron
+nemotron health 200

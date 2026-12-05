@@ -1,0 +1,50 @@
+{
+  "name": "gemma-4-26B-A4B-prod",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-05T01:15:13Z",
+  "load_seconds": 15.0,
+  "prefill": {
+    "500": {
+      "n": 475,
+      "tps_mean": 858.1,
+      "tps_median": 925.2
+    },
+    "2000": {
+      "n": 1809,
+      "tps_mean": 1525.8,
+      "tps_median": 1601.6
+    },
+    "5000": {
+      "n": 4477,
+      "tps_mean": 1638.2,
+      "tps_median": 1650.8
+    },
+    "12000": {
+      "n": 10697,
+      "tps_mean": 1804.5,
+      "tps_median": 1803.9
+    }
+  },
+  "decode": {
+    "mean": 79.06,
+    "median": 90.33,
+    "min": 23.68,
+    "max": 108.49,
+    "stdev": 25.05,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1247.0,
+    "draft_tokens": 6198.0,
+    "accepted": 4149.0,
+    "acceptance_pct": 66.9,
+    "accepted_per_draft": 3.33
+  },
+  "peak_vram_mib": 21807.4,
+  "peak_vram_gib": 21.3
+}

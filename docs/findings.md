@@ -432,3 +432,10 @@ Numbered findings accumulated over the stack's build-out. Referenced from the ma
     - **MTP at 128K does not fit:** the draft context's 1,323 MiB compute buffer met 533 MiB free. 64K fits (22.93 GiB peak).
     - Its MTP head accepts 95.4 % but drafts only 2.14 tokens at n-max 7 / p-min 0.6, so 1.28× over solo. A p-min sweep has not been run.
     - **Rule:** for a model with a large embedding-style table, read the tensor list before ruling it out on size. A lookup table belongs in RAM, and only the compute weights need to fit in VRAM. [Write-up.](../models/tested/2026-12-05-qwen4-35b-a3b.md)
+
+75. **A/B of `e339c7d31-clean` against production `5851a8e50-patched` (2 rounds, order reversed): Nemotron + MTP +31 % in both rounds, Gemma 4 E2B +7 % mean, and Ornith-1.5-9B ambiguous. Gemma 4 26B-A4B regresses hard on the clean image: prefill about 185 tok/s at every length (vs 1,600–1,800) and decode −30 %, in both rounds.**
+    - **Nemotron:** 130.5 vs 99.3, σ ≈ 1, acceptance level. This confirms #73 and the `:8011` promotion.
+    - **E2B:** 266.7 vs 248.7 mean, prefill +5 %, acceptance level. It passes the runbook gate.
+    - **Ornith:** decode +5 %, prefill +18 %, but MTP acceptance −11.7 pt in r1 and +1.5 pt in r2. It needs a third round before `:8002` moves.
+    - **Gemma 26B:** flat 185 tok/s prefill is the CPU-fallback shape (#69). The split count and whether a local patch is missing on the clean image are not yet checked. Do not launch Gemma-26B on the clean image; no running slot uses it.
+    - 0 CCS resets in the 40-minute window. [Write-up.](../models/tested/2026-12-05-e339c7d31-ab.md)

@@ -1,0 +1,50 @@
+{
+  "name": "nemotron-3.5-lightning-prod",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-05T00:57:57Z",
+  "load_seconds": 20.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 804.6,
+      "tps_median": 855.2
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 1631.0,
+      "tps_median": 1664.0
+    },
+    "5000": {
+      "n": 4474,
+      "tps_mean": 1779.3,
+      "tps_median": 1793.0
+    },
+    "12000": {
+      "n": 10695,
+      "tps_mean": 1962.9,
+      "tps_median": 1963.2
+    }
+  },
+  "decode": {
+    "mean": 97.59,
+    "median": 99.33,
+    "min": 69.02,
+    "max": 99.88,
+    "stdev": 6.79,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 727.0,
+    "draft_tokens": 4992.0,
+    "accepted": 4970.0,
+    "acceptance_pct": 99.6,
+    "accepted_per_draft": 6.84
+  },
+  "peak_vram_mib": 22978.5,
+  "peak_vram_gib": 22.44
+}

@@ -1,0 +1,50 @@
+{
+  "name": "gemma-4-E2B-prod",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-05T01:06:37Z",
+  "load_seconds": 10.0,
+  "prefill": {
+    "500": {
+      "n": 476,
+      "tps_mean": 5792.0,
+      "tps_median": 6502.1
+    },
+    "2000": {
+      "n": 1809,
+      "tps_mean": 8429.8,
+      "tps_median": 9840.4
+    },
+    "5000": {
+      "n": 4474,
+      "tps_mean": 9432.6,
+      "tps_median": 10029.8
+    },
+    "12000": {
+      "n": 10698,
+      "tps_mean": 10985.4,
+      "tps_median": 10974.8
+    }
+  },
+  "decode": {
+    "mean": 249.15,
+    "median": 272.19,
+    "min": 164.49,
+    "max": 277.1,
+    "stdev": 34.25,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 925.0,
+    "draft_tokens": 2763.0,
+    "accepted": 2743.0,
+    "acceptance_pct": 99.3,
+    "accepted_per_draft": 2.97
+  },
+  "peak_vram_mib": 4646.6,
+  "peak_vram_gib": 4.54
+}

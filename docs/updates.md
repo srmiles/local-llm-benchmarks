@@ -15,6 +15,12 @@ Snapshot of the build notes as they stood in the README on 2026-10-24. Per-relea
 ## Updates
 
 
+- **2026-12-05** — **[A/B before any further promotion](../models/tested/2026-12-05-e339c7d31-ab.md): `e339c7d31-clean` vs prod `5851a8e50-patched`, 4 models × 2 rounds, card 2, 00:41–01:22 UTC, 0 CCS resets.**
+  - Nemotron +31 % (confirmed) and E2B +7 % both pass.
+  - Ornith is ambiguous on MTP acceptance.
+  - **Gemma 4 26B fails: prefill −89 %, decode −30 %** (#75).
+  - Embed and llm2's B580 were not benched. No other slot has been promoted.
+
 - **2026-12-05** — **`:8011` Nemotron promoted to `llama.cpp:sycl-f16-e339c7d31-clean` (unpatched). Qwen4-35B-A3B benched.**
   - **Promotion:** `promote-slot.sh start-llamacpp-nemotron-agent.sh llamacpp-nemotron 8011 llama.cpp:sycl-f16-e339c7d31-clean` at 00:04 UTC.
     - Reason: the same-window bench showed 130.8 vs 98.9 tok/s (#73).

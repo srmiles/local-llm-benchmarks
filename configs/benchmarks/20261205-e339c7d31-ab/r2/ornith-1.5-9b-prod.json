@@ -1,0 +1,50 @@
+{
+  "name": "ornith-1.5-9b-prod",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-05T01:03:53Z",
+  "load_seconds": 10.0,
+  "prefill": {
+    "500": {
+      "n": 472,
+      "tps_mean": 1347.3,
+      "tps_median": 1397.0
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 2060.6,
+      "tps_median": 2108.0
+    },
+    "5000": {
+      "n": 4473,
+      "tps_mean": 2099.5,
+      "tps_median": 2119.2
+    },
+    "12000": {
+      "n": 10694,
+      "tps_mean": 2181.6,
+      "tps_median": 2185.6
+    }
+  },
+  "decode": {
+    "mean": 109.32,
+    "median": 113.01,
+    "min": 76.01,
+    "max": 126.49,
+    "stdev": 17.13,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1774.0,
+    "draft_tokens": 5313.0,
+    "accepted": 4193.0,
+    "acceptance_pct": 78.9,
+    "accepted_per_draft": 2.36
+  },
+  "peak_vram_mib": 12009.2,
+  "peak_vram_gib": 11.73
+}
