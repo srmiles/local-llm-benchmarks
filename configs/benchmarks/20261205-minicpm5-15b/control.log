@@ -1,0 +1,19 @@
+== 2026-12-04T23:45:28Z STOPPED nemotron
+card2 empty (dev 1, 415 MiB)
+== 2026-12-04T23:45:29Z split check 15B
+== 2026-12-04T23:45:39Z split rc=0       1 splits = 2 
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (nemotron-mtp-e339c7d31) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-04T23:46:00Z nemotron-mtp-e339c7d31 healthy
+== 2026-12-04T23:47:43Z nemotron-mtp-e339c7d31 harness rc=0
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (nemotron-mtp-prod-5851a8e50) starting on :8020 card2 image=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520
+== 2026-12-04T23:48:07Z nemotron-mtp-prod-5851a8e50 healthy
+== 2026-12-04T23:50:03Z nemotron-mtp-prod-5851a8e50 harness rc=0
+== 2026-12-04T23:50:07Z llama-bench minicpm5-15b
+== 2026-12-04T23:50:31Z llama-bench minicpm5-15b rc=0
+== 2026-12-04T23:50:31Z llama-bench nemotron-control
+== 2026-12-04T23:50:57Z llama-bench nemotron-control rc=0
+== 2026-12-04T23:50:57Z DONE
+== 2026-12-04T23:50:57Z teardown + restore nemotron
+== 2026-12-04T23:51:12Z nemotron health 200

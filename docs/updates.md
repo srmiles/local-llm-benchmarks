@@ -15,6 +15,12 @@ Snapshot of the build notes as they stood in the README on 2026-10-24. Per-relea
 ## Updates
 
 
+- **2026-12-05** — **MiniCPM5-15B-A2.5B benched on card 2 (brain-flagged 2026-12-03). The Nemotron control turned up a +32 % build gain.**
+  - **[Bench](../models/tested/2026-12-05-minicpm5-15b-a2.5b.md):** new unpatched image `llama.cpp:sycl-f16-e339c7d31-clean` (+ `-full`), master 2026-12-04, because `minicpm5_moe` needs b12847+. bartowski Q4_0 + official DSpark.
+  - 15B + DSpark 128.6 tok/s (99.8 %), 15.5 GiB @ 128K, 2 splits. Nemotron + MTP on the same image 130.8, so parity. Undrafted, the 15B is 30 % ahead (#72).
+  - **Nemotron + MTP: 130.8 on `e339c7d31-clean` vs 98.9 on prod `5851a8e50-patched`, same window** (#73). The MiniCPM5-2B control is +71 % vs b10867. Not promoted: soak and A/B per the runbook first.
+  - `:8011` down twice (about 7.5 min and about 6 min), restored and verified each time. No CCS resets.
+
 - **2026-11-22** — **Xing4.0-29B-A4B and Clover-35B-A3B-Preview benched on card 2. Neither displaces Nemotron. One CCS reset during Xing.**
   - **[Bench](../models/tested/2026-11-22-xing4.0-clover.md):** the same unpatched Unsloth b12588 binary as the Inkling run, bartowski Q4_0.
   - **Clover:** 2 splits, decode 70.3 undrafted, tg128 73.0 vs Nemotron 74.3, pp4096 1,404 vs 1,883, 21.2 GiB at 128K. No MTP head (#71).

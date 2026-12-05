@@ -412,3 +412,16 @@ Numbered findings accumulated over the stack's build-out. Referenced from the ma
     - Harness prefill *rises* with length (738 @500 → 1,588 @12K). This is the healthy shape, the opposite of #69 / #70.
     - **Quality is untested.** It only earns a bake-off if a quality eval shows it clearly ahead of Nemotron. [Write-up.](../models/tested/2026-11-22-xing4.0-clover.md)
 
+
+72. **MiniCPM5-15B-A2.5B (`minicpm5_moe`) + DSpark matches Nemotron 3.5 Lightning + MTP on decode on the same binary (128.6 vs 130.8 tok/s), in 15.5 vs 22.6 GiB at 128K. Undrafted it is about 30 % faster (tg128 99.2 vs 76.4).**
+    - Clean master `e339c7d31` (the arch needs b12847+), Q4_0 bartowski, DSpark n-max 7 / p-min 0.6. 2 graph splits, so it runs fully on the GPU. No CCS resets.
+    - DSpark gets only 1.36× over solo from 6.79 accepted per draft. Nemotron MTP gets 1.71× from 6.87. The cause is not measured.
+    - **Rule:** `timeout` takes a program, not a shell function (`timeout drun …` gives rc 127). Use a `DR=(docker run …)` array.
+    - **Process gotcha:** `setsid nohup … &` inside an mcp-ssh call can make the call time out while the runner survives. A relaunch then made two card-2 runners, the 2026-10-24 incident shape. It was caught while both were still in the prereq wait. Launch with `setsid -f bash -c '…'` and check `pgrep -af 'bash ./run.sh'` before any relaunch.
+    - [Write-up.](../models/tested/2026-12-05-minicpm5-15b-a2.5b.md)
+
+73. **Clean master `e339c7d31` (2026-12-04) runs Nemotron 3.5 Lightning + MTP at 130.8 tok/s, against 98.9 on the production image `5851a8e50-patched` in the same window: +32 %, with identical acceptance (6.87 per draft).**
+    - Undrafted Nemotron moved only about 3 % (tg128 76.4 vs 74.3 on b12588), so the gain is in drafted decoding. MiniCPM5-2B + DSpark shows the same pattern: 519 vs 302.65 on b10867 (+71 %).
+    - Prefill is also up: 2,048 vs 1,954 @12K and 1,869 vs 1,667 @2K.
+    - Which upstream commit is responsible is not isolated. This is a single window and a single round, and the card-2 soak that the runbook requires before promotion has not been done. Nothing is promoted.
+    - [Write-up.](../models/tested/2026-12-05-minicpm5-15b-a2.5b.md)

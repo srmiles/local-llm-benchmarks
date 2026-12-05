@@ -1,0 +1,50 @@
+{
+  "name": "minicpm5-15b-solo",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-04T23:34:29Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 464,
+      "tps_mean": 950.0,
+      "tps_median": 1097.9
+    },
+    "2000": {
+      "n": 1798,
+      "tps_mean": 1862.2,
+      "tps_median": 1935.8
+    },
+    "5000": {
+      "n": 4466,
+      "tps_mean": 1899.4,
+      "tps_median": 1915.9
+    },
+    "12000": {
+      "n": 10688,
+      "tps_mean": 1814.3,
+      "tps_median": 1815.6
+    }
+  },
+  "decode": {
+    "mean": 94.74,
+    "median": 94.85,
+    "min": 90.34,
+    "max": 95.49,
+    "stdev": 1.09,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 0.0,
+    "draft_tokens": 0.0,
+    "accepted": 0.0,
+    "acceptance_pct": null,
+    "accepted_per_draft": null
+  },
+  "peak_vram_mib": 12127.9,
+  "peak_vram_gib": 11.84
+}

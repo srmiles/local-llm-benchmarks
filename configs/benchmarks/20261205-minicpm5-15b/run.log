@@ -1,0 +1,24 @@
+== 2026-12-04T23:33:05Z STOPPED nemotron
+card2 empty (dev 1, 415 MiB)
+== 2026-12-04T23:33:06Z split check 15B
+== 2026-12-04T23:33:06Z splits=?
+card2 empty (dev 1, 415 MiB)
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (minicpm5-15b-solo) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-04T23:34:27Z minicpm5-15b-solo healthy
+== 2026-12-04T23:36:55Z minicpm5-15b-solo harness rc=0
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (minicpm5-15b-dspark) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-04T23:37:19Z minicpm5-15b-dspark healthy
+== 2026-12-04T23:39:00Z minicpm5-15b-dspark harness rc=0
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (minicpm5-2b-dspark) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-04T23:39:43Z minicpm5-2b-dspark healthy
+== 2026-12-04T23:40:24Z minicpm5-2b-dspark harness rc=0
+== 2026-12-04T23:40:27Z llama-bench minicpm5-15b
+== 2026-12-04T23:40:27Z llama-bench minicpm5-15b rc=127
+== 2026-12-04T23:40:27Z llama-bench nemotron-control
+== 2026-12-04T23:40:27Z llama-bench nemotron-control rc=127
+== 2026-12-04T23:40:27Z DONE
+== 2026-12-04T23:40:27Z teardown + restore nemotron
+== 2026-12-04T23:40:53Z nemotron health 200
