@@ -136,7 +136,7 @@ Card 1 carries four co-resident services (~20.5 GiB); card 2 runs Nemotron alone
 - **2026-10-24** — #29864 XMX kernel: Ornith +30%, Nemotron flat (#58). NVIDIA Bolt E4B / 74B and Nemotron-3.5-Embed / Rerank benched — none displaces an incumbent; Embed-8B wins prose at ~16× the cost (#61). **The prod reranker lowers NDCG on EmbeddingGemma's top 50** (#62). A bench-script race cost a card-2 reboot (#59).
 - **2026-09-09** — MiniCPM5-2B + DSpark: 302.65 tok/s, repo decode record (#55–#57). Spark-X2.5-4B beats Ornith undrafted (#52–#54).
 
-Full dated log: **[`docs/updates.md`](docs/updates.md)** · numbered findings: **[`docs/findings.md`](docs/findings.md)** (#1–#71).
+Full dated log: **[`docs/updates.md`](docs/updates.md)** · numbered findings: **[`docs/findings.md`](docs/findings.md)** (#1–#75).
 
 ## Chat / instruct benchmarks
 
@@ -190,15 +190,21 @@ Decode = steady-state single-stream tok/s. Prefill measured at the context noted
 | [Qwen3-Coder-30B-A3B](models/tested/qwen3-coder-30b-a3b.md) | UD-Q4_K_XL | 30B / 3B | ~38 | ~700 | ~20 GB | — |
 | [Qwen2.5-Coder-14B AWQ](models/tested/qwen2.5-coder-14b-awq.md) | AWQ int4 (vLLM-XPU) | 14B | 22.9 peak / 13-15 typical | **1,891 peak** | ~11 GB | — |
 | Qwen 3.6-27B (LM Studio Vulkan) | Q4_K | 27B | 33.6 | 97 @ 12K cold | 17.6 GB | — |
+| [Qwen 3.6-27B-A3B-Coder (OpenVINO GenAI)](models/tested/2026-08-27-openvino-qwen36-27b-a3b-coder.md) | int4 AWQ+SE g64 (OpenVINO IR) | 27B / 3B | 51.09 | – | 23 GiB peak | n/a |
 | [Qwen3-4B-Instruct-2507](models/retired/qwen3-4b-instruct-2507.md) | Q4_K_M | 4B | ~94 (60s under 4-way) | 766 aggregate | ~1 GB | — |
 
 ### Others (Meta, Poolside, OpenAI, Mistral, MiniCPM, LFM)
 
 | Model | Quant | Params | Decode | Prefill | VRAM |
 |---|---|---|---|---|---|
-| [**Nemotron 3.5 Lightning 30B-A3B + MTP**](models/tested/nemotron-3.5-lightning-30b-a3b.md) ⭐ **DEPLOYED :8011** (b10566) | Q4_0 + MTP Q8_0 | 31.6B / 3B (`nemotron_h` Mamba2 hybrid) | **91.91** @ n-max 7 · 79.05 @ n-max 3 | 1,760 @ 12K | 22.18 GiB |
+| [**Nemotron 3.5 Lightning 30B-A3B + MTP**](models/tested/nemotron-3.5-lightning-30b-a3b.md) ⭐ **DEPLOYED :8011** (e339c7d31-clean) | Q4_0 + MTP Q8_0, n-max 7 / p-min 0.6 | 31.6B / 3B (`nemotron_h` Mamba2 hybrid) | **130.6** (98.9 on b12123) | 2,049 @ 12K | 22.64 GiB |
 | [Qwen4-35B-A3B + MTP](models/tested/2026-12-05-qwen4-35b-a3b.md) (e339c7d31-clean) | UD-Q3_K_XL + MTP Q8_0, n-max 7 / p-min 0.6; n-gram table (IQ4_NL, 10.7 GiB) in RAM via `-ot per_layer_token_embd=CPU` | 35B / 3B + 20B n-gram (`qwen4_moe`) | 69.87 @ 64K · 54.61 solo · tg128 55.3 | 1,517 @ 12K · pp4096 1,548 | 22.93 GiB @ 64K · 21.57 solo @ 128K |
 | [MiniCPM5-15B-A2.5B + DSpark](models/tested/2026-12-05-minicpm5-15b-a2.5b.md) (e339c7d31-clean) | Q4_0 + DSpark (0.8 GiB), n-max 7 / p-min 0.6 | ~15B / 2.5B (`minicpm5_moe`, 160 exp / 16 active) | **128.56** (σ 4.0) · 94.85 solo · tg128 99.2 | 1,768 @ 12K · pp4096 1,989 | 15.46 GiB @ 128K · 11.84 solo |
+| [Mellum 2.1-12B-A2.5B Thinking + MTP](models/tested/2026-10-31-hf-candidates.md) (b12017) | Q4_K_M + embedded MTP, n-max 3 | 12B / 2.5B | 67.68 (81.10 solo) | 2,216 @ 12K | 11.17 GiB |
+| [Groot-19B-A3B](models/tested/2026-10-31-hf-candidates.md) (b12017) | Q4_K_M | 19.4B / 3B (`qwen3_5_moe`) | no result: CCS reset mid-run (~67) | – | ~13.9 GiB |
+| [Flint](models/tested/2026-10-31-hf-candidates.md) (b12017) | Q4_K_M, `-c 32768` | 39.8B / ~2.5B (`flint`) | 67.80 | 942 @ 12K | 22.79 GiB |
+| [LFM3-1.7B](models/tested/2026-10-31-hf-candidates.md) (b12017) | Q4_K_M | 1.7B (`lfm3`) | 186.2 | **9,410 @ 12K** | 3.07 GiB |
+| [Spark-X2.6-4B](models/tested/2026-10-31-hf-candidates.md) (b12017) | Q4_K_M | 4B dense | 92.33 | 3,952 @ 12K | 6.65 GiB |
 | [**LFM2.5-8B-A1B + DSpark**](models/tested/lfm2.5-8b-a1b-dspark.md) (b10566) | Q4_K_M + DSpark Q8_0 | 8B / 1B | **168.25** | 3,156 @ 5K / **3,665 @ 12K** | 8.63 GiB |
 | [Nemotron 3.5 Bolt E4B + DFlash](models/tested/nemotron-3.5-bolt.md) (b11850) | Q4_K_M + DFlash BF16, n-max 7 | ~4B (`gemma4`) + 360M drafter | 98.0 / 111.8 median (bimodal, 69–269) · 66.3 solo | 2,630 @ 12K · **3,399 solo** | 9.5 GiB · 4.68 solo |
 | [Nemotron 3.5 Bolt 74B-A9B-24GB](models/tested/nemotron-3.5-bolt.md) (b11850) | native 2-bit: IQ2_XXS experts + NVFP4 SSM | 74B / 9B (`nemotron_h_moe`) | 15.8 (σ 0.03) | 494 @ 12K | 21.7 GiB |
