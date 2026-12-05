@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://srmiles.com"><img src="https://srmiles.com/assets/favicon.svg" width="72" alt="srmiles"></a>
+  <a href="https://srmiles.com"><img src="https://srmiles.com/assets/favicon.svg" width="180" alt="srmiles"></a>
 </p>
 
 # Local LLM Benchmarks (B60 Pro)
@@ -18,11 +18,11 @@ Prefill and decode are single-stream tok/s from the repo harness (`bench-candida
 
 | Model | Prefill t/s (2K · 12K) | Decode t/s | llama.cpp build |
 |---|---|---|---|
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" width="20" align="center"> [Nemotron 3.5 Lightning 30B-A3B](models/tested/nemotron-3.5-lightning-30b-a3b.md) Q4_0 + MTP · `:8011` | 1,857 · 2,049 | **130.6** | `e339c7d31` clean (reports `b0-unknown`) |
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68661bce022667cf9c7534fb/dwzGCqj9B7NGaJRO-NjjP.png" width="20" align="center"> [Ornith 1.5 9B](models/production/ornith-1.5-9b.md) Q4_K_M + MTP · `:8002` | 2,123 · 2,209 | 112.4 | `5851a8e50` patched (`b12123-dc0403520`) |
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="20" align="center"> [Gemma 4 E2B](models/production/gemma-4-e2b-categorise.md) QAT Q4_0 + MTP · `:8006` | 10,426 · 11,404 | 266.7 | `e339c7d31` clean (reports `b0-unknown`) |
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="20" align="center"> [EmbeddingGemma 300M](models/production/embeddinggemma-300m.md) QAT Q8_0 · `:8004` | 23,208 @ 1.8K ¹ | n/a (embedding) | `5851a8e50` patched (`b12123-dc0403520`) |
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" width="20" align="center"> [bge-reranker-v2-m3](models/production/bge-reranker-v2-m3.md) fp16 · `:8008` | 109 ms / 25 pairs ¹ | n/a (rerank) | not llama.cpp: TEI `xpu-ipex-nomemleak` |
+| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png" width="56" align="center"> [Nemotron 3.5 Lightning 30B-A3B](models/tested/nemotron-3.5-lightning-30b-a3b.md) Q4_0 + MTP · `:8011` | 1,857 · 2,049 | **130.6** | `e339c7d31` clean (reports `b0-unknown`) |
+| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/68661bce022667cf9c7534fb/dwzGCqj9B7NGaJRO-NjjP.png" width="56" align="center"> [Ornith 1.5 9B](models/production/ornith-1.5-9b.md) Q4_K_M + MTP · `:8002` | 2,123 · 2,209 | 112.4 | `5851a8e50` patched (`b12123-dc0403520`) |
+| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="56" align="center"> [Gemma 4 E2B](models/production/gemma-4-e2b-categorise.md) QAT Q4_0 + MTP · `:8006` | 10,426 · 11,404 | 266.7 | `e339c7d31` clean (reports `b0-unknown`) |
+| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="56" align="center"> [EmbeddingGemma 300M](models/production/embeddinggemma-300m.md) QAT Q8_0 · `:8004` | 23,208 @ 1.8K ¹ | n/a (embedding) | `5851a8e50` patched (`b12123-dc0403520`) |
+| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" width="56" align="center"> [bge-reranker-v2-m3](models/production/bge-reranker-v2-m3.md) fp16 · `:8008` | 109 ms / 25 pairs ¹ | n/a (rerank) | not llama.cpp: TEI `xpu-ipex-nomemleak` |
 
 LLM rows: mean of the two rounds of the [2026-12-05 A/B](models/tested/2026-12-05-e339c7d31-ab.md), run on the card-2 bench slot.
 
@@ -30,9 +30,9 @@ LLM rows: mean of the two rounds of the [2026-12-05 A/B](models/tested/2026-12-0
 
 | Model | Prefill t/s | Decode t/s | llama.cpp build |
 |---|---|---|---|
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="20" align="center"> [Gemma 4 E2B](models/production/gemma-4-e2b-categorise.md) QAT Q4_0 + MTP · `:8009` | not measured on this build | ~240 ² | `5851a8e50` patched (`b12123-dc0403520`) |
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="20" align="center"> [EmbeddingGemma 300M](models/production/embeddinggemma-300m.md) QAT Q8_0 · `:8004` | not measured on this build | n/a (embedding) | `5851a8e50` patched (`b12123-dc0403520`) |
-| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" width="20" align="center"> [bge-reranker-v2-m3](models/production/bge-reranker-v2-m3.md) fp16 · `:8008` | not measured on this build | n/a (rerank) | not llama.cpp: TEI |
+| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="56" align="center"> [Gemma 4 E2B](models/production/gemma-4-e2b-categorise.md) QAT Q4_0 + MTP · `:8009` | not measured on this build | ~240 ² | `5851a8e50` patched (`b12123-dc0403520`) |
+| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="56" align="center"> [EmbeddingGemma 300M](models/production/embeddinggemma-300m.md) QAT Q8_0 · `:8004` | not measured on this build | n/a (embedding) | `5851a8e50` patched (`b12123-dc0403520`) |
+| <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" width="56" align="center"> [bge-reranker-v2-m3](models/production/bge-reranker-v2-m3.md) fp16 · `:8008` | not measured on this build | n/a (rerank) | not llama.cpp: TEI |
 
 ¹ From the embedding / rerank tables below, measured on an earlier build.
 ² The steady-state rate of the promotion check on 2026-11-05 ([details](models/tested/2026-11-05-5851a8e50-gemma4-graph-opt.md)), not a harness run. llm2.local was unreachable on 2026-12-05, so its build could not be re-read live.
