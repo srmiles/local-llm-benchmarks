@@ -1,0 +1,16 @@
+== 2026-12-05T00:14:59Z STOPPED nemotron
+card2 empty (dev 1, 415 MiB)
+== 2026-12-05T00:14:59Z split check
+== 2026-12-05T00:15:53Z split rc=0 splits=2
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (qwen4-35b-solo) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-05T00:16:14Z qwen4-35b-solo healthy
+== 2026-12-05T00:20:10Z qwen4-35b-solo harness rc=0
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (qwen4-35b-mtp) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-05T00:20:34Z qwen4-35b-mtp failed to start
+== 2026-12-05T00:20:37Z llama-bench
+== 2026-12-05T00:21:07Z llama-bench rc=0
+== 2026-12-05T00:21:07Z DONE
+== 2026-12-05T00:21:07Z teardown + restore nemotron
+== 2026-12-05T00:21:23Z nemotron health 200

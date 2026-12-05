@@ -425,3 +425,10 @@ Numbered findings accumulated over the stack's build-out. Referenced from the ma
     - Prefill is also up: 2,048 vs 1,954 @12K and 1,869 vs 1,667 @2K.
     - Which upstream commit is responsible is not isolated. This is a single window and a single round, and the card-2 soak that the runbook requires before promotion has not been done. Nothing is promoted.
     - [Write-up.](../models/tested/2026-12-05-minicpm5-15b-a2.5b.md)
+
+74. **Qwen4-35B-A3B fits one B60 only by keeping its 20B per-layer n-gram table in system RAM (`-ot per_layer_token_embd=CPU`), and there it decodes 69.9 tok/s with MTP at 64K, about half of Nemotron + MTP (130.8) on the same image.**
+    - UD-Q3_K_XL: 17.3 GiB core on SYCL0, 10.7 GiB IQ4_NL table in `CPU_Mapped`. **2 graph splits**: a table kept on the CPU this way does not add splits.
+    - Undrafted: tg128 55.3 vs Nemotron 76.4, pp4096 1,548 vs 1,902.
+    - **MTP at 128K does not fit:** the draft context's 1,323 MiB compute buffer met 533 MiB free. 64K fits (22.93 GiB peak).
+    - Its MTP head accepts 95.4 % but drafts only 2.14 tokens at n-max 7 / p-min 0.6, so 1.28× over solo. A p-min sweep has not been run.
+    - **Rule:** for a model with a large embedding-style table, read the tensor list before ruling it out on size. A lookup table belongs in RAM, and only the compute weights need to fit in VRAM. [Write-up.](../models/tested/2026-12-05-qwen4-35b-a3b.md)

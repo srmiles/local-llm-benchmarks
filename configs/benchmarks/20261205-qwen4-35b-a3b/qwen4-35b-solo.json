@@ -1,0 +1,50 @@
+{
+  "name": "qwen4-35b-solo",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-05T00:16:20Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 472,
+      "tps_mean": 1169.5,
+      "tps_median": 1254.2
+    },
+    "2000": {
+      "n": 1810,
+      "tps_mean": 1583.6,
+      "tps_median": 1606.3
+    },
+    "5000": {
+      "n": 4472,
+      "tps_mean": 1586.2,
+      "tps_median": 1612.1
+    },
+    "12000": {
+      "n": 10693,
+      "tps_mean": 1555.3,
+      "tps_median": 1555.3
+    }
+  },
+  "decode": {
+    "mean": 54.54,
+    "median": 54.61,
+    "min": 54.19,
+    "max": 54.79,
+    "stdev": 0.18,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 0.0,
+    "draft_tokens": 0.0,
+    "accepted": 0.0,
+    "acceptance_pct": null,
+    "accepted_per_draft": null
+  },
+  "peak_vram_mib": 22087.5,
+  "peak_vram_gib": 21.57
+}

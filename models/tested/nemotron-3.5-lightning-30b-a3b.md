@@ -1,5 +1,7 @@
 # NVIDIA Nemotron 3.5 Lightning 30B-A3B — Tested 2026-08-21
 
+**2026-12-05: `:8011` now runs on `llama.cpp:sycl-f16-e339c7d31-clean`, at 130.84 tok/s vs 98.92 on `5851a8e50-patched` in the same window ([finding #73](../../docs/findings.md), [bench](2026-12-05-minicpm5-15b-a2.5b.md)).**
+
 **Status: DEPLOYED 2026-08-22** on `llm.local:8011`, B60 card 2, dedicated whole card, for agent testing. **Retuned for the agent workload the same day** — `--spec-draft-p-min 0.6` and `temp 0.2` lifted real code-generation decode from 35.02 to 50.71 tok/s (+44.8%); see [finding #34](../../docs/findings.md) and the retuning section below. Synthetic bench: 91.91 tok/s decode at `--spec-draft-n-max 7` with 99.5–100% MTP acceptance — beats the reasoning fallback (Gemma 4 26B-A4B, 62.84) on every axis. Deliberately **not** in any Traefik pool. Deployment detail and the rejected 262K config are at the bottom of this page.
 
 **HF:** [`nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16`](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) · [bartowski GGUF](https://huggingface.co/bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF) (used here) · [ggml-org GGUF](https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF) · [unsloth](https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF) · [NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4)

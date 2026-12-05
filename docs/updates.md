@@ -15,6 +15,23 @@ Snapshot of the build notes as they stood in the README on 2026-10-24. Per-relea
 ## Updates
 
 
+- **2026-12-05** — **`:8011` Nemotron promoted to `llama.cpp:sycl-f16-e339c7d31-clean` (unpatched). Qwen4-35B-A3B benched.**
+  - **Promotion:** `promote-slot.sh start-llamacpp-nemotron-agent.sh llamacpp-nemotron 8011 llama.cpp:sycl-f16-e339c7d31-clean` at 00:04 UTC.
+    - Reason: the same-window bench showed 130.8 vs 98.9 tok/s (#73).
+    - It reports `build_info b0-unknown` (the build has no git metadata), so identify it by image ID `9276e576635b`.
+    - Verified with real generations and 0 CCS resets.
+    - **No card-2 soak ran first. Production `:8011` is the soak.**
+    - Rollback: `IMAGE=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ./start-llamacpp-nemotron-agent.sh`.
+    - The other five slots stay on `5851a8e50-patched`.
+  - **[Qwen4-35B-A3B](../models/tested/2026-12-05-qwen4-35b-a3b.md):**
+    - UD-Q3_K_XL with the n-gram table in RAM. 2 splits.
+    - 54.6 tok/s solo @ 128K. 69.9 with MTP @ 64K; 128K + MTP OOMs.
+    - About half Nemotron + MTP on the same image (#74).
+  - **Host:** llm.local root was at 98 %.
+    - Removed 13 old llama.cpp image tags (b10809-clean through 9d1878a43; the patched ones are in registry.srmiles.com) and 7.8 GB of build cache.
+    - Removed the MiniCPM5-15B download. Root is now about 90 % before the Qwen4 files.
+    - Kept: every image a launcher references (`llama.cpp:sycl-f16`, `b10809-patched`, `5851a8e50-patched`, …) and recent bench images.
+
 - **2026-12-05** — **MiniCPM5-15B-A2.5B benched on card 2 (brain-flagged 2026-12-03). The Nemotron control turned up a +32 % build gain.**
   - **[Bench](../models/tested/2026-12-05-minicpm5-15b-a2.5b.md):** new unpatched image `llama.cpp:sycl-f16-e339c7d31-clean` (+ `-full`), master 2026-12-04, because `minicpm5_moe` needs b12847+. bartowski Q4_0 + official DSpark.
   - 15B + DSpark 128.6 tok/s (99.8 %), 15.5 GiB @ 128K, 2 splits. Nemotron + MTP on the same image 130.8, so parity. Undrafted, the 15B is 30 % ahead (#72).

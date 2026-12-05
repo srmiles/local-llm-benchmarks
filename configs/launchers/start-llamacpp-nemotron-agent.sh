@@ -48,13 +48,31 @@
 set -euo pipefail
 
 NAME=llamacpp-nemotron
-IMAGE=${IMAGE:-llama.cpp:sycl-f16-next-bb4caa754}     # b10566 — has nemotron_h_moe
+# 2026-09-18: promoted to llama.cpp:sycl-f16-b11039-patched-d6faf8d83; rollback: IMAGE=llama.cpp:sycl-f16-b10809-patched-f937ca544 ./start-llamacpp-nemotron-agent.sh
+# 2026-09-18: promoted to llama.cpp:sycl-f16-b11205-patched-569b0a794; rollback: IMAGE=llama.cpp:sycl-f16-b11039-patched-d6faf8d83 ./start-llamacpp-nemotron-agent.sh
+# 2026-09-18: promoted to llama.cpp:sycl-f16-08246a28f-patched-7cc837679; rollback: IMAGE=llama.cpp:sycl-f16-b11205-patched-569b0a794 ./start-llamacpp-nemotron-agent.sh
+# 2026-09-18: promoted to llama.cpp:sycl-f16-9d1878a43-patched-def76ec9a; rollback: IMAGE=llama.cpp:sycl-f16-08246a28f-patched-7cc837679 ./start-llamacpp-nemotron-agent.sh
+# 2026-11-05: promoted to llama.cpp:sycl-f16-5851a8e50-patched-dc0403520; rollback: IMAGE=llama.cpp:sycl-f16-9d1878a43-patched-def76ec9a ./start-llamacpp-nemotron-agent.sh
+# 2026-12-05: promoted to llama.cpp:sycl-f16-e339c7d31-clean; rollback: IMAGE=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ./start-llamacpp-nemotron-agent.sh
+IMAGE=${IMAGE:-llama.cpp:sycl-f16-e339c7d31-clean}   # 2026-12-05: clean master e339c7d31, UNPATCHED (reports b0-unknown). Nemotron+MTP 130.84 vs 98.92 on 5851a8e50-patched (finding #73). Rollback: line above
+                                                              # local series. Benched 98.91 tok/s median here (prev
+                                                              # best 91.91 on b10566+moereorder). Rollbacks on disk:
+                                                              #   llama.cpp:sycl-f16-b10742-patched-a82c13531 (previous prod)
+                                                              #   llama.cpp:sycl-f16-b10809-clean-85d5703a3   (stock upstream,
+                                                              #     -6% decode but sd 0.77 vs 3.94; the arm that did NOT fault
+                                                              #     in the 2026-09-04 engine-reset runs)
 MODEL_DIR=/data/llm/nemotron-3.5-lightning-30b-a3b-GGUF
 MODEL=NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf
 DRAFT=mtp-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf
 PORT=${PORT:-8011}
 NMAX=${NMAX:-7}      # spec draft depth cap
 PMIN=${PMIN:-0.6}    # adaptive early-stop; 0.0 = always draft the full NMAX
+MMVQCOLS=${MMVQCOLS:-8}  # GGML_SYCL_MMVQ_MAX_COLS. 8 == upstream MMVQ_MAX_BATCH_SIZE,
+                     # i.e. unchanged behaviour. Raising it only does anything on an
+                     # image carrying the MMVQ-chunk patch (allfixes and later); on
+                     # older images the variable is ignored. Above 8 the dispatch stops
+                     # falling through to dequant+GEMM, which is what made n-max 8+ a
+                     # cliff (findings #27/#30/#37).
 CTX=${CTX:-131072}   # 262144 was measured and REJECTED: idle 23.38 GiB, and a
                      # 105K-token request took the card to 24,450 of 24,576 MiB
                      # (126 MiB free) with decode collapsing to 20 tok/s.
@@ -72,7 +90,10 @@ docker run -d --name "$NAME" \
   -v /data/llm/cache/neo:/root/.cache/neo_compiler_cache \
   -v "$MODEL_DIR":/models:ro \
   -p "0.0.0.0:${PORT}:8000" \
-  -e ONEAPI_DEVICE_SELECTOR=level_zero:1 \
+  -e GGML_SYCL_FA_ONEDNN_MAX_KV=24576 \
+  -e GGML_SYCL_MMVQ_MAX_COLS="$MMVQCOLS" \
+  -e ZE_AFFINITY_MASK=1 \
+  -e ONEAPI_DEVICE_SELECTOR=level_zero:0 \
   -e NEO_CACHE_PERSISTENT=1 \
   -e LLAMA_ARG_HOST=0.0.0.0 \
   "$IMAGE" \
@@ -91,4 +112,4 @@ docker run -d --name "$NAME" \
   --temp 0.2 --top-p 0.9 --top-k 20 --min-p 0.0 \
   --host 0.0.0.0 --port 8000 --metrics
 
-echo "$NAME starting on :${PORT} (card 2, ctx ${CTX}, n-max ${NMAX}, p-min ${PMIN}, image ${IMAGE})"
+echo "$NAME starting on :${PORT} (card 2, ctx ${CTX}, n-max ${NMAX}, p-min ${PMIN}, mmvq-cols ${MMVQCOLS}, image ${IMAGE})"
