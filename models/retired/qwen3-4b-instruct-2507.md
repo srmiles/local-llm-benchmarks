@@ -76,3 +76,7 @@ docker run -d --name llamacpp-categorise \
 docker rm -f llamacpp-categorise      # free VRAM + memory limit
 # optional: rm start-llamacpp-sycl-categorise.sh from systemd auto-start
 ```
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Qwen3-4B-Instruct-2507** (Q4_K_M): **retired** (was categorise prod)

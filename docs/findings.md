@@ -412,3 +412,30 @@ Numbered findings accumulated over the stack's build-out. Referenced from the ma
     - Harness prefill *rises* with length (738 @500 → 1,588 @12K). This is the healthy shape, the opposite of #69 / #70.
     - **Quality is untested.** It only earns a bake-off if a quality eval shows it clearly ahead of Nemotron. [Write-up.](../models/tested/2026-11-22-xing4.0-clover.md)
 
+
+72. **MiniCPM5-15B-A2.5B (`minicpm5_moe`) + DSpark matches Nemotron 3.5 Lightning + MTP on decode on the same binary (128.6 vs 130.8 tok/s), in 15.5 vs 22.6 GiB at 128K. Undrafted it is about 30 % faster (tg128 99.2 vs 76.4).**
+    - Clean master `e339c7d31` (the arch needs b12847+), Q4_0 bartowski, DSpark n-max 7 / p-min 0.6. 2 graph splits, so it runs fully on the GPU. No CCS resets.
+    - DSpark gets only 1.36× over solo from 6.79 accepted per draft. Nemotron MTP gets 1.71× from 6.87. The cause is not measured.
+    - **Rule:** `timeout` takes a program, not a shell function (`timeout drun …` gives rc 127). Use a `DR=(docker run …)` array.
+    - **Process gotcha:** `setsid nohup … &` inside an mcp-ssh call can make the call time out while the runner survives. A relaunch then made two card-2 runners, the 2026-10-24 incident shape. It was caught while both were still in the prereq wait. Launch with `setsid -f bash -c '…'` and check `pgrep -af 'bash ./run.sh'` before any relaunch.
+    - [Write-up.](../models/tested/2026-12-05-minicpm5-15b-a2.5b.md)
+
+73. **Clean master `e339c7d31` (2026-12-04) runs Nemotron 3.5 Lightning + MTP at 130.8 tok/s, against 98.9 on the production image `5851a8e50-patched` in the same window: +32 %, with identical acceptance (6.87 per draft).**
+    - Undrafted Nemotron moved only about 3 % (tg128 76.4 vs 74.3 on b12588), so the gain is in drafted decoding. MiniCPM5-2B + DSpark shows the same pattern: 519 vs 302.65 on b10867 (+71 %).
+    - Prefill is also up: 2,048 vs 1,954 @12K and 1,869 vs 1,667 @2K.
+    - Which upstream commit is responsible is not isolated. This is a single window and a single round, and the card-2 soak that the runbook requires before promotion has not been done. Nothing is promoted.
+    - [Write-up.](../models/tested/2026-12-05-minicpm5-15b-a2.5b.md)
+
+74. **Qwen4-35B-A3B fits one B60 only by keeping its 20B per-layer n-gram table in system RAM (`-ot per_layer_token_embd=CPU`), and there it decodes 69.9 tok/s with MTP at 64K, about half of Nemotron + MTP (130.8) on the same image.**
+    - UD-Q3_K_XL: 17.3 GiB core on SYCL0, 10.7 GiB IQ4_NL table in `CPU_Mapped`. **2 graph splits**: a table kept on the CPU this way does not add splits.
+    - Undrafted: tg128 55.3 vs Nemotron 76.4, pp4096 1,548 vs 1,902.
+    - **MTP at 128K does not fit:** the draft context's 1,323 MiB compute buffer met 533 MiB free. 64K fits (22.93 GiB peak).
+    - Its MTP head accepts 95.4 % but drafts only 2.14 tokens at n-max 7 / p-min 0.6, so 1.28× over solo. A p-min sweep has not been run.
+    - **Rule:** for a model with a large embedding-style table, read the tensor list before ruling it out on size. A lookup table belongs in RAM, and only the compute weights need to fit in VRAM. [Write-up.](../models/tested/2026-12-05-qwen4-35b-a3b.md)
+
+75. **A/B of `e339c7d31-clean` against production `5851a8e50-patched` (2 rounds, order reversed): Nemotron + MTP +31 % in both rounds, Gemma 4 E2B +7 % mean, and Ornith-1.5-9B ambiguous. Gemma 4 26B-A4B regresses hard on the clean image: prefill about 185 tok/s at every length (vs 1,600–1,800) and decode −30 %, in both rounds.**
+    - **Nemotron:** 130.5 vs 99.3, σ ≈ 1, acceptance level. This confirms #73 and the `:8011` promotion.
+    - **E2B:** 266.7 vs 248.7 mean, prefill +5 %, acceptance level. It passes the runbook gate.
+    - **Ornith:** decode +5 %, prefill +18 %, but MTP acceptance −11.7 pt in r1 and +1.5 pt in r2. It needs a third round before `:8002` moves.
+    - **Gemma 26B:** flat 185 tok/s prefill is the CPU-fallback shape (#69). The split count and whether a local patch is missing on the clean image are not yet checked. Do not launch Gemma-26B on the clean image; no running slot uses it.
+    - 0 CCS resets in the 40-minute window. [Write-up.](../models/tested/2026-12-05-e339c7d31-ab.md)

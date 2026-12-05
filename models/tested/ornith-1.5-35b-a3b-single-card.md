@@ -139,3 +139,7 @@ docker run -d --name llamacpp-sycl-c2 \
 - [mudler/Ornith-1.5-35B-A3B-APEX-MTP-GGUF](https://huggingface.co/mudler/Ornith-1.5-35B-A3B-APEX-MTP-GGUF) (standalone drafter, future test)
 - Baseline: `models/tested/ornith-1.5-9b-first-bench.md`
 - Research brief: `docs/research/ornith-1.5-upgrade.md`
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Ornith 1.5-35B-A3B (bartowski) (b10433)** (IQ4_XS + embedded MTP Q4_0): **not viable single-card** — MTP head at Q4_0 crushes acceptance

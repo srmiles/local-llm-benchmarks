@@ -1,0 +1,99 @@
+=== nemotron-mtp-prod-5851a8e50 healthy after 0s ===
+=== warmup ===
+
+=== prefill (3 samples/size, cache_prompt=false, server prompt_ms) ===
+  size~500 s1: n=475 ms=668.8 tps=710
+  size~500 s2: n=475 ms=551.4 tps=861
+  size~500 s3: n=475 ms=549.7 tps=864
+  MEAN ~500: 812 tok/s
+
+  size~2000 s1: n=1808 ms=1173.6 tps=1541
+  size~2000 s2: n=1804 ms=1081.6 tps=1668
+  size~2000 s3: n=1808 ms=1082.3 tps=1670
+  MEAN ~2000: 1626 tok/s
+
+  size~5000 s1: n=4475 ms=2568.5 tps=1742
+  size~5000 s2: n=4475 ms=2465.6 tps=1815
+  size~5000 s3: n=4473 ms=2467.5 tps=1813
+  MEAN ~5000: 1790 tok/s
+
+  size~12000 s1: n=10698 ms=5471.3 tps=1955
+  size~12000 s2: n=10695 ms=5484.0 tps=1950
+  size~12000 s3: n=10697 ms=5471.9 tps=1955
+  MEAN ~12000: 1954 tok/s
+
+=== decode + acceptance (20 runs x 300 tok, temp=0.6 top-p=0.95 top-k=20) ===
+  run 1: 98.81 tok/s  (predicted_n=300)
+  run 2: 99.51 tok/s  (predicted_n=300)
+  run 3: 98.53 tok/s  (predicted_n=300)
+  run 4: 98.87 tok/s  (predicted_n=300)
+  run 5: 97.78 tok/s  (predicted_n=300)
+  run 6: 99.01 tok/s  (predicted_n=300)
+  run 7: 99.48 tok/s  (predicted_n=300)
+  run 8: 98.51 tok/s  (predicted_n=300)
+  run 9: 98.77 tok/s  (predicted_n=300)
+  run10: 98.53 tok/s  (predicted_n=300)
+  run11: 98.90 tok/s  (predicted_n=300)
+  run12: 99.18 tok/s  (predicted_n=300)
+  run13: 98.93 tok/s  (predicted_n=300)
+  run14: 98.86 tok/s  (predicted_n=300)
+  run15: 99.17 tok/s  (predicted_n=300)
+  run16: 98.91 tok/s  (predicted_n=300)
+  run17: 99.46 tok/s  (predicted_n=300)
+  run18: 99.25 tok/s  (predicted_n=300)
+  run19: 99.38 tok/s  (predicted_n=300)
+  run20: 99.67 tok/s  (predicted_n=300)
+
+=== summary ===
+{
+  "name": "nemotron-mtp-prod-5851a8e50",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-04T23:48:07Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 475,
+      "tps_mean": 811.9,
+      "tps_median": 861.4
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 1626.3,
+      "tps_median": 1667.9
+    },
+    "5000": {
+      "n": 4474,
+      "tps_mean": 1790.0,
+      "tps_median": 1812.8
+    },
+    "12000": {
+      "n": 10697,
+      "tps_mean": 1953.5,
+      "tps_median": 1954.9
+    }
+  },
+  "decode": {
+    "mean": 98.98,
+    "median": 98.92,
+    "min": 97.78,
+    "max": 99.67,
+    "stdev": 0.44,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 760.0,
+    "draft_tokens": 5223.0,
+    "accepted": 5220.0,
+    "acceptance_pct": 99.9,
+    "accepted_per_draft": 6.87
+  },
+  "peak_vram_mib": 22978.5,
+  "peak_vram_gib": 22.44
+}
+
+wrote /data/llm/benchmarks/minicpm5-15b-20261205/nemotron-mtp-prod-5851a8e50.json

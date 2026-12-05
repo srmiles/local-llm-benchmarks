@@ -189,3 +189,9 @@ Raw results: `/data/llm/benchmarks/20260909-spark-x25/` — also committed under
 - [llama.cpp PR #27868 — Spark2_5ForCausalLM support](https://github.com/ggml-org/llama.cpp/pull/27868) (merged 2026-09-06)
 - [Ornith 1.5-9B — production chat](../production/ornith-1.5-9b.md) · [Qwen3.8-9B-Distill — the previous challenger](qwen3.8-9b-distill.md)
 - Findings **#52–#54**
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Spark-X2.5-4B + 1.7B draft (b10867)** (Q4_K_M + 1.7B Q4_K_M, `draft-simple`): rejected — +6.8% decode for −29% prefill and +60% VRAM (finding #55)
+- **Spark-X2.5-4B ⭐ (b10867)** (Q4_K_M, **no drafter**): **benched 2026-09-09** — beats Ornith 1.5-9B+MTP on decode, prefill and VRAM; needs a quality bake-off before any cutover
+- **Spark-X2.5-4B (b10867)** (Q8_0, no drafter): rejected — −35.9% decode vs Q4_K_M for +1.65 GiB

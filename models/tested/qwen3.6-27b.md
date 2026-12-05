@@ -36,3 +36,8 @@
 Roughly half Gemma 4 26B-A4B's decode throughput at similar VRAM budget. Confirms the dense-vs-MoE pattern already established with Devstral 24B and Gemma 4 12B dense.
 
 **Re-tested 2026-07-19 on b10068** to see whether the XMX+oneDNN FA path (which lifted Ornith's dense-9B GQA by +42%) would rescue dense-27B. It didn't — 374 tok/s cold prefill actually slightly WORSE than the earlier ~380 tok/s number. Decode ~18 tok/s vs ~22 tok/s previously. b10068's dense-model wins on Ornith 9B don't scale up to Qwen 3.6-27B dense; the model is still bandwidth-bound on this card at this size. **Finding 5 (MoE > dense on Battlemage) holds firmly** — confirming that the 35B-A3B MoE variants (49 tok/s decode with MTP) dominate this dense-27B (18 tok/s) at similar VRAM.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Qwen 3.6-27B** (Q4_K_XL): tested; bartowski build
+- **Qwen 3.6-27B (LM Studio Vulkan)** (Q4_K): historical Vulkan baseline

@@ -114,3 +114,7 @@ Endpoint: `POST /v1/embeddings` (OpenAI-compatible). Prefix inputs with `query: 
 - Image: `llama.cpp:sycl-f16` (b10068, commit `571d0d540`)
 - Isolated: Ornith + embed prod + TEI all running; bench container was only additional process. B60 had ~11.4 GiB free before this bench.
 - Quant: community Q4_K_M by [zenmagnets](https://huggingface.co/zenmagnets/Nemotron-3-Embed-1B-Q4_K_M-GGUF).
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Nemotron-3-Embed-1B** (llama.cpp SYCL): dim 2048, multilingual, RTEB 72.4; **6-9× slower** than EG (FA broken on ministral3 arch)

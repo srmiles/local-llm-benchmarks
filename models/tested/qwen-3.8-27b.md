@@ -103,3 +103,7 @@ docker run -d --name "$NAME" \
 - **Card 2 is otherwise unused** — no other services co-resident on `level_zero:1` yet. Full 24 GiB minus 22.8 GiB in-use = ~1.2 GiB headroom, not enough to co-load another meaningful model. Future card-2 tenants will need Qwen 3.8 stopped or moved to a smaller quant first.
 - **Rollback:** if a llama.cpp build regresses Qwen 3.8 support, image tag `llama.cpp:sycl-f16-b10256-safe` and `-b10215-safe` are on disk. Note that b10215 and earlier **do not** have the SYCL Mamba PRs (#26612, #26643) — Qwen 3.8 loads but will be visibly slower. Real rollback target for this model is b10433 → newer, not b10433 → older.
 - **Not currently routed to by any client.** Available for direct-hit testing at `http://llm.local:8010/v1/chat/completions`. Formal routing (e.g. via headroom-proxy or a Litellm layer) is a separate decision.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Qwen 3.8-27B + native MTP + vision (tested, b10433)** (Q4_K_M + Q4_0 MTP + Q8_0 mmproj): **parked** 2026-08-15. ~~revisit when SYCL SSM gets XMX GEMM~~ — **that diagnosis was wrong** (finding #25): this is the dense-27B bandwidth wall, not the SSM layers. Nothing upstream will fix it. *\*acceptance is prompt-dominated on this model — 53.5-55.8% on real prompts, 84.6-96.9% on the filler prompt; see the 08-27 note*

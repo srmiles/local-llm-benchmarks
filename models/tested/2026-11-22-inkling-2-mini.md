@@ -58,3 +58,18 @@ Prefill gets slower as the prompt gets longer (93.6 → 55.6 from pp512 to pp204
 - upstream adds those SYCL kernels for `inkling2_loop`
 
 Then re-run on mainline (`Mainline_Support` files) and on the patched series.
+
+## 2026-12-05 re-check (master `230c2d5d6`): still blocked on SYCL
+
+- **Attention:** SYCL still rejects flash attention with a bias (`ggml-sycl.cpp:7862`, "K/V row lists and bias are not supported"). No open PR addresses it.
+- **Router `SCALE`:** SYCL still requires a contiguous `src0` (`ggml-sycl.cpp:7752`).
+  - Draft PR [#32784](https://github.com/ggml-org/llama.cpp/pull/32784) adds a strided path.
+  - The PR reports that with `-fa off`, splits drop from 290 to 2. Decode on a B70 goes from about 24 to 26 tok/s; a commenter saw about 38 to 42.
+- **Mainline now has the drafters:** DSpark ([#32218](https://github.com/ggml-org/llama.cpp/pull/32218)) and DFlash2 ([#33073](https://github.com/ggml-org/llama.cpp/pull/33073)).
+- **Other backends:** the CUDA and Vulkan Inkling fusions do not apply to SYCL.
+- **Weights:** moved to `/docker/llm-cold-models` (NAS) on 2026-12-05.
+- **Decision:** not re-benched. Revisit when #32784 merges or SYCL gains FA bias support.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Inkling 2 Mini (Unsloth fork b12588)** (UD-Q4_K_XL (NVFP4 experts)): **not viable on SYCL:** banded FA + router SCALE on CPU, 290 splits (finding #69). Output correct

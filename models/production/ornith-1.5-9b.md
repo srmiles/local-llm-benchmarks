@@ -118,3 +118,7 @@ Card 2 (`-c2` variant) is the same with `ONEAPI_DEVICE_SELECTOR=level_zero:1`, `
 - The 1.0-9B build history — through Vulkan → b9948 → b10068 → b10215 → b10256 → b10433 — is preserved in the archived [tested/ornith-1.0-9b.md](../tested/ornith-1.0-9b.md)
 - pi.dev win rate 66.7% (1.0-9B, July 2026). Re-measure pending on 1.5-9B.
 - KB dual-eval score .80 (36/45, 1.0-9B). Re-measure pending on 1.5-9B.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Ornith 1.5-9B + MTP ⭐ (b10433)** (Q4_K_M + protoLabsAI Q8_0 head): **production chat (both cards)** — cutover 2026-08-21

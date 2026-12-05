@@ -196,3 +196,9 @@ docker run -d --name llamacpp-sycl \
 - 256K context loads but leaves zero margin; 128K–192K is the safe range
 - **`--spec-draft-n-max` is a free +10%** and is not set in the launcher. See the sweep at the top of Benchmarks; the ceiling on this card is 7 for *any* drafted model (finding #30), and this model's own optimum inside that is 5.
 - **VRAM co-residence:** QAT Q4_0 + MTP at 17.5 GiB fits alongside current prod stack (embed 2.65 + TEI 0.9 = 3.55 GiB non-chat) with 3 GiB headroom. Q4_K_M at 19.7 GiB is also workable with 0.8 GiB headroom. Both are much more co-res friendly than the historical 22.9 GiB Q4_K_M b10068 configuration.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Gemma 4 26B-A4B QAT + MTP ⭐ (b10433 re-bench 2026-08-21)** (QAT Q4_0 + Google MTP Q8_0): **reasoning fallback** — QAT regression cleared; 2.90 accepted/draft. **n-max swept 2026-08-21 at both harness and production sampling: peak is `--spec-draft-n-max 5`, +9.9% / +10.2%** (findings #30, #32); 8 falls off the same cliff Nemotron does
+- **Gemma 4 26B-A4B Q4_K_M + MTP (b10433)** (Q4_K_M + Google MTP Q8_0): prior bench; QAT now preferred after 2026-08-21
+- **Gemma 4 26B-A4B (it) baseline** (Q4_K_M): original locked prod (pre-MTP)

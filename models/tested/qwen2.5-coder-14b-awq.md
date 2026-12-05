@@ -41,3 +41,7 @@ pi.dev → tool-shim (:8003, regex rewriter) → lsv-container (:8001, vLLM-XPU,
 ```
 
 Retired when the shim + Qwen 14B combination failed the multi-turn edit-tool reliability check and the migration path to newer MoE architectures required either substantial vLLM patching or a stack swap.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Qwen2.5-Coder-14B AWQ** (AWQ int4 (vLLM-XPU)): retired; cross-stack reference

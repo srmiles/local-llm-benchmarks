@@ -1,0 +1,50 @@
+{
+  "name": "minicpm5-15b-dspark",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-04T23:37:21Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 466,
+      "tps_mean": 1004.4,
+      "tps_median": 1097.3
+    },
+    "2000": {
+      "n": 1798,
+      "tps_mean": 1837.6,
+      "tps_median": 1922.5
+    },
+    "5000": {
+      "n": 4468,
+      "tps_mean": 1844.5,
+      "tps_median": 1839.0
+    },
+    "12000": {
+      "n": 10685,
+      "tps_mean": 1767.3,
+      "tps_median": 1768.1
+    }
+  },
+  "decode": {
+    "mean": 127.55,
+    "median": 128.56,
+    "min": 111.07,
+    "max": 129.9,
+    "stdev": 4.0,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 767.0,
+    "draft_tokens": 5219.0,
+    "accepted": 5207.0,
+    "acceptance_pct": 99.8,
+    "accepted_per_draft": 6.79
+  },
+  "peak_vram_mib": 15833.6,
+  "peak_vram_gib": 15.46
+}

@@ -1,0 +1,50 @@
+{
+  "name": "nemotron-3.5-lightning-clean",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-05T01:00:14Z",
+  "load_seconds": 15.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 969.2,
+      "tps_median": 1026.1
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 1818.4,
+      "tps_median": 1845.7
+    },
+    "5000": {
+      "n": 4473,
+      "tps_mean": 1937.3,
+      "tps_median": 1946.4
+    },
+    "12000": {
+      "n": 10696,
+      "tps_mean": 2050.8,
+      "tps_median": 2052.8
+    }
+  },
+  "decode": {
+    "mean": 130.49,
+    "median": 130.54,
+    "min": 128.91,
+    "max": 131.27,
+    "stdev": 0.63,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 760.0,
+    "draft_tokens": 5220.0,
+    "accepted": 5220.0,
+    "acceptance_pct": 100.0,
+    "accepted_per_draft": 6.87
+  },
+  "peak_vram_mib": 23181.5,
+  "peak_vram_gib": 22.64
+}

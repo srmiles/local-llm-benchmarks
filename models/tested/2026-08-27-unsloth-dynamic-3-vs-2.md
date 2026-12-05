@@ -237,3 +237,10 @@ Everything is in `/data/llm/benchmarks/20260826-ud3vs2/` on `llm.local`:
 | `evidence-manifest.txt` | file sizes, HF blob sizes for both revisions, LFS SHA256s, and the raw `gguf-types.py` output behind every histogram here |
 
 The KLD base logits (`kld-base.dat`, 15.2 GB) cost ~127 MB per chunk, which is what caps chunk count — 120 chunks was chosen to fit alongside four model files, not for statistical reasons. Nemotron `:8011` is torn down for the whole run and restored by an EXIT trap; a `systemd-run --on-active=3h` safety restore was armed alongside it in case the driving session died.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Qwen 3.8-27B — unsloth UD 2.0 (`sycl-f16-allfixes`)** (UD-Q4_K_XL 17.92 GB + unsloth MTP head): fastest of the four arms — **prefer 2.0 over 3.0 when you want tok/s** (finding #44). Pooled over 16 interleaved runs. Not directly comparable to the 23.0 row above: different prompt, sampling and `ignore_eos`
+- **Qwen 3.8-27B — unsloth UD 3.0 (`sycl-f16-allfixes`)** (UD-Q4_K_XL 17.56 GB + unsloth MTP head): **most faithful** to Q8_0 of the four (mean KLD 0.00453) but 9.5% slower to decode — more block types, mechanism unproven
+- **Qwen 3.8-27B — unsloth UD 2.0** (UD-Q3_K_XL 13.44 GB): **40% of Q4_K_XL's decode while 25% smaller** — the ladder stops paying below Q4_K (finding #45)
+- **Qwen 3.8-27B — unsloth UD 3.0** (UD-Q3_K_XL 13.15 GB): **do not deploy** — token `-1` reaches the batch and the slot 500s permanently once a drafter is attached; `/health` stays 200 (finding #46)

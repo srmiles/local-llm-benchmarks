@@ -15,6 +15,58 @@ Snapshot of the build notes as they stood in the README on 2026-10-24. Per-relea
 ## Updates
 
 
+- **2026-12-05** — **llm2.local back in service (06:36 UTC) and benched.**
+  - **Outage cause:** the 2026-12-01 00:06 `systemctl reboot` after `apt full-upgrade` never finished POST. The Z390 I AORUS PRO WIFI came back on BIOS **F3 (2018)** instead of **F10a (2025)**, which left no 64-bit PCI window and no Resizable BAR.
+  - **Effect:** the Intel runtime dropped the B580 ("Resizable BAR not detected"; `sycl-ls` showed only the CPU). llama.cpp crash-looped and TEI fell back to the CPU.
+  - **Fix:** reflash F10a, then set Above 4G = Enabled and Re-Size BAR = Auto. The B580 BAR is back to 16 GiB at `0x6000000000`.
+  - **B580 numbers** ([`probe.py`](../configs/benchmarks/20261205-prod-probe/probe.py) plus `bench-candidate.py`; request counters show only bench traffic):
+
+    | Slot | Result |
+    |---|---|
+    | E2B + MTP | 272.0 tok/s decode, 5,041 / 5,304 prefill @ 2K / 12K |
+    | Embed | 28,452 tok/s single, 158 emb/s batch 64 |
+    | Rerank | 74 ms / 25 pairs |
+    | llm.local B60 card 1, same probe | embed 26,504 tok/s / 140 emb/s, rerank 69 ms |
+
+- **2026-12-05** — **Cold-model archive: llm.local `/` went from 97 % (15 GB free) to 75 % (110 GB free).** 8 directories (~112 GB) were moved to the NAS at `/docker/llm-cold-models`, with a symlink left at each original path:
+  - `bench-models/{qwen4-35b-a3b, mellum21, decision, lfm3-1.7b}`
+  - `clover-35b-a3b-GGUF`, `xing4.0-29b-a4b-GGUF`, `Inkling-2-Mini-GGUF`
+  - `lmstudio-community`: the Gemma-26B fallback weights, which are not running
+  - Script: `/data/llm/launch/move-cold-models-20261205.sh` (log alongside it).
+  - **Gotcha:** `lmstudio-community` contained root-owned `.cache/huggingface` stubs. `rm` failed, which left a near-empty real directory. The fix was `sudo rm` + `ln -s` + `[ -L ]`.
+  - Kept local: everything mounted by a running container, and the A/B bench copies (`bench-models/gemma-4-26B`, `gemma-4-E2B`), because the Gemma-26B check is still pending.
+- **2026-12-05** — **`:8006` E2B (categorise-c1) promoted to `llama.cpp:sycl-f16-e339c7d31-clean`** at 02:29 UTC via `promote-slot.sh` (log `/data/llm/launch/promote-e339c7d31-8006.log`). Health 200, `b0-unknown`. A real categorise request returned `**Repair**` at 70 / 104 tok/s. Rollback: `IMAGE=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ./start-llamacpp-sycl-categorise-card1.sh`.
+  - **llm2.local (192.168.1.252) was unreachable** at the time (no ping, SSH timeout), so the `categorise.srmiles.com` pool served 502 on about half of requests: its `:8009` member is down. This was not caused by the promotion; llm2 was not touched.
+  - Still on prod: `:8002` Ornith (ambiguous), `:8004` embed (no harness test), llm2 slots (B580 not benched).
+- **2026-12-05** — **[A/B before any further promotion](../models/tested/2026-12-05-e339c7d31-ab.md): `e339c7d31-clean` vs prod `5851a8e50-patched`, 4 models × 2 rounds, card 2, 00:41–01:22 UTC, 0 CCS resets.**
+  - Nemotron +31 % (confirmed) and E2B +7 % both pass.
+  - Ornith is ambiguous on MTP acceptance.
+  - **Gemma 4 26B fails: prefill −89 %, decode −30 %** (#75).
+  - Embed and llm2's B580 were not benched. No other slot has been promoted.
+
+- **2026-12-05** — **`:8011` Nemotron promoted to `llama.cpp:sycl-f16-e339c7d31-clean` (unpatched). Qwen4-35B-A3B benched.**
+  - **Promotion:** `promote-slot.sh start-llamacpp-nemotron-agent.sh llamacpp-nemotron 8011 llama.cpp:sycl-f16-e339c7d31-clean` at 00:04 UTC.
+    - Reason: the same-window bench showed 130.8 vs 98.9 tok/s (#73).
+    - It reports `build_info b0-unknown` (the build has no git metadata), so identify it by image ID `9276e576635b`.
+    - Verified with real generations and 0 CCS resets.
+    - **No card-2 soak ran first. Production `:8011` is the soak.**
+    - Rollback: `IMAGE=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ./start-llamacpp-nemotron-agent.sh`.
+    - The other five slots stay on `5851a8e50-patched`.
+  - **[Qwen4-35B-A3B](../models/tested/2026-12-05-qwen4-35b-a3b.md):**
+    - UD-Q3_K_XL with the n-gram table in RAM. 2 splits.
+    - 54.6 tok/s solo @ 128K. 69.9 with MTP @ 64K; 128K + MTP OOMs.
+    - About half Nemotron + MTP on the same image (#74).
+  - **Host:** llm.local root was at 98 %.
+    - Removed 13 old llama.cpp image tags (b10809-clean through 9d1878a43; the patched ones are in registry.srmiles.com) and 7.8 GB of build cache.
+    - Removed the MiniCPM5-15B download. Root is now about 90 % before the Qwen4 files.
+    - Kept: every image a launcher references (`llama.cpp:sycl-f16`, `b10809-patched`, `5851a8e50-patched`, …) and recent bench images.
+
+- **2026-12-05** — **MiniCPM5-15B-A2.5B benched on card 2 (brain-flagged 2026-12-03). The Nemotron control turned up a +32 % build gain.**
+  - **[Bench](../models/tested/2026-12-05-minicpm5-15b-a2.5b.md):** new unpatched image `llama.cpp:sycl-f16-e339c7d31-clean` (+ `-full`), master 2026-12-04, because `minicpm5_moe` needs b12847+. bartowski Q4_0 + official DSpark.
+  - 15B + DSpark 128.6 tok/s (99.8 %), 15.5 GiB @ 128K, 2 splits. Nemotron + MTP on the same image 130.8, so parity. Undrafted, the 15B is 30 % ahead (#72).
+  - **Nemotron + MTP: 130.8 on `e339c7d31-clean` vs 98.9 on prod `5851a8e50-patched`, same window** (#73). The MiniCPM5-2B control is +71 % vs b10867. Not promoted: soak and A/B per the runbook first.
+  - `:8011` down twice (about 7.5 min and about 6 min), restored and verified each time. No CCS resets.
+
 - **2026-11-22** — **Xing4.0-29B-A4B and Clover-35B-A3B-Preview benched on card 2. Neither displaces Nemotron. One CCS reset during Xing.**
   - **[Bench](../models/tested/2026-11-22-xing4.0-clover.md):** the same unpatched Unsloth b12588 binary as the Inkling run, bartowski Q4_0.
   - **Clover:** 2 splits, decode 70.3 undrafted, tg128 73.0 vs Nemotron 74.3, pp4096 1,404 vs 1,883, 21.2 GiB at 128K. No MTP head (#71).

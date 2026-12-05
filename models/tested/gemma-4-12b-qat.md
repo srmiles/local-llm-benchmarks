@@ -36,3 +36,7 @@ Tried using 12B QAT as spec-decoding drafter for the 26B-A4B target. Acceptance 
 ## Verdict
 
 Useful comparison point for the MoE-vs-dense pattern. Not viable as a standalone production model. Not viable as a drafter. Retired.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Gemma 4 12B + Google MTP (b10215)** (QAT Q4_0 + BF16 drafter): benched 2026-07-31; QAT beats dense despite finding #2

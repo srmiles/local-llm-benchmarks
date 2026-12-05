@@ -96,3 +96,7 @@ No `--pooling` flag — takes model default (CLS). Explicitly passing `--pooling
 - Image: `llama.cpp:sycl-f16` (b10068, commit `571d0d540`)
 - Isolated: prod stack (Ornith 9B, EmbeddingGemma, TEI) all running; bench container on `:8009` added ~0.6 GiB VRAM, no other change
 - Both LFM2 and EG bench used identical probe script and prompts
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **LFM2.5-Embedding-350M** (llama.cpp SYCL): dim 1024, 11 languages; parity single, EG wins batched 3.2×

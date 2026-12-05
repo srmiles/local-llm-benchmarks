@@ -26,3 +26,7 @@ Gemma 3's chat template rejects the `system` role — brain's categorise system 
 ## Verdict
 
 Fast enough on paper, but the template-fix requirement plus lower decode than Qwen3-4B-Instruct-2507 (~94 tok/s) made it a clear loss for the categorise slot. Not adopted.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Gemma 3 4B** (Q4_K_M): system-role template issue

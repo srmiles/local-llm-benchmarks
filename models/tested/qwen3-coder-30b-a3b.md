@@ -36,3 +36,7 @@ Cycled through Hermes tool-call parser (needed regex shim), then Qwen's native t
 - AWQ path: needed `_C.get_cuda_view_from_cpu_tensor` CUDA-only kernel; unusable
 - llama.cpp SYCL runs cleanly at both 32K and 128K with Q8_0 KV
 - `--cache-ram 0` was required at one point to avoid Gemma-adjacent SWA bug; unclear if still needed
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Qwen3-Coder-30B-A3B** (UD-Q4_K_XL): tested; capability too poor for pi.dev

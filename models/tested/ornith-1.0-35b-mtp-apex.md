@@ -90,3 +90,7 @@ Otherwise this file stays as a data point: Ornith 35B on B60 needs K-quants + MT
 - Coordination window: brain-eval handoff `46e4232929f`, ~10-minute :8002 downtime for VRAM
 - Isolated: Ornith 9B prod stopped for bench; embed + TEI stayed up
 - Full bench script preserved at `/tmp/ornith35_bench2.py` on llm.local
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Ornith 1.0-35B MTP APEX** (APEX I-Compact (IQ)): tested 2026-07-22; VLM-capable

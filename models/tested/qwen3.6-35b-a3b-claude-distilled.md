@@ -66,3 +66,7 @@ Trade-off: **Claude-style tight reasoning** vs the Kimi variant's verbose chains
 ## Next steps if considered
 
 Same KB dual-eval + pi.dev win rate bake-off as any promotion candidate. Plus: sanity check that the Claude-style tight reasoning holds vs Ornith on multi-step tool-heavy tasks — that's the specific advantage this variant promises.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Qwen 3.6-35B-A3B Claude distilled** (APEX-MTP Compact): tight-reasoning distillation; only 35B-A3B that co-res cleanly

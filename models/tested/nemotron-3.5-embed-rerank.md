@@ -107,3 +107,9 @@ xe 0000:0b:00.0: [drm] Tile0: GT0: Timedout job: seqno=6, ... in python [543369]
 After the reset the process spun at 100% of one host thread with the card at 50 W (41 W idle) — the `urEventWait` spin signature from finding #43. It was terminated; the engine reset was clean this time, and `:8011` came back on card 2 with no further faults. **Throughput before the fault was low enough that a full two-dataset run would have taken ~2 hours** (no progress counter was logged; the estimate is from 47 min for under one dataset).
 
 **Verdict: Rerank-8B is not runnable on this stack today** — not in TEI, not in llama.cpp, and not stably in PyTorch-XPU (finding #63).
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Nemotron-3.5-Embed-8B** (llama.cpp SYCL (b11850)): dim 4096; **beats EG on prose** (scifact 0.837 vs 0.791, nfcorpus 0.423 vs 0.386 NDCG@10), loses code; ~16× slower
+- **Nemotron-3.5-Embed-1B** (llama.cpp SYCL (b11850)): dim 2048; **loses to EG on all three BEIR sets**; exact parity with NVIDIA's reference
+- **Nemotron-3.5-Rerank-8B** (none works): not loadable in TEI 1.9.3 or llama.cpp; PyTorch-XPU GPU-faulted mid-run (finding #63). Also: **bge-reranker-v2-m3 lowers NDCG@10 on EmbeddingGemma's top 50** (finding #62)

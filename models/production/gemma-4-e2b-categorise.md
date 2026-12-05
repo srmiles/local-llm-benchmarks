@@ -322,3 +322,7 @@ Recommended: Option 1 unless Gemma MTP drafter appears. Option 3 if you want to 
 | **Under contention decode** | 12 tps (with Ornith active on same B60) |
 | Categorise quality vs Ornith 9B on 10-task bench | matches 9/10 tasks |
 | JSON validity | 10/10 |
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Gemma 4 E2B + Google MTP ⭐** (QAT Q4_0 + BF16 drafter): **production categorise slot** on card 2 `:8009`; 4.7× wall-clock vs Ornith on categorise

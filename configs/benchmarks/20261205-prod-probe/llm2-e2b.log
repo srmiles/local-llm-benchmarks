@@ -1,0 +1,100 @@
+=== e2b-b580-llm2 healthy after 0s ===
+=== warmup ===
+
+=== prefill (3 samples/size, cache_prompt=false, server prompt_ms) ===
+  size~500 s1: n=476 ms=202.6 tps=2349
+  size~500 s2: n=476 ms=144.2 tps=3300
+  size~500 s3: n=474 ms=137.0 tps=3459
+  MEAN ~500: 3036 tok/s
+
+  size~2000 s1: n=1809 ms=1240.7 tps=1458
+  size~2000 s2: n=1810 ms=359.1 tps=5041
+  size~2000 s3: n=1806 ms=356.1 tps=5072
+  MEAN ~2000: 3857 tok/s
+
+  size~5000 s1: n=4477 ms=1026.7 tps=4361
+  size~5000 s2: n=4474 ms=893.1 tps=5009
+  size~5000 s3: n=4477 ms=915.1 tps=4892
+  MEAN ~5000: 4754 tok/s
+
+  size~12000 s1: n=10696 ms=2016.6 tps=5304
+  size~12000 s2: n=10694 ms=2023.4 tps=5285
+  size~12000 s3: n=10695 ms=2011.1 tps=5318
+  MEAN ~12000: 5302 tok/s
+
+=== decode + acceptance (20 runs x 300 tok, temp=0.6 top-p=0.95 top-k=20) ===
+  run 1: 280.66 tok/s  (predicted_n=300)
+  run 2: 236.04 tok/s  (predicted_n=11)
+  run 3: 280.65 tok/s  (predicted_n=300)
+  run 4: 228.81 tok/s  (predicted_n=11)
+  run 5: 232.86 tok/s  (predicted_n=11)
+  run 6: 280.38 tok/s  (predicted_n=300)
+  run 7: 281.54 tok/s  (predicted_n=300)
+  run 8: 281.38 tok/s  (predicted_n=300)
+  run 9: 233.20 tok/s  (predicted_n=11)
+  run10: 280.66 tok/s  (predicted_n=300)
+  run11: 281.86 tok/s  (predicted_n=300)
+  run12: 277.86 tok/s  (predicted_n=300)
+  run13: 282.64 tok/s  (predicted_n=300)
+  run14: DROPPED (server reported 0 tok/s)
+  run14: 0.00 tok/s  (predicted_n=1)
+  run15: 236.77 tok/s  (predicted_n=11)
+  run16: 236.03 tok/s  (predicted_n=11)
+  run17: 229.59 tok/s  (predicted_n=11)
+  run18: 271.98 tok/s  (predicted_n=300)
+  run19: 234.84 tok/s  (predicted_n=11)
+  run20: 234.09 tok/s  (predicted_n=11)
+
+=== summary ===
+{
+  "name": "e2b-b580-llm2",
+  "port": 8009,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-05T06:37:17Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 475,
+      "tps_mean": 3036.2,
+      "tps_median": 3300.3
+    },
+    "2000": {
+      "n": 1808,
+      "tps_mean": 3856.8,
+      "tps_median": 5040.7
+    },
+    "5000": {
+      "n": 4476,
+      "tps_mean": 4754.1,
+      "tps_median": 4892.2
+    },
+    "12000": {
+      "n": 10695,
+      "tps_mean": 5302.4,
+      "tps_median": 5304.0
+    }
+  },
+  "decode": {
+    "mean": 257.99,
+    "median": 271.98,
+    "min": 228.81,
+    "max": 282.64,
+    "stdev": 23.97,
+    "n": 19
+  },
+  "spec": {
+    "drafts": 777.0,
+    "draft_tokens": 2321.0,
+    "accepted": 2303.0,
+    "acceptance_pct": 99.2,
+    "accepted_per_draft": 2.96
+  },
+  "peak_vram_mib": 5424.8,
+  "peak_vram_gib": 5.3
+}
+
+wrote e2b-b580-llm2.json

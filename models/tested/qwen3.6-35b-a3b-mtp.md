@@ -154,3 +154,9 @@ If it wins those, this replaces Ornith. If not, sits in `tested/` as the "reason
 - Image: `llama.cpp:sycl-f16` (b10068)
 - Isolated: yes (Ornith stopped, only bench + embed + rerank running)
 - Note: initial 2026-07-19 base bench used `unsloth/Qwen3.6-35B-A3B-GGUF` (base, no MTP file). Retest here uses the correct `-MTP-GGUF` repo variant.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Qwen 3.6-35B-A3B-MTP ⭐** (UD-Q4_K_XL): Ornith-parity speed at 4× params; needs smaller quant for co-res
+- **Qwen 3.6-35B-A3B-MTP** (UD-Q4_K_S): -23% decode from MTP acceptance drop (finding #13)
+- **Qwen 3.6-35B-A3B-MTP** (UD-IQ4_XS): -36% decode; IQ quants underperform K quants on B60

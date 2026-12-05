@@ -160,3 +160,9 @@ The `tei:xpu-ipex-nomemleak` image built for rerank Just Works for embedding mod
 - **gpt-oss-20b** on dedicated agentic slot — quality bake-off vs Ornith on tool-calling tasks
 - **Qwen 3.6-35B-A3B-MTP** revisit — no longer VRAM-blocked, could displace Gemma 4 26B-A4B as reasoning fallback
 - **DFlash decoder-contract** — watch upstream llama.cpp for merge; if it lands before 2nd B60, Laguna XS.2 becomes much more interesting
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Laguna XS-2.1** (Q4_K_M): MoE + SWA; DFlash drafter needs Poolside fork; deferred
+- **gpt-oss-20b** (Q4_K_M (MXFP4 native)): no MTP; potential Ornith alternative pending qualitative bake-off
+- **Qwen3-Embedding-0.6B** (TEI XPU-IPEX): MTEB 64.3 (+13% quality) but 40-70% slower than EG

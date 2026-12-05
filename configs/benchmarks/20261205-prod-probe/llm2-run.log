@@ -1,0 +1,8 @@
+== before-e2b 06:37:17 cat=21/4 emb=3 rr=1
+e2b rc=0
+== after-e2b 06:37:56 cat=62029/870 emb=3 rr=1
+{"mode": "embed", "port": 8004, "single_tokens": 1502, "single_tok_s": 28452.1, "batch64_emb_s": 158.0, "runs": 10}
+== after-embed 06:38:04 cat=62029/870 emb=173259 rr=1
+{"mode": "rerank", "port": 8008, "pairs": 25, "median_ms": 74.2, "min_ms": 53.8, "runs": 10}
+== after-rerank 06:38:06 cat=62029/870 emb=173259 rr=13
+ALLDONE
