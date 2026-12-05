@@ -15,6 +15,13 @@ Snapshot of the build notes as they stood in the README on 2026-10-24. Per-relea
 ## Updates
 
 
+- **2026-12-05** — **Cold-model archive: llm.local `/` went from 97 % (15 GB free) to 75 % (110 GB free).** 8 directories (~112 GB) were moved to the NAS at `/docker/llm-cold-models`, with a symlink left at each original path:
+  - `bench-models/{qwen4-35b-a3b, mellum21, decision, lfm3-1.7b}`
+  - `clover-35b-a3b-GGUF`, `xing4.0-29b-a4b-GGUF`, `Inkling-2-Mini-GGUF`
+  - `lmstudio-community`: the Gemma-26B fallback weights, which are not running
+  - Script: `/data/llm/launch/move-cold-models-20261205.sh` (log alongside it).
+  - **Gotcha:** `lmstudio-community` contained root-owned `.cache/huggingface` stubs. `rm` failed, which left a near-empty real directory. The fix was `sudo rm` + `ln -s` + `[ -L ]`.
+  - Kept local: everything mounted by a running container, and the A/B bench copies (`bench-models/gemma-4-26B`, `gemma-4-E2B`), because the Gemma-26B check is still pending.
 - **2026-12-05** — **`:8006` E2B (categorise-c1) promoted to `llama.cpp:sycl-f16-e339c7d31-clean`** at 02:29 UTC via `promote-slot.sh` (log `/data/llm/launch/promote-e339c7d31-8006.log`). Health 200, `b0-unknown`. A real categorise request returned `**Repair**` at 70 / 104 tok/s. Rollback: `IMAGE=llama.cpp:sycl-f16-5851a8e50-patched-dc0403520 ./start-llamacpp-sycl-categorise-card1.sh`.
   - **llm2.local (192.168.1.252) was unreachable** at the time (no ping, SSH timeout), so the `categorise.srmiles.com` pool served 502 on about half of requests: its `:8009` member is down. This was not caused by the promotion; llm2 was not touched.
   - Still on prod: `:8002` Ornith (ambiguous), `:8004` embed (no harness test), llm2 slots (B580 not benched).
