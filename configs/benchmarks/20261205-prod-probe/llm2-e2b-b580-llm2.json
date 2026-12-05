@@ -1,0 +1,50 @@
+{
+  "name": "e2b-b580-llm2",
+  "port": 8009,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-05T06:37:17Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 475,
+      "tps_mean": 3036.2,
+      "tps_median": 3300.3
+    },
+    "2000": {
+      "n": 1808,
+      "tps_mean": 3856.8,
+      "tps_median": 5040.7
+    },
+    "5000": {
+      "n": 4476,
+      "tps_mean": 4754.1,
+      "tps_median": 4892.2
+    },
+    "12000": {
+      "n": 10695,
+      "tps_mean": 5302.4,
+      "tps_median": 5304.0
+    }
+  },
+  "decode": {
+    "mean": 257.99,
+    "median": 271.98,
+    "min": 228.81,
+    "max": 282.64,
+    "stdev": 23.97,
+    "n": 19
+  },
+  "spec": {
+    "drafts": 777.0,
+    "draft_tokens": 2321.0,
+    "accepted": 2303.0,
+    "acceptance_pct": 99.2,
+    "accepted_per_draft": 2.96
+  },
+  "peak_vram_mib": 5424.8,
+  "peak_vram_gib": 5.3
+}

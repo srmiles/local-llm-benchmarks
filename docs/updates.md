@@ -15,6 +15,19 @@ Snapshot of the build notes as they stood in the README on 2026-10-24. Per-relea
 ## Updates
 
 
+- **2026-12-05** — **llm2.local back in service (06:36 UTC) and benched.**
+  - **Outage cause:** the 2026-12-01 00:06 `systemctl reboot` after `apt full-upgrade` never finished POST. The Z390 I AORUS PRO WIFI came back on BIOS **F3 (2018)** instead of **F10a (2025)**, which left no 64-bit PCI window and no Resizable BAR.
+  - **Effect:** the Intel runtime dropped the B580 ("Resizable BAR not detected"; `sycl-ls` showed only the CPU). llama.cpp crash-looped and TEI fell back to the CPU.
+  - **Fix:** reflash F10a, then set Above 4G = Enabled and Re-Size BAR = Auto. The B580 BAR is back to 16 GiB at `0x6000000000`.
+  - **B580 numbers** ([`probe.py`](../configs/benchmarks/20261205-prod-probe/probe.py) plus `bench-candidate.py`; request counters show only bench traffic):
+
+    | Slot | Result |
+    |---|---|
+    | E2B + MTP | 272.0 tok/s decode, 5,041 / 5,304 prefill @ 2K / 12K |
+    | Embed | 28,452 tok/s single, 158 emb/s batch 64 |
+    | Rerank | 74 ms / 25 pairs |
+    | llm.local B60 card 1, same probe | embed 26,504 tok/s / 140 emb/s, rerank 69 ms |
+
 - **2026-12-05** — **Cold-model archive: llm.local `/` went from 97 % (15 GB free) to 75 % (110 GB free).** 8 directories (~112 GB) were moved to the NAS at `/docker/llm-cold-models`, with a symlink left at each original path:
   - `bench-models/{qwen4-35b-a3b, mellum21, decision, lfm3-1.7b}`
   - `clover-35b-a3b-GGUF`, `xing4.0-29b-a4b-GGUF`, `Inkling-2-Mini-GGUF`

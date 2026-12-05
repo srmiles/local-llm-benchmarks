@@ -44,15 +44,15 @@ Decode <b>266.7 t/s</b><br>
 <td align="center" valign="top" width="33%">
 <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="96"><br>
 <b><a href="models/production/embeddinggemma-300m.md">EmbeddingGemma 300M</a></b><br><sub>QAT Q8_0 · :8004</sub><br><br>
-Prefill <b>23,208 t/s @ 1.8K ¹</b><br>
-Decode <b>n/a (embedding)</b><br>
+Throughput <b>26,504 tok/s</b> <sub>(1.5K-token input)</sub><br>
+Batch <b>140 emb/s</b> <sub>(64 × ~200 tokens)</sub><br>
 <sub>llama.cpp <code>b12123-dc0403520</code></sub>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" width="96"><br>
 <b><a href="models/production/bge-reranker-v2-m3.md">bge-reranker-v2-m3</a></b><br><sub>fp16 · :8008</sub><br><br>
-Prefill <b>109 ms / 25 pairs ¹</b><br>
-Decode <b>n/a (rerank)</b><br>
+Latency <b>69 ms</b> <sub>(25 pairs, median)</sub><br>
+&nbsp;<br>
 <sub>llama.cpp n/a · TEI xpu-ipex</sub>
 </td>
 </tr>
@@ -67,29 +67,29 @@ Prefill is at 2K / 12K tokens. LLM cards: mean of the two rounds of the [2026-12
 <td align="center" valign="top" width="33%">
 <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="96"><br>
 <b><a href="models/production/gemma-4-e2b-categorise.md">Gemma 4 E2B</a></b><br><sub>QAT Q4_0 + MTP · :8009</sub><br><br>
-Prefill <b>not measured</b><br>
-Decode <b>~240 t/s ²</b><br>
+Prefill <b>5,041 / 5,304 t/s</b><br>
+Decode <b>272.0 t/s</b><br>
 <sub>llama.cpp <code>b12123-dc0403520</code></sub>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" width="96"><br>
 <b><a href="models/production/embeddinggemma-300m.md">EmbeddingGemma 300M</a></b><br><sub>QAT Q8_0 · :8004</sub><br><br>
-Prefill <b>not measured</b><br>
-Decode <b>n/a (embedding)</b><br>
+Throughput <b>28,452 tok/s</b> <sub>(1.5K-token input)</sub><br>
+Batch <b>158 emb/s</b> <sub>(64 × ~200 tokens)</sub><br>
 <sub>llama.cpp <code>b12123-dc0403520</code></sub>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" width="96"><br>
 <b><a href="models/production/bge-reranker-v2-m3.md">bge-reranker-v2-m3</a></b><br><sub>fp16 · :8008</sub><br><br>
-Prefill <b>not measured</b><br>
-Decode <b>n/a (rerank)</b><br>
-<sub>llama.cpp n/a · TEI</sub>
+Latency <b>74 ms</b> <sub>(25 pairs, median)</sub><br>
+&nbsp;<br>
+<sub>llama.cpp n/a · TEI xpu-ipex</sub>
 </td>
 </tr>
 </table>
 
-¹ From the embedding / rerank tables below, measured on an earlier build.
-² The steady-state rate of the promotion check on 2026-11-05 ([details](models/tested/2026-11-05-5851a8e50-gemma4-graph-opt.md)), not a harness run. llm2.local was unreachable on 2026-12-05, so its build could not be re-read live.
+Embed and rerank cards on both hosts: [`probe.py`](configs/benchmarks/20261205-prod-probe/probe.py), 2026-12-05, median of 10 after 2 warmups. llm2 E2B: the same harness as the LLM cards, run on llm2 itself (σ 24, MTP acceptance 99.2 %, 5.3 GiB peak).
+Every 2026-12-05 run read the slot's request counters before and after: only the bench's own requests landed, so no load-balancer traffic is mixed in (finding #33). [Raw results](configs/benchmarks/20261205-prod-probe/).
 
 ## Builds
 
