@@ -77,3 +77,8 @@ docker run -d --name llamacpp-rerank \
 - Custom TEI image (`tei:xpu-ipex-fix`) applies IPEX patches missing from upstream tei-xpu image
 - Endpoints: Tailscale `http://100.70.193.48:8008/rerank`, LAN `http://192.168.1.253:8008`
 - Both containers can coexist; brain hybrid-search rerank stage points at `:8008` by default
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **bge-reranker-v2-m3 ⭐** (**TEI XPU-IPEX :8008 + :8013**): prod (7-9× faster than llama.cpp)
+- **bge-reranker-v2-m3 (fallback)** (llama.cpp SYCL :8007): retired 2026-07-19

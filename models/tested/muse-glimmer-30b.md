@@ -150,3 +150,7 @@ Not downloaded (skipped for text-only bench):
 - [Perception Encoder paper (2504.13181)](https://huggingface.co/papers/2504.13181) — ViT-G/14 vision encoder
 - [llama.cpp PR #26841 — model: Muse Glimmer Support](https://github.com/ggml-org/llama.cpp/pull/26841) — arch merge, commit `62bf73d25`
 - [Meta's Muse Spark Safety & Preparedness Report](https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report/)
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Muse Glimmer-30B + DFlash** (K-Quant-17GB (Meta official)): Meta 2026-08 drop; multimodal; DFlash drafter; **bandwidth-bound at ~24 tps ceiling on B60**; only vision-capable option in tested lineup

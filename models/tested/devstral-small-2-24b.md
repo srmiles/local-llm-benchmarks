@@ -23,3 +23,7 @@
 ## Verdict
 
 Dense 24B decode is ~2.5× slower than Gemma 4 26B-A4B (44 tok/s) on the same hardware. Illustrates Finding 5 from the blog: **MoE beats parameter count on Battlemage.** No capability advantage on pi.dev workload to justify the throughput hit — not pursued.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Devstral Small 2 24B** (UD-Q4_K_XL): dense penalty visible

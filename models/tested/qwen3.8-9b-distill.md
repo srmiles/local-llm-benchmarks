@@ -142,3 +142,7 @@ Raw bench results: `/data/llm/benchmarks/20260821/qwen3.8-9b-distill-mtp.json`, 
 - [Our MTP head upload](https://huggingface.co/srmiles/Qwen3.8-9B-Distill-MTP-GGUF) · [upload doc](../hf-uploads/qwen3.8-9b-distill-mtp.md)
 - [Ornith 1.5-9B — production chat](../production/ornith-1.5-9b.md)
 - [Full bench write-up + findings #25-#32](2026-08-21-tier1-tier2-bench.md)
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Qwen3.8-9B-Distill + MTP (b10566)** (Q4_K_M + self-converted Q8_0 head): **+13.5% decode over Ornith 1.5-9B** at equal VRAM/prefill; arch-identical so the prod launcher works unchanged. Head is worth **+30.5% decode for −14.6% prefill and +3.85 GiB** (finding #31). Needs a qualitative bake-off before any cutover

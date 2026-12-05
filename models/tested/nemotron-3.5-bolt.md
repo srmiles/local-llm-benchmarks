@@ -74,3 +74,8 @@ Both rounds abort on the first draft pass, before any token, with **zero kernel 
 ## The void first attempt
 
 The first E4B run on 2026-10-24 crashed the card into `UR_RESULT_ERROR_DEVICE_LOST` and took a host reboot to recover. **That was a scheduling bug in the bench chain, not this model**: `:8011` was restarted onto card 2 underneath the bench, so two tenants shared the card (23.9 GiB peak). Every number above is from the post-reboot rerun with a card-empty guard before each launch; the void results are not committed. Full account: finding **#59**.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Nemotron 3.5 Bolt E4B + DFlash (b11850)** (Q4_K_M + DFlash BF16, n-max 7): 32–44% DFlash acceptance at `--reasoning off`; no case vs Gemma 4 E2B on speed
+- **Nemotron 3.5 Bolt 74B-A9B-24GB (b11850)** (native 2-bit: IQ2_XXS experts + NVFP4 SSM): fits one B60; slow, cause not established. DFlash drafter **crashes** on an ggml-sycl `supports_op` gap (finding #60)

@@ -120,3 +120,7 @@ Raw bench results: `/data/llm/benchmarks/20260821/ling-3.0-tiny.json`.
 - [bartowski GGUF](https://huggingface.co/bartowski/Ling-3.0-tiny-GGUF) — the mainline-support signal for a new arch
 - [Full bench write-up + findings #25-#32](2026-08-21-tier1-tier2-bench.md)
 - [Candidate sweep that shortlisted it](2026-08-21-new-candidates-sweep.md)
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Ling-3.0-tiny (b10566)** (Q4_K_M): **Rejected** — prefill *decreases* with context (2,293 @ 2K → 1,218 @ 12K), backwards vs every other model, and categorise is prefill-heavy. No drafter available. Needed the b10566 build to load at all

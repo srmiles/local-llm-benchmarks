@@ -31,3 +31,7 @@ Same dense-24B throughput ceiling as Devstral. No unique capability advantage. R
 
 - Was reloaded once with `TTL=0` after LM Studio JIT auto-reloaded it with wrong defaults after idle
 - The TTL=0 pattern became a standard defensive setting during the LM Studio period
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Mistral-Small-3.1-24B** (Q4_K_M): tested Vulkan era

@@ -96,3 +96,7 @@ docker run -d --name llamacpp-sycl-c2 \
 - [APEX quantization method](https://github.com/localai-org/apex-quant)
 - Companion bench: `models/tested/ornith-1.5-35b-a3b-single-card.md` (bartowski IQ4_XS)
 - Baseline: `models/tested/ornith-1.5-9b-first-bench.md`
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Ornith 1.5-35B-A3B (mudler APEX) (b10433)** (APEX-MTP-Compact 17.4 GB + embedded MTP Q8_0): **worse than bartowski** — APEX compression breaks target/drafter alignment (finding #24)

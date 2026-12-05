@@ -121,3 +121,7 @@ Raw bench results: `/data/llm/benchmarks/20260821/lfm2.5-8b-a1b-dspark.json`.
 - [LFM2 architecture paper (2511.23404)](https://huggingface.co/papers/2511.23404)
 - [llama.cpp `docs/speculative.md`](https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md) — `draft-dspark` usage and block-size clamping
 - [Full bench write-up + findings #25-#32](2026-08-21-tier1-tier2-bench.md)
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **LFM2.5-8B-A1B + DSpark (b10566)** (Q4_K_M + DSpark Q8_0): Fastest categorise candidate — vs Gemma 4 E2B's 138.8 and 3,681 @ *2K*. DSpark drafts **wide**: 5.51 accepted/draft at n-max 7 vs MTP's ~3 (finding #29). Blocked on the 3.4 GiB categorise budget, not on merit

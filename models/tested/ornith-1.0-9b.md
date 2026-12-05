@@ -115,3 +115,7 @@ docker run -d --name llamacpp-sycl \
   - **Prefill probe:** Server-side prompt_ms across 4 sizes × 3 samples on both builds. b10068 shows ~3% uplift at 8K/12K, flat at smaller sizes — no regression.
   - **Conclusion:** b10068 is not broken. The "46% acceptance" was small-N greedy variance on a non-deterministic path, not a build issue. Prod acceptance range under real workload (68-76%) is the ground truth. See brain handoff 12eb5d317b9 / reply 89b93f252af / probe results 73c09662d14.
 - **Version stamping bug documented** — `build_info` reports `579 (074944998)` on b9948 and `699 (571d0d540)` on b10068. Commit hashes are correct; version integers are bogus (llama.cpp's fallback numbering fired because our build didn't pass `-DLLAMA_BUILD_NUMBER=<tag>` at cmake time). Fix on next build.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Ornith 1.0-9B + MTP (b10433)** (Q4_K_M + Q8_0 head): superseded 2026-08-21

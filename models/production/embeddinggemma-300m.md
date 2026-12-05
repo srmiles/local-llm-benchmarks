@@ -55,3 +55,8 @@ docker run -d --name llamacpp-embed \
 - Warm-standby on brain host (CPU llama.cpp, byte-identical GGUF) covers B60 outages without re-indexing
 - Endpoints: Tailscale `http://100.76.185.66:8004/v1/embeddings`, LAN `http://192.168.1.90:8004`
 - Container is stateless — safe to restart anytime; brain will re-poll health
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **EmbeddingGemma-300M ⭐** (llama.cpp SYCL :8004 + :8012): **prod embed** (dim 768, ~57 RTEB); wins single-embed by 1.85× vs TEI
+- **EmbeddingGemma-300M (A/B)** (TEI XPU-IPEX): TEI wins batch throughput but loses single-embed (finding #22)

@@ -65,3 +65,7 @@ docker run -d --name bench-sycl \
 Not a chat replacement. But **potentially interesting as a specialized "hard reasoning" endpoint** users hit explicitly for math, code walkthroughs, or `/deep_review` — accepting the latency in exchange for careful chain-of-thought. If we ever stand up a second model slot, this is a candidate for that role.
 
 Also worth an eval-runner check to see if Kimi-distilled reasoning actually solves problems Ornith fails on — that's the whole reason to accept the latency.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Qwen 3.6-35B-A3B Kimi distilled** (IQ4_XS): fastest cold prefill benched; verbose reasoning; no MTP

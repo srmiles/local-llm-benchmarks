@@ -239,3 +239,7 @@ Raw bench results: `/data/llm/benchmarks/20260821/nemotron-3.5-lightning-30b-a3b
 - [Full bench write-up + findings #25-#32](2026-08-21-tier1-tier2-bench.md)
 - [Candidate sweep that shortlisted it](2026-08-21-new-candidates-sweep.md)
 - [`docs/findings.md`](../../docs/findings.md) — #25 (SSM), #26 (quant ladder), #27 + #30 (n-max)
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Nemotron 3.5 Lightning 30B-A3B + MTP ⭐ DEPLOYED :8011 (b10566)** (Q4_0 + MTP Q8_0): **99.5-100% acceptance at every n-max — best on this stack.** Beats Gemma 4 26B-A4B on every axis. **Run it at `--spec-draft-n-max 7`** (+16.3% free; 8 falls off a 34% cliff — finding #30). Needs the whole card (no co-residence). `nemotron_h` barely quantises: ladder floors at 17.5 GiB, Q4_K_M is 23.73 GiB and **cannot fit** — Q4_0 is the only sensible pick (finding #26)

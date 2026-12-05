@@ -69,3 +69,7 @@ Then re-run on mainline (`Mainline_Support` files) and on the patched series.
 - **Other backends:** the CUDA and Vulkan Inkling fusions do not apply to SYCL.
 - **Weights:** moved to `/docker/llm-cold-models` (NAS) on 2026-12-05.
 - **Decision:** not re-benched. Revisit when #32784 merges or SYCL gains FA bias support.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Inkling 2 Mini (Unsloth fork b12588)** (UD-Q4_K_XL (NVFP4 experts)): **not viable on SYCL:** banded FA + router SCALE on CPU, 290 splits (finding #69). Output correct

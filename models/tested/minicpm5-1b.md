@@ -95,3 +95,7 @@ hf_hub_download(
 )"
 ```
 ~2s download at HF xet speeds; file kept at `/data/llm/MiniCPM5-1B-GGUF/`.
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **MiniCPM5-1B** (Q4_K_M): fastest tested; JSON fence issue on categorise

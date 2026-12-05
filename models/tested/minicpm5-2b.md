@@ -133,3 +133,8 @@ Raw results: `/data/llm/benchmarks/20260909-round2/`, committed under [`configs/
 - [Model card](https://huggingface.co/openbmb/MiniCPM5-2B) · [GGUF](https://huggingface.co/openbmb/MiniCPM5-2B-GGUF) · [DSpark](https://huggingface.co/openbmb/MiniCPM5-2B-DSpark)
 - [MiniCPM5-1B — the predecessor](minicpm5-1b.md) · [Gemma 4 E2B — categorise incumbent](../production/gemma-4-e2b-categorise.md)
 - Findings **#55–#57**
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **MiniCPM5-2B + DSpark ⭐ (b10867)** (Q4_K_M + DSpark Q8_0, n-max 7 / p-min 0.6): **benched 2026-09-09** — fastest decode in this repo; VRAM likely blocks it on the 12 GiB B580
+- **MiniCPM5-2B (solo) (b10867)** (Q4_K_M, no drafter): **highest prefill in this repo** — the config to bake off against E2B for categorise

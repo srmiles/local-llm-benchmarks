@@ -66,3 +66,7 @@ Fits (20 GB / 24 GB, 4 GB headroom). Works. Tool-calls correctly. But at 31 tok/
 - `huggingface_hub` Python library (with `hf-xet` extra) hit ~20 MB/s vs ~3 MB/s for curl — **10× faster**
 - Total download time via xet: ~14 min for 16.6 GB
 - Install needed `--break-system-packages --ignore-installed` due to stale click package
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **Qwen 3.6-35B-A3B base** (UD-Q3_K_M): superseded by MTP variant

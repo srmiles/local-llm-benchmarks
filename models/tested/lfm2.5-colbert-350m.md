@@ -99,3 +99,7 @@ bge is faster because it's a fused cross-encoder — one forward pass produces o
 - Isolated: prod stack + bench container on `:8009`, `-fa off` required
 - Full bench script preserved at `/tmp/colbert_rerank_bench2.py` on llm.local
 - Skiplist masking omitted for latency bench (has no throughput effect; matters for retrieval quality)
+
+## Status notes (moved from the README, 2026-12-05)
+
+- **LFM2.5-ColBERT-350M** (llama.cpp SYCL): 2.7× slower than bge; per-token vector storage 21× if used as retriever
