@@ -1,0 +1,10 @@
+== 2026-12-11T23:31:01Z download done
+== 2026-12-11T23:31:01Z STOPPED nemotron
+card2 empty (dev 1, 415 MiB)
+== 2026-12-11T23:31:02Z started b70-bench
+== 2026-12-11T23:31:32Z healthy after ~35s
+== 2026-12-11T23:31:39Z sample rc=0 timings: "timings":{"cache_n":0,"predicted_ms":2557.3450380470604,"predicted_n":300,"predicted_per_second":116.91813015123452,"prompt_ms":4080.4852140136063,"prompt_n":37,"prompt_per_second":9.067549092674307}
+== 2026-12-11T23:31:39Z teardown + restore nemotron
+== 2026-12-11T23:32:02Z nemotron healthy, generated "content":"OK"
+== 2026-12-11T23:32:02Z peak VRAM MiB: 21864
+== 2026-12-11T23:32:02Z DONE

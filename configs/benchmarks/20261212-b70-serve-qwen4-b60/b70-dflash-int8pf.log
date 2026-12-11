@@ -1,0 +1,99 @@
+=== b70-dflash-int8pf healthy after 0s ===
+=== warmup ===
+
+=== prefill (3 samples/size, cache_prompt=false, server prompt_ms) ===
+  size~500 s1: n=473 ms=136.9 tps=3456
+  size~500 s2: n=472 ms=144.9 tps=3257
+  size~500 s3: n=477 ms=143.2 tps=3332
+  MEAN ~500: 3348 tok/s
+
+  size~2000 s1: n=1804 ms=1259.6 tps=1432
+  size~2000 s2: n=1806 ms=342.6 tps=5271
+  size~2000 s3: n=1804 ms=348.5 tps=5176
+  MEAN ~2000: 3960 tok/s
+
+  size~5000 s1: n=4473 ms=3077.2 tps=1454
+  size~5000 s2: n=4474 ms=823.9 tps=5430
+  size~5000 s3: n=4471 ms=834.9 tps=5355
+  MEAN ~5000: 4080 tok/s
+
+  size~12000 s1: n=10696 ms=2265.5 tps=4721
+  size~12000 s2: n=10696 ms=1886.9 tps=5669
+  size~12000 s3: n=10692 ms=1896.7 tps=5637
+  MEAN ~12000: 5342 tok/s
+
+=== decode + acceptance (20 runs x 300 tok, temp=0.6 top-p=0.95 top-k=20) ===
+  run 1: 414.43 tok/s  (predicted_n=300)
+  run 2: 424.24 tok/s  (predicted_n=300)
+  run 3: 421.71 tok/s  (predicted_n=300)
+  run 4: 422.74 tok/s  (predicted_n=300)
+  run 5: 425.00 tok/s  (predicted_n=300)
+  run 6: 420.35 tok/s  (predicted_n=300)
+  run 7: 419.37 tok/s  (predicted_n=300)
+  run 8: 420.16 tok/s  (predicted_n=300)
+  run 9: 422.52 tok/s  (predicted_n=300)
+  run10: 424.44 tok/s  (predicted_n=300)
+  run11: 422.62 tok/s  (predicted_n=300)
+  run12: 421.37 tok/s  (predicted_n=300)
+  run13: 415.17 tok/s  (predicted_n=300)
+  run14: 423.31 tok/s  (predicted_n=300)
+  run15: 422.09 tok/s  (predicted_n=300)
+  run16: 421.72 tok/s  (predicted_n=300)
+  run17: 422.75 tok/s  (predicted_n=300)
+  run18: 424.49 tok/s  (predicted_n=300)
+  run19: 422.88 tok/s  (predicted_n=300)
+  run20: 423.47 tok/s  (predicted_n=300)
+
+=== summary ===
+{
+  "name": "b70-dflash-int8pf",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-11T23:40:57Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 3348.2,
+      "tps_median": 3331.8
+    },
+    "2000": {
+      "n": 1805,
+      "tps_mean": 3959.6,
+      "tps_median": 5175.9
+    },
+    "5000": {
+      "n": 4473,
+      "tps_mean": 4079.6,
+      "tps_median": 5354.9
+    },
+    "12000": {
+      "n": 10695,
+      "tps_mean": 5342.3,
+      "tps_median": 5637.2
+    }
+  },
+  "decode": {
+    "mean": 421.74,
+    "median": 422.57,
+    "min": 414.43,
+    "max": 425.0,
+    "stdev": 2.8,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 0,
+    "draft_tokens": 0,
+    "accepted": 0,
+    "acceptance_pct": null,
+    "accepted_per_draft": null
+  },
+  "peak_vram_mib": 22047.3,
+  "peak_vram_gib": 21.53
+}
+
+wrote /data/llm/benchmarks/b70-qwen4-20261212/b70-dflash-int8pf.json

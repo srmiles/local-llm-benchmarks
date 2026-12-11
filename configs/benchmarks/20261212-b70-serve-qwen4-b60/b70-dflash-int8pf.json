@@ -1,0 +1,50 @@
+{
+  "name": "b70-dflash-int8pf",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-11T23:40:57Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 3348.2,
+      "tps_median": 3331.8
+    },
+    "2000": {
+      "n": 1805,
+      "tps_mean": 3959.6,
+      "tps_median": 5175.9
+    },
+    "5000": {
+      "n": 4473,
+      "tps_mean": 4079.6,
+      "tps_median": 5354.9
+    },
+    "12000": {
+      "n": 10695,
+      "tps_mean": 5342.3,
+      "tps_median": 5637.2
+    }
+  },
+  "decode": {
+    "mean": 421.74,
+    "median": 422.57,
+    "min": 414.43,
+    "max": 425.0,
+    "stdev": 2.8,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 0,
+    "draft_tokens": 0,
+    "accepted": 0,
+    "acceptance_pct": null,
+    "accepted_per_draft": null
+  },
+  "peak_vram_mib": 22047.3,
+  "peak_vram_gib": 21.53
+}

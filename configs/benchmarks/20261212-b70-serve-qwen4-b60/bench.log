@@ -1,0 +1,28 @@
+== 2026-12-11T23:34:14Z STOPPED nemotron
+card2 empty (dev 1, 415 MiB)
+== 2026-12-11T23:34:14Z b70-solo started: --max-len 65536 --spec off
+== 2026-12-11T23:34:44Z b70-solo healthy after ~35s; b70-serve: ready on http://0.0.0.0:8000 - model urakozz/Qwen4-35B-A3B-W4A16-g64-AutoRound-GPTQ; speculative decoding off; context 65536 ids; prefix cache off
+== 2026-12-11T23:36:17Z b70-solo harness rc=0
+== 2026-12-11T23:36:17Z b70-solo peak VRAM MiB: 22590
+card2 empty (dev 1, 415 MiB)
+== 2026-12-11T23:36:20Z b70-mtp started: --max-len 65536 --spec mtp
+== 2026-12-11T23:37:05Z b70-mtp healthy after ~50s; b70-serve: ready on http://0.0.0.0:8000 - model urakozz/Qwen4-35B-A3B-W4A16-g64-AutoRound-GPTQ; speculative decoding mtp, K <= 3 adaptive per step, lookup inside mtp; context 65536 ids; prefix cache o
+== 2026-12-11T23:38:02Z b70-mtp harness rc=0
+== 2026-12-11T23:38:02Z b70-mtp peak VRAM MiB: 22031
+card2 empty (dev 1, 415 MiB)
+== 2026-12-11T23:38:05Z b70-dflash started: --max-len 65536 --spec auto
+== 2026-12-11T23:39:00Z b70-dflash healthy after ~60s; b70-serve: ready on http://0.0.0.0:8000 - model urakozz/Qwen4-35B-A3B-W4A16-g64-AutoRound-GPTQ; speculative decoding dflash, K <= 7 adaptive per request; context 65536 ids; prefix cache off
+== 2026-12-11T23:39:51Z b70-dflash harness rc=0
+== 2026-12-11T23:39:51Z b70-dflash peak VRAM MiB: 22019
+card2 empty (dev 1, 415 MiB)
+== 2026-12-11T23:39:55Z b70-dflash-int8pf started: --max-len 65536 --spec auto --prefill-backend l0-int8
+== 2026-12-11T23:40:50Z b70-dflash-int8pf healthy after ~60s; b70-serve: ready on http://0.0.0.0:8000 - model urakozz/Qwen4-35B-A3B-W4A16-g64-AutoRound-GPTQ; speculative decoding dflash, K <= 7 adaptive per request; context 65536 ids; prefix cache off
+== 2026-12-11T23:41:42Z b70-dflash-int8pf harness rc=0
+== 2026-12-11T23:41:42Z b70-dflash-int8pf peak VRAM MiB: 22047
+card2 empty (dev 1, 415 MiB)
+== 2026-12-11T23:41:45Z b70-dflash-128k started: --max-len 131072 --spec auto
+== 2026-12-11T23:42:40Z b70-dflash-128k healthy after ~60s; b70-serve: ready on http://0.0.0.0:8000 - model urakozz/Qwen4-35B-A3B-W4A16-g64-AutoRound-GPTQ; speculative decoding dflash, K <= 7 adaptive per request; context 131072 ids; prefix cache off
+== 2026-12-11T23:42:46Z b70-dflash-128k peak VRAM MiB: 21817
+== 2026-12-11T23:42:49Z restore nemotron
+== 2026-12-11T23:43:04Z nemotron healthy, generated "content":"OK"
+== 2026-12-11T23:43:04Z DONE
