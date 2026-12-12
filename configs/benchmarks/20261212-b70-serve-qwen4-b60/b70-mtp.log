@@ -1,0 +1,99 @@
+=== b70-mtp healthy after 0s ===
+=== warmup ===
+
+=== prefill (3 samples/size, cache_prompt=false, server prompt_ms) ===
+  size~500 s1: n=471 ms=143.3 tps=3287
+  size~500 s2: n=474 ms=143.0 tps=3314
+  size~500 s3: n=469 ms=146.0 tps=3212
+  MEAN ~500: 3271 tok/s
+
+  size~2000 s1: n=1803 ms=1260.1 tps=1431
+  size~2000 s2: n=1807 ms=371.3 tps=4866
+  size~2000 s3: n=1806 ms=373.3 tps=4837
+  MEAN ~2000: 3712 tok/s
+
+  size~5000 s1: n=4471 ms=3015.3 tps=1483
+  size~5000 s2: n=4475 ms=874.6 tps=5116
+  size~5000 s3: n=4473 ms=875.5 tps=5109
+  MEAN ~5000: 3903 tok/s
+
+  size~12000 s1: n=10694 ms=2328.6 tps=4592
+  size~12000 s2: n=10693 ms=2016.2 tps=5303
+  size~12000 s3: n=10693 ms=2015.2 tps=5306
+  MEAN ~12000: 5067 tok/s
+
+=== decode + acceptance (20 runs x 300 tok, temp=0.6 top-p=0.95 top-k=20) ===
+  run 1: 368.32 tok/s  (predicted_n=300)
+  run 2: 383.30 tok/s  (predicted_n=300)
+  run 3: 381.49 tok/s  (predicted_n=300)
+  run 4: 381.86 tok/s  (predicted_n=300)
+  run 5: 382.78 tok/s  (predicted_n=300)
+  run 6: 536.80 tok/s  (predicted_n=300)
+  run 7: 460.52 tok/s  (predicted_n=300)
+  run 8: 382.52 tok/s  (predicted_n=300)
+  run 9: 378.73 tok/s  (predicted_n=300)
+  run10: 383.08 tok/s  (predicted_n=300)
+  run11: 381.92 tok/s  (predicted_n=300)
+  run12: 383.02 tok/s  (predicted_n=300)
+  run13: 347.53 tok/s  (predicted_n=300)
+  run14: 461.24 tok/s  (predicted_n=300)
+  run15: 379.94 tok/s  (predicted_n=300)
+  run16: 518.23 tok/s  (predicted_n=300)
+  run17: 382.28 tok/s  (predicted_n=300)
+  run18: 381.14 tok/s  (predicted_n=300)
+  run19: 384.70 tok/s  (predicted_n=300)
+  run20: 374.56 tok/s  (predicted_n=300)
+
+=== summary ===
+{
+  "name": "b70-mtp",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-11T23:37:12Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 471,
+      "tps_mean": 3271.0,
+      "tps_median": 3286.9
+    },
+    "2000": {
+      "n": 1805,
+      "tps_mean": 3711.5,
+      "tps_median": 4837.4
+    },
+    "5000": {
+      "n": 4473,
+      "tps_mean": 3902.8,
+      "tps_median": 5109.4
+    },
+    "12000": {
+      "n": 10693,
+      "tps_mean": 5067.4,
+      "tps_median": 5303.5
+    }
+  },
+  "decode": {
+    "mean": 401.7,
+    "median": 382.4,
+    "min": 347.53,
+    "max": 536.8,
+    "stdev": 50.61,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 0,
+    "draft_tokens": 0,
+    "accepted": 0,
+    "acceptance_pct": null,
+    "accepted_per_draft": null
+  },
+  "peak_vram_mib": 22031.1,
+  "peak_vram_gib": 21.51
+}
+
+wrote /data/llm/benchmarks/b70-qwen4-20261212/b70-mtp.json

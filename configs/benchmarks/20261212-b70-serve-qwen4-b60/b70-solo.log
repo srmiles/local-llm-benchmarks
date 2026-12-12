@@ -1,0 +1,99 @@
+=== b70-solo healthy after 0s ===
+=== warmup ===
+
+=== prefill (3 samples/size, cache_prompt=false, server prompt_ms) ===
+  size~500 s1: n=472 ms=143.9 tps=3280
+  size~500 s2: n=472 ms=140.8 tps=3353
+  size~500 s3: n=473 ms=135.6 tps=3488
+  MEAN ~500: 3374 tok/s
+
+  size~2000 s1: n=1808 ms=1299.0 tps=1392
+  size~2000 s2: n=1804 ms=360.9 tps=4999
+  size~2000 s3: n=1808 ms=362.1 tps=4993
+  MEAN ~2000: 3795 tok/s
+
+  size~5000 s1: n=4476 ms=3062.7 tps=1461
+  size~5000 s2: n=4473 ms=850.2 tps=5261
+  size~5000 s3: n=4473 ms=853.3 tps=5242
+  MEAN ~5000: 3988 tok/s
+
+  size~12000 s1: n=10693 ms=2256.9 tps=4738
+  size~12000 s2: n=10692 ms=1969.2 tps=5430
+  size~12000 s3: n=10698 ms=1968.1 tps=5436
+  MEAN ~12000: 5201 tok/s
+
+=== decode + acceptance (20 runs x 300 tok, temp=0.6 top-p=0.95 top-k=20) ===
+  run 1: 112.92 tok/s  (predicted_n=300)
+  run 2: 113.20 tok/s  (predicted_n=300)
+  run 3: 113.35 tok/s  (predicted_n=300)
+  run 4: 113.17 tok/s  (predicted_n=300)
+  run 5: 113.18 tok/s  (predicted_n=300)
+  run 6: 113.43 tok/s  (predicted_n=300)
+  run 7: 113.00 tok/s  (predicted_n=300)
+  run 8: 113.30 tok/s  (predicted_n=300)
+  run 9: 113.39 tok/s  (predicted_n=300)
+  run10: 113.32 tok/s  (predicted_n=300)
+  run11: 113.13 tok/s  (predicted_n=300)
+  run12: 113.44 tok/s  (predicted_n=300)
+  run13: 113.35 tok/s  (predicted_n=300)
+  run14: 113.24 tok/s  (predicted_n=300)
+  run15: 113.34 tok/s  (predicted_n=300)
+  run16: 113.39 tok/s  (predicted_n=300)
+  run17: 112.96 tok/s  (predicted_n=300)
+  run18: 113.23 tok/s  (predicted_n=300)
+  run19: 113.41 tok/s  (predicted_n=300)
+  run20: 113.08 tok/s  (predicted_n=300)
+
+=== summary ===
+{
+  "name": "b70-solo",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-11T23:34:52Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 472,
+      "tps_mean": 3373.6,
+      "tps_median": 3353.2
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 3794.7,
+      "tps_median": 4993.5
+    },
+    "5000": {
+      "n": 4474,
+      "tps_mean": 3988.1,
+      "tps_median": 5241.7
+    },
+    "12000": {
+      "n": 10694,
+      "tps_mean": 5201.2,
+      "tps_median": 5429.7
+    }
+  },
+  "decode": {
+    "mean": 113.24,
+    "median": 113.27,
+    "min": 112.92,
+    "max": 113.44,
+    "stdev": 0.16,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 0,
+    "draft_tokens": 0,
+    "accepted": 0,
+    "acceptance_pct": null,
+    "accepted_per_draft": null
+  },
+  "peak_vram_mib": 22589.9,
+  "peak_vram_gib": 22.06
+}
+
+wrote /data/llm/benchmarks/b70-qwen4-20261212/b70-solo.json

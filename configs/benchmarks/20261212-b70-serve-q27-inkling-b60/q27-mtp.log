@@ -1,0 +1,99 @@
+=== q27-mtp healthy after 0s ===
+=== warmup ===
+
+=== prefill (3 samples/size, cache_prompt=false, server prompt_ms) ===
+  size~500 s1: n=475 ms=784.6 tps=605
+  size~500 s2: n=474 ms=641.0 tps=739
+  size~500 s3: n=472 ms=633.6 tps=745
+  MEAN ~500: 697 tok/s
+
+  size~2000 s1: n=1807 ms=2401.1 tps=753
+  size~2000 s2: n=1807 ms=1841.9 tps=981
+  size~2000 s3: n=1807 ms=1842.0 tps=981
+  MEAN ~2000: 905 tok/s
+
+  size~5000 s1: n=4474 ms=4247.3 tps=1053
+  size~5000 s2: n=4474 ms=4250.4 tps=1053
+  size~5000 s3: n=4473 ms=4246.7 tps=1053
+  MEAN ~5000: 1053 tok/s
+
+  size~12000 s1: n=10694 ms=10419.8 tps=1026
+  size~12000 s2: n=10697 ms=10421.5 tps=1026
+  size~12000 s3: n=10693 ms=10427.0 tps=1026
+  MEAN ~12000: 1026 tok/s
+
+=== decode + acceptance (20 runs x 300 tok, temp=0.6 top-p=0.95 top-k=20) ===
+  run 1: 46.78 tok/s  (predicted_n=88)
+  run 2: 89.80 tok/s  (predicted_n=300)
+  run 3: 92.36 tok/s  (predicted_n=300)
+  run 4: 95.78 tok/s  (predicted_n=300)
+  run 5: 46.75 tok/s  (predicted_n=119)
+  run 6: 48.09 tok/s  (predicted_n=73)
+  run 7: 27.19 tok/s  (predicted_n=7)
+  run 8: 89.87 tok/s  (predicted_n=300)
+  run 9: 74.96 tok/s  (predicted_n=300)
+  run10: 90.19 tok/s  (predicted_n=300)
+  run11: 92.26 tok/s  (predicted_n=300)
+  run12: 96.43 tok/s  (predicted_n=300)
+  run13: 78.62 tok/s  (predicted_n=300)
+  run14: 93.32 tok/s  (predicted_n=300)
+  run15: 26.47 tok/s  (predicted_n=8)
+  run16: 48.31 tok/s  (predicted_n=94)
+  run17: 89.83 tok/s  (predicted_n=300)
+  run18: 95.74 tok/s  (predicted_n=300)
+  run19: 91.40 tok/s  (predicted_n=300)
+  run20: 92.43 tok/s  (predicted_n=300)
+
+=== summary ===
+{
+  "name": "q27-mtp",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-12T00:31:46Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 696.6,
+      "tps_median": 739.4
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 904.9,
+      "tps_median": 981.0
+    },
+    "5000": {
+      "n": 4474,
+      "tps_mean": 1053.1,
+      "tps_median": 1053.3
+    },
+    "12000": {
+      "n": 10695,
+      "tps_mean": 1026.1,
+      "tps_median": 1026.3
+    }
+  },
+  "decode": {
+    "mean": 75.33,
+    "median": 89.85,
+    "min": 26.47,
+    "max": 96.43,
+    "stdev": 24.5,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 0,
+    "draft_tokens": 0,
+    "accepted": 0,
+    "acceptance_pct": null,
+    "accepted_per_draft": null
+  },
+  "peak_vram_mib": 22546.5,
+  "peak_vram_gib": 22.02
+}
+
+wrote /data/llm/benchmarks/b70-q27-inkling-20261212/q27-mtp.json

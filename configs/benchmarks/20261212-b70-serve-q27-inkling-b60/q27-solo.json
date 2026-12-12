@@ -1,0 +1,50 @@
+{
+  "name": "q27-solo",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-12T00:26:50Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 475,
+      "tps_mean": 704.6,
+      "tps_median": 752.8
+    },
+    "2000": {
+      "n": 1808,
+      "tps_mean": 911.7,
+      "tps_median": 989.5
+    },
+    "5000": {
+      "n": 4473,
+      "tps_mean": 1146.7,
+      "tps_median": 1170.3
+    },
+    "12000": {
+      "n": 10694,
+      "tps_mean": 1199.8,
+      "tps_median": 1199.7
+    }
+  },
+  "decode": {
+    "mean": 26.54,
+    "median": 27.01,
+    "min": 20.37,
+    "max": 27.03,
+    "stdev": 1.49,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 0,
+    "draft_tokens": 0,
+    "accepted": 0,
+    "acceptance_pct": null,
+    "accepted_per_draft": null
+  },
+  "peak_vram_mib": 22816.8,
+  "peak_vram_gib": 22.28
+}

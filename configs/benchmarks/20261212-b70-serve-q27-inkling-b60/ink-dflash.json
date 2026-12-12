@@ -1,0 +1,50 @@
+{
+  "name": "ink-dflash",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-12T00:38:29Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 552,
+      "tps_mean": 1584.6,
+      "tps_median": 1581.4
+    },
+    "2000": {
+      "n": 2153,
+      "tps_mean": 2751.6,
+      "tps_median": 2804.2
+    },
+    "5000": {
+      "n": 5352,
+      "tps_mean": 3000.8,
+      "tps_median": 2997.9
+    },
+    "12000": {
+      "n": 12820,
+      "tps_mean": 2984.6,
+      "tps_median": 2985.7
+    }
+  },
+  "decode": {
+    "mean": 184.7,
+    "median": 215.4,
+    "min": 42.97,
+    "max": 267.2,
+    "stdev": 59.45,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 0,
+    "draft_tokens": 0,
+    "accepted": 0,
+    "acceptance_pct": null,
+    "accepted_per_draft": null
+  },
+  "peak_vram_mib": 22340.5,
+  "peak_vram_gib": 21.82
+}

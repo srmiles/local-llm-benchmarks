@@ -1,0 +1,32 @@
+== 2026-12-12T01:12:38Z STOPPED nemotron
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T01:12:39Z q4-dflash started: --max-len auto --spec auto
+== 2026-12-12T01:13:34Z q4-dflash healthy after ~60s; speculative decoding dflash context 65536 ids 
+== 2026-12-12T01:13:40Z q4-dflash peak VRAM MiB: 21821
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T01:13:43Z q4-solo started: --max-len auto --spec off
+== 2026-12-12T01:14:14Z q4-solo healthy after ~35s; speculative decoding off context 131072 ids 
+== 2026-12-12T01:14:21Z q4-solo peak VRAM MiB: 22051
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T01:14:24Z q27-solo started: --max-len auto --spec off
+== 2026-12-12T01:14:50Z q27-solo healthy after ~30s; speculative decoding off context 114432 ids 
+== 2026-12-12T01:15:02Z q27-solo peak VRAM MiB: 22430
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T01:15:05Z q27-mtp started: --max-len auto --spec mtp
+== 2026-12-12T01:15:40Z q27-mtp healthy after ~40s; speculative decoding mtp context 62464 ids 
+== 2026-12-12T01:15:48Z q27-mtp peak VRAM MiB: 22489
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T01:15:51Z q27-dflash started: --max-len auto --spec auto
+== 2026-12-12T01:16:46Z q27-dflash healthy after ~60s; speculative decoding dflash context 33536 ids 
+== 2026-12-12T01:16:52Z q27-dflash peak VRAM MiB: 22497
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T01:16:55Z ink-solo started: --max-len auto --spec off
+== 2026-12-12T01:17:20Z ink-solo healthy after ~30s; speculative decoding off context 130816 ids 
+== 2026-12-12T01:17:30Z ink-solo peak VRAM MiB: 22460
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T01:17:34Z ink-dflash started: --max-len auto --spec auto
+== 2026-12-12T01:17:59Z ink-dflash healthy after ~30s; speculative decoding dflash context 89344 ids 
+== 2026-12-12T01:18:19Z ink-dflash peak VRAM MiB: 22491
+== 2026-12-12T01:18:22Z restore nemotron
+== 2026-12-12T01:18:37Z nemotron healthy, generated "content":"OK"
+== 2026-12-12T01:18:37Z DONE
