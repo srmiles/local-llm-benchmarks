@@ -188,9 +188,6 @@ Decode = steady-state single-stream tok/s. Prefill measured at the context noted
 | Qwen 3.8-27B — unsloth UD 3.0 | UD-Q3_K_XL 13.15 GB | 27B dense hybrid | ⚠ **wedges** | 587 @ 12K | 16.13 GiB | — |
 | [Qwen 3.6-27B](models/tested/qwen3.6-27b.md) | Q4_K_XL | 27B dense | ~22 | ~380 | ~17 GB | — |
 | [Qwen3-Coder-30B-A3B](models/tested/qwen3-coder-30b-a3b.md) | UD-Q4_K_XL | 30B / 3B | ~38 | ~700 | ~20 GB | — |
-| [Qwen2.5-Coder-14B AWQ](models/tested/qwen2.5-coder-14b-awq.md) | AWQ int4 (vLLM-XPU) | 14B | 22.9 peak / 13-15 typical | **1,891 peak** | ~11 GB | — |
-| Qwen 3.6-27B (LM Studio Vulkan) | Q4_K | 27B | 33.6 | 97 @ 12K cold | 17.6 GB | — |
-| [Qwen 3.6-27B-A3B-Coder (OpenVINO GenAI)](models/tested/2026-08-27-openvino-qwen36-27b-a3b-coder.md) | int4 AWQ+SE g64 (OpenVINO IR) | 27B / 3B | 51.09 | – | 23 GiB peak | n/a |
 | [Qwen3-4B-Instruct-2507](models/retired/qwen3-4b-instruct-2507.md) | Q4_K_M | 4B | ~94 (60s under 4-way) | 766 aggregate | ~1 GB | — |
 
 ### Others (Meta, Poolside, OpenAI, Mistral, MiniCPM, LFM)
@@ -218,6 +215,21 @@ Decode = steady-state single-stream tok/s. Prefill measured at the context noted
 | [Devstral Small 2 24B](models/tested/devstral-small-2-24b.md) | UD-Q4_K_XL | 24B dense | ~18 | ~340 | ~15 GB |
 | [Mistral-Small-3.1-24B](models/tested/mistral-small-3.1-24b.md) | Q4_K_M | 24B dense | ~19 | ~350 | ~15 GB |
 | [MiniCPM5-1B](models/tested/minicpm5-1b.md) | Q4_K_M | 1.08B dense | **~187** | **4,642 @ 2K** | ~3 GB |
+
+## Alternative engines
+
+Engines other than llama.cpp SYCL, on the same cards. Decode is single-stream tok/s: undrafted / drafted. The b70-serve drafted figures are on the harness's filler prompt, which flatters drafters; the greedy code-sample figure is in brackets. Max context is for one 24 GB B60 with int8 KV, from `--max-len auto` unless marked.
+
+| Model | Engine | Quant | Decode | Prefill | Max context | VRAM | llama.cpp, same card |
+|---|---|---|---|---|---|---|---|
+| [Qwen4-35B-A3B](configs/benchmarks/20261212-b70-serve-qwen4-b60/PLAN.md) | [b70-serve](https://github.com/urakozz/intel-arc-inference-server) 1.8.0 (B60 experimental) | int4 g64 AutoRound | **113.3** / DFlash 2 421 [321] | **5,430 @ 12K** | 131k none · 131k DFlash 2 (explicit) | 21,817-22,590 MiB | 54.6 / MTP 69.9 · 1,555 @ 12K · 64k with MTP |
+| [Qwen3.8-27B](configs/benchmarks/20261212-b70-serve-q27-inkling-b60/RESULTS.md) | b70-serve 1.8.0 | int4 g64 AutoRound | 27.0 / MTP 89.9 [64.3] | 1,200 @ 12K | 114k none · 62k MTP · 34k DFlash 2 | 22,430-22,630 MiB | MTP 18.9 · 711 @ 12K |
+| [Inkling 2 Mini](configs/benchmarks/20261212-b70-serve-q27-inkling-b60/RESULTS.md) | b70-serve 1.8.0 | release NVFP4 / MXFP8 | **70.8** / DFlash 2 215 (σ 59) | 3,026 @ 12K | 131k none · 89k DFlash 2 | 21,617-22,491 MiB | 14.4 tg128, crashes @ 4K |
+| [Qwen2.5-Coder-14B AWQ](models/tested/qwen2.5-coder-14b-awq.md) | vLLM-XPU | AWQ int4 | 22.9 peak / 13-15 typical | **1,891 peak** | – | ~11 GB | – |
+| Qwen 3.6-27B | LM Studio Vulkan | Q4_K | 33.6 | 97 @ 12K cold | – | 17.6 GB | ~22 (Q4_K_XL) |
+| [Qwen 3.6-27B-A3B-Coder](models/tested/2026-08-27-openvino-qwen36-27b-a3b-coder.md) | OpenVINO GenAI | int4 AWQ+SE g64 (OpenVINO IR) | 51.09 | – | – | 23 GiB peak | – |
+
+b70-serve runs only Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.8-Flash-Next, Inkling 2 Mini and Kolibri-1, and none of our production models. Quality and agent evals have not been run.
 
 ## Embed / rerank benchmarks
 
