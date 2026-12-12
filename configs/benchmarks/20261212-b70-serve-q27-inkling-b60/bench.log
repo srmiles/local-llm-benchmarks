@@ -1,0 +1,33 @@
+== 2026-12-12T00:26:11Z download done
+== 2026-12-12T00:26:12Z STOPPED nemotron
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T00:26:12Z q27-solo started: --max-len 65536 --spec off
+== 2026-12-12T00:26:38Z q27-solo healthy after ~30s; b70-serve: ready on http://0.0.0.0:8000 - model urakozz/Qwen3.8-27B-W4A16-g64-AutoRound-GPTQ; parallel 1 card; speculative decoding off; context 65536 ids; prefix cache off
+== 2026-12-12T00:31:00Z q27-solo harness rc=0
+== 2026-12-12T00:31:00Z q27-solo peak VRAM MiB: 22630
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T00:31:04Z q27-mtp started: --max-len 65536 --spec mtp
+== 2026-12-12T00:31:39Z q27-mtp healthy after ~40s; b70-serve: ready on http://0.0.0.0:8000 - model urakozz/Qwen3.8-27B-W4A16-g64-AutoRound-GPTQ; parallel 1 card; speculative decoding mtp, K <= 3 adaptive per step, lookup inside mtp; context 65536 ids;
+== 2026-12-12T00:34:01Z q27-mtp harness rc=0
+== 2026-12-12T00:34:01Z q27-mtp peak VRAM MiB: 22546
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T00:34:04Z q27-dflash started: --max-len 65536 --spec auto
+== 2026-12-12T00:34:35Z !! q27-dflash not healthy (exited or 15 min)
+== 2026-12-12T00:34:35Z q27-dflash peak VRAM MiB: 18176
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T00:34:38Z q27-dflash-int8pf started: --max-len 65536 --spec auto --prefill-backend l0-int8
+== 2026-12-12T00:35:08Z !! q27-dflash-int8pf not healthy (exited or 15 min)
+== 2026-12-12T00:35:08Z q27-dflash-int8pf peak VRAM MiB: 18176
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T00:35:11Z ink-solo started: --max-len 65536 --spec off
+== 2026-12-12T00:35:21Z ink-solo healthy after ~15s; b70-serve: ready on http://0.0.0.0:8000 - model thinkingmachines/Inkling-2-Mini; parallel 1 card; speculative decoding off; context 65536 ids; prefix cache off
+== 2026-12-12T00:37:41Z ink-solo harness rc=0
+== 2026-12-12T00:37:41Z ink-solo peak VRAM MiB: 21617
+card2 empty (dev 1, 415 MiB)
+== 2026-12-12T00:37:44Z ink-dflash started: --max-len 65536 --spec auto
+== 2026-12-12T00:38:09Z ink-dflash healthy after ~30s; b70-serve: ready on http://0.0.0.0:8000 - model thinkingmachines/Inkling-2-Mini; parallel 1 card; speculative decoding dflash, K <= 7 adaptive per request, lookup inside dflash; context 65536 ids; pre
+== 2026-12-12T00:39:54Z ink-dflash harness rc=0
+== 2026-12-12T00:39:54Z ink-dflash peak VRAM MiB: 22337
+== 2026-12-12T00:39:57Z restore nemotron
+== 2026-12-12T00:40:23Z nemotron healthy, generated "content":"OK"
+== 2026-12-12T00:40:23Z DONE

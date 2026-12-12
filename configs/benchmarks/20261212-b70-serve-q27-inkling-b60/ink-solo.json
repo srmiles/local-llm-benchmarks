@@ -1,0 +1,50 @@
+{
+  "name": "ink-solo",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-12T00:35:31Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 552,
+      "tps_mean": 1784.5,
+      "tps_median": 1759.9
+    },
+    "2000": {
+      "n": 2153,
+      "tps_mean": 2788.5,
+      "tps_median": 2856.3
+    },
+    "5000": {
+      "n": 5351,
+      "tps_mean": 3022.9,
+      "tps_median": 3023.2
+    },
+    "12000": {
+      "n": 12819,
+      "tps_mean": 3024.8,
+      "tps_median": 3026.2
+    }
+  },
+  "decode": {
+    "mean": 70.78,
+    "median": 70.79,
+    "min": 70.48,
+    "max": 70.94,
+    "stdev": 0.12,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 0,
+    "draft_tokens": 0,
+    "accepted": 0,
+    "acceptance_pct": null,
+    "accepted_per_draft": null
+  },
+  "peak_vram_mib": 21616.8,
+  "peak_vram_gib": 21.11
+}
