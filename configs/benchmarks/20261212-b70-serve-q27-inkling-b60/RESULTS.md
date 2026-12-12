@@ -31,3 +31,22 @@ Readings:
   with DFlash 2 (`request:` lines in the server logs). That is well under the warm bench numbers. Qwen4's first request did
   not show this (116 vs 113). Not investigated; a warm repeat of the sample would tell.
 - Disk on llm.local: 12 GB free after these downloads.
+
+## Context-size probe, `--max-len auto` (2026-12-12 01:12-01:18Z UTC, [`probe-maxlen.sh`](probe-maxlen.sh), [`maxlen/`](maxlen/))
+
+Int8 KV, one B60, load plus one greedy sample each (all 7 samples correct). No faults; `:8011` restored.
+
+| Model, drafter | `auto` picked | Largest loaded explicitly | Engine plan at `auto` | xpu-smi peak |
+|---|---:|---:|---|---|
+| Qwen4-35B-A3B, none | **131,072** | – | 22.44 GB | 22,051 MiB |
+| Qwen4-35B-A3B, DFlash 2 | 65,536 | **131,072** (Qwen4 trial, 22.17 GB) | 22.17 GB | 21,821 MiB |
+| Qwen3.8-27B, none | **114,432** | – | 22.85 GB | 22,430 MiB |
+| Qwen3.8-27B, MTP | 62,464 | 65,536 (bench above) | 22.80 GB | 22,489 MiB |
+| Qwen3.8-27B, DFlash 2 | **33,536** | refused at 65,536 | 22.64 GB | 22,497 MiB |
+| Inkling 2 Mini, none | **130,816** | – | 22.88 GB | 22,460 MiB |
+| Inkling 2 Mini, DFlash 2 | 89,344 | – | 22.88 GB | 22,491 MiB |
+
+- `auto` is not always the ceiling. For Qwen4 with DFlash 2 it picked 64k, but an explicit 131,072 loaded and served in the
+  Qwen4 trial. For an exact maximum, step `--max-len` up until the engine refuses.
+- The drafter is the context trade. Qwen3.8-27B goes 114k with no drafter → 62k with MTP → 34k with DFlash 2.
+- Peaks sit at 21.8-22.5 GiB, close to the 22.5 GiB guard. The engine fills the card to about its own 1.5 GB reserve.
