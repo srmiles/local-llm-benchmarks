@@ -126,6 +126,7 @@ Card 1 carries four co-resident services (~20.5 GiB); card 2 runs Nemotron alone
 
 ## Latest
 
+- **2026-12-21** — **Muse Glimmer 1.5 30B** (Meta, dense 29.6B, QAT Q4_K) runs fully on one B60 on the stock `e339c7d31-clean` image: **80.1 tok/s with DFlash-2** (86.5 % acceptance) and 25.3 undrafted, with 1,018 prefill @ 12K and 21.57 GiB at 128K. It does not displace Nemotron + MTP (130.6). `--reasoning off` is not honoured. ([write-up](models/tested/2026-12-21-muse-glimmer-15-30b.md))
 - **2026-12-05** — **A/B of `e339c7d31-clean` vs prod:** Nemotron +31 % confirmed, E2B +7 % passes, Ornith ambiguous (MTP acceptance swing), **Gemma 4 26B regresses badly** (prefill −89 %). **`:8006` E2B promoted** after the A/B; Ornith, embed and llm2 stay on prod (#75).
 - **2026-12-05** — **Qwen4-35B-A3B** (35B/3B + 20B n-gram table kept in RAM) runs fully on GPU at UD-Q3_K_XL: **69.9 tok/s with MTP at 64K** (128K + MTP OOMs), 55.3 undrafted, vs Nemotron + MTP 130.8 on the same image (#74). **`:8011` Nemotron promoted to `e339c7d31-clean`** (#73).
 - **2026-12-05** — **Clean master `e339c7d31` runs Nemotron + MTP at 130.8 tok/s vs 98.9 on the prod image (+32 %), same window** (#73). Not promoted. **MiniCPM5-15B-A2.5B + DSpark** reaches 128.6 on that binary: parity with Nemotron in 7 GiB less VRAM, 30 % faster undrafted. Quality untested (#72).
@@ -196,6 +197,7 @@ Decode = steady-state single-stream tok/s. Prefill measured at the context noted
 |---|---|---|---|---|---|
 | [**Nemotron 3.5 Lightning 30B-A3B + MTP**](models/tested/nemotron-3.5-lightning-30b-a3b.md) ⭐ **DEPLOYED :8011** (e339c7d31-clean) | Q4_0 + MTP Q8_0, n-max 7 / p-min 0.6 | 31.6B / 3B (`nemotron_h` Mamba2 hybrid) | **130.6** (98.9 on b12123) | 2,049 @ 12K | 22.64 GiB |
 | [Qwen4-35B-A3B + MTP](models/tested/2026-12-05-qwen4-35b-a3b.md) (e339c7d31-clean) | UD-Q3_K_XL + MTP Q8_0, n-max 7 / p-min 0.6; n-gram table (IQ4_NL, 10.7 GiB) in RAM via `-ot per_layer_token_embd=CPU` | 35B / 3B + 20B n-gram (`qwen4_moe`) | 69.87 @ 64K · 54.61 solo · tg128 55.3 | 1,517 @ 12K · pp4096 1,548 | 22.93 GiB @ 64K · 21.57 solo @ 128K |
+| [Muse Glimmer 1.5 30B + DFlash-2](models/tested/2026-12-21-muse-glimmer-15-30b.md) (e339c7d31-clean) | INT4-Q4_K (QAT) + DFlash-2 Q4_K, n-max 3 | 29.6B dense (`muse-glimmer`, SWA 3:1) | 80.14 (σ 11.7) · 25.34 solo | 988 @ 12K | 21.57 GiB @ 128K · 17.07 solo |
 | [MiniCPM5-15B-A2.5B + DSpark](models/tested/2026-12-05-minicpm5-15b-a2.5b.md) (e339c7d31-clean) | Q4_0 + DSpark (0.8 GiB), n-max 7 / p-min 0.6 | ~15B / 2.5B (`minicpm5_moe`, 160 exp / 16 active) | **128.56** (σ 4.0) · 94.85 solo · tg128 99.2 | 1,768 @ 12K · pp4096 1,989 | 15.46 GiB @ 128K · 11.84 solo |
 | [Mellum 2.1-12B-A2.5B Thinking + MTP](models/tested/2026-10-31-hf-candidates.md) (b12017) | Q4_K_M + embedded MTP, n-max 3 | 12B / 2.5B | 67.68 (81.10 solo) | 2,216 @ 12K | 11.17 GiB |
 | [Groot-19B-A3B](models/tested/2026-10-31-hf-candidates.md) (b12017) | Q4_K_M | 19.4B / 3B (`qwen3_5_moe`) | no result: CCS reset mid-run (~67) | – | ~13.9 GiB |

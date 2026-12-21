@@ -1,0 +1,99 @@
+=== muse-glimmer-15-dflash2 healthy after 0s ===
+=== warmup ===
+
+=== prefill (3 samples/size, cache_prompt=false, server prompt_ms) ===
+  size~500 s1: n=466 ms=754.5 tps=618
+  size~500 s2: n=463 ms=662.5 tps=699
+  size~500 s3: n=470 ms=662.1 tps=710
+  MEAN ~500: 675 tok/s
+
+  size~2000 s1: n=1796 ms=1767.9 tps=1016
+  size~2000 s2: n=1796 ms=1730.1 tps=1038
+  size~2000 s3: n=1800 ms=1864.1 tps=966
+  MEAN ~2000: 1006 tok/s
+
+  size~5000 s1: n=4464 ms=4533.8 tps=985
+  size~5000 s2: n=4461 ms=4489.2 tps=994
+  size~5000 s3: n=4464 ms=4489.5 tps=994
+  MEAN ~5000: 991 tok/s
+
+  size~12000 s1: n=10685 ms=10823.4 tps=987
+  size~12000 s2: n=10682 ms=10811.2 tps=988
+  size~12000 s3: n=10685 ms=10816.2 tps=988
+  MEAN ~12000: 988 tok/s
+
+=== decode + acceptance (20 runs x 300 tok, temp=0.6 top-p=0.95 top-k=20) ===
+  run 1: 80.20 tok/s  (predicted_n=300)
+  run 2: 80.21 tok/s  (predicted_n=300)
+  run 3: 80.29 tok/s  (predicted_n=300)
+  run 4: 79.06 tok/s  (predicted_n=300)
+  run 5: 80.15 tok/s  (predicted_n=300)
+  run 6: 51.69 tok/s  (predicted_n=300)
+  run 7: 80.36 tok/s  (predicted_n=300)
+  run 8: 80.01 tok/s  (predicted_n=300)
+  run 9: 49.72 tok/s  (predicted_n=300)
+  run10: 80.17 tok/s  (predicted_n=300)
+  run11: 80.34 tok/s  (predicted_n=300)
+  run12: 51.69 tok/s  (predicted_n=300)
+  run13: 80.04 tok/s  (predicted_n=300)
+  run14: 80.13 tok/s  (predicted_n=300)
+  run15: 80.21 tok/s  (predicted_n=300)
+  run16: 80.12 tok/s  (predicted_n=300)
+  run17: 80.33 tok/s  (predicted_n=300)
+  run18: 80.11 tok/s  (predicted_n=300)
+  run19: 53.10 tok/s  (predicted_n=300)
+  run20: 80.15 tok/s  (predicted_n=300)
+
+=== summary ===
+{
+  "name": "muse-glimmer-15-dflash2",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-21T04:40:26Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 466,
+      "tps_mean": 675.4,
+      "tps_median": 698.8
+    },
+    "2000": {
+      "n": 1797,
+      "tps_mean": 1006.5,
+      "tps_median": 1015.9
+    },
+    "5000": {
+      "n": 4463,
+      "tps_mean": 990.9,
+      "tps_median": 993.7
+    },
+    "12000": {
+      "n": 10684,
+      "tps_mean": 987.7,
+      "tps_median": 987.9
+    }
+  },
+  "decode": {
+    "mean": 74.4,
+    "median": 80.14,
+    "min": 49.72,
+    "max": 80.36,
+    "stdev": 11.74,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1669.0,
+    "draft_tokens": 4982.0,
+    "accepted": 4310.0,
+    "acceptance_pct": 86.5,
+    "accepted_per_draft": 2.58
+  },
+  "peak_vram_mib": 22088.0,
+  "peak_vram_gib": 21.57
+}
+
+wrote /data/llm/benchmarks/muse-glimmer-15-20261221/muse-glimmer-15-dflash2.json

@@ -1,0 +1,50 @@
+{
+  "name": "muse-glimmer-15-solo",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-21T04:34:52Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 466,
+      "tps_mean": 699.7,
+      "tps_median": 713.5
+    },
+    "2000": {
+      "n": 1799,
+      "tps_mean": 1010.1,
+      "tps_median": 1032.2
+    },
+    "5000": {
+      "n": 4465,
+      "tps_mean": 1009.3,
+      "tps_median": 1015.1
+    },
+    "12000": {
+      "n": 10686,
+      "tps_mean": 1018.3,
+      "tps_median": 1018.2
+    }
+  },
+  "decode": {
+    "mean": 25.33,
+    "median": 25.34,
+    "min": 25.15,
+    "max": 25.36,
+    "stdev": 0.04,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 0.0,
+    "draft_tokens": 0.0,
+    "accepted": 0.0,
+    "acceptance_pct": null,
+    "accepted_per_draft": null
+  },
+  "peak_vram_mib": 17476.6,
+  "peak_vram_gib": 17.07
+}
