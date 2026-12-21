@@ -1,0 +1,50 @@
+{
+  "name": "muse-glimmer-15-dflash2",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-21T04:40:26Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 466,
+      "tps_mean": 675.4,
+      "tps_median": 698.8
+    },
+    "2000": {
+      "n": 1797,
+      "tps_mean": 1006.5,
+      "tps_median": 1015.9
+    },
+    "5000": {
+      "n": 4463,
+      "tps_mean": 990.9,
+      "tps_median": 993.7
+    },
+    "12000": {
+      "n": 10684,
+      "tps_mean": 987.7,
+      "tps_median": 987.9
+    }
+  },
+  "decode": {
+    "mean": 74.4,
+    "median": 80.14,
+    "min": 49.72,
+    "max": 80.36,
+    "stdev": 11.74,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1669.0,
+    "draft_tokens": 4982.0,
+    "accepted": 4310.0,
+    "acceptance_pct": 86.5,
+    "accepted_per_draft": 2.58
+  },
+  "peak_vram_mib": 22088.0,
+  "peak_vram_gib": 21.57
+}
