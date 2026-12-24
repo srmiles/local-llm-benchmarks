@@ -1,0 +1,50 @@
+{
+  "name": "distilled-n3-p06",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-24T02:09:30Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 935.0,
+      "tps_median": 1017.6
+    },
+    "2000": {
+      "n": 1809,
+      "tps_mean": 1807.2,
+      "tps_median": 1822.3
+    },
+    "5000": {
+      "n": 4475,
+      "tps_mean": 1883.8,
+      "tps_median": 1900.6
+    },
+    "12000": {
+      "n": 10698,
+      "tps_mean": 1994.9,
+      "tps_median": 1994.6
+    }
+  },
+  "decode": {
+    "mean": 88.25,
+    "median": 90.71,
+    "min": 59.17,
+    "max": 93.39,
+    "stdev": 7.52,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1698.0,
+    "draft_tokens": 4033.0,
+    "accepted": 3776.0,
+    "acceptance_pct": 93.6,
+    "accepted_per_draft": 2.22
+  },
+  "peak_vram_mib": 22053.2,
+  "peak_vram_gib": 21.54
+}

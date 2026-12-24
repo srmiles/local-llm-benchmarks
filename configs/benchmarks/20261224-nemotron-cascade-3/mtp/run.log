@@ -1,0 +1,33 @@
+== 2026-12-24T02:08:53Z holding gpu1.lock
+card2 empty (dev 1, 228 MiB)
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (distilled-n3-p06) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T02:09:25Z distilled-n3-p06 healthy
+== 2026-12-24T02:11:27Z distilled-n3-p06 harness rc=0
+== 2026-12-24T02:12:33Z distilled-n3-p06 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (distilled-n7-p06) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T02:12:57Z distilled-n7-p06 healthy
+== 2026-12-24T02:14:12Z distilled-n7-p06 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (distilled-n3-p0) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T02:14:36Z distilled-n3-p0 healthy
+== 2026-12-24T02:16:15Z distilled-n3-p0 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (distilled-n3-p08) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T02:16:39Z distilled-n3-p08 healthy
+== 2026-12-24T02:17:49Z distilled-n3-p08 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (graft-cascade-embd-n7-p06) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T02:18:13Z graft-cascade-embd-n7-p06 healthy
+== 2026-12-24T02:19:42Z graft-cascade-embd-n7-p06 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (solo-r3) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T02:20:06Z solo-r3 healthy
+== 2026-12-24T02:21:10Z solo-r3 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (distilled-n3-p06-think) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T02:21:34Z distilled-n3-p06-think healthy
+== 2026-12-24T02:22:57Z distilled-n3-p06-think probe rc=0
+== 2026-12-24T02:22:59Z DONE
+== 2026-12-24T02:22:59Z teardown
