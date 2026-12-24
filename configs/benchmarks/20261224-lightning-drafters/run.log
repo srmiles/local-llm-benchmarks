@@ -1,0 +1,47 @@
+== 2026-12-24T02:59:51Z weights ready
+== 2026-12-24T02:59:51Z holding gpu1.lock
+card2 empty (dev 1, 228 MiB)
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (dspark-q8-n7-r1) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T03:00:13Z dspark-q8-n7-r1 healthy
+== 2026-12-24T03:01:47Z dspark-q8-n7-r1 harness rc=0
+== 2026-12-24T03:03:20Z dspark-q8-n7-r1 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (dflash-q8-n7-p06-r1) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T03:03:44Z dflash-q8-n7-p06-r1 healthy
+== 2026-12-24T03:05:27Z dflash-q8-n7-p06-r1 harness rc=0
+== 2026-12-24T03:06:45Z dflash-q8-n7-p06-r1 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (dspark-q8-n3-r1) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T03:07:09Z dspark-q8-n3-r1 healthy
+== 2026-12-24T03:08:27Z dspark-q8-n3-r1 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (dspark-q8-n5-r1) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T03:08:51Z dspark-q8-n5-r1 healthy
+== 2026-12-24T03:10:15Z dspark-q8-n5-r1 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (dspark-q8-n7-r2) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T03:10:39Z dspark-q8-n7-r2 healthy
+== 2026-12-24T03:12:16Z dspark-q8-n7-r2 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (dflash-q8-n7-p06-r2) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T03:12:40Z dflash-q8-n7-p06-r2 healthy
+== 2026-12-24T03:13:59Z dflash-q8-n7-p06-r2 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (dspark-q8-n3-r2) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T03:14:23Z dspark-q8-n3-r2 healthy
+== 2026-12-24T03:15:44Z dspark-q8-n3-r2 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (dspark-q8-n5-r2) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T03:16:07Z dspark-q8-n5-r2 healthy
+== 2026-12-24T03:17:35Z dspark-q8-n5-r2 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (mtp-n7-p06-r2) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T03:17:58Z mtp-n7-p06-r2 healthy
+== 2026-12-24T03:19:12Z mtp-n7-p06-r2 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (solo) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T03:19:35Z solo healthy
+== 2026-12-24T03:20:44Z solo probe rc=0
+== 2026-12-24T03:20:47Z DONE
+== 2026-12-24T03:20:47Z teardown

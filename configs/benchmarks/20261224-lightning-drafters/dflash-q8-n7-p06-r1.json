@@ -1,0 +1,50 @@
+{
+  "name": "dflash-q8-n7-p06-r1",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-24T03:03:48Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 472,
+      "tps_mean": 951.2,
+      "tps_median": 1054.1
+    },
+    "2000": {
+      "n": 1806,
+      "tps_mean": 1855.2,
+      "tps_median": 1899.8
+    },
+    "5000": {
+      "n": 4474,
+      "tps_mean": 1970.4,
+      "tps_median": 1986.3
+    },
+    "12000": {
+      "n": 10696,
+      "tps_mean": 2100.6,
+      "tps_median": 2095.8
+    }
+  },
+  "decode": {
+    "mean": 119.86,
+    "median": 120.64,
+    "min": 113.73,
+    "max": 124.86,
+    "stdev": 3.3,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1038.0,
+    "draft_tokens": 5108.0,
+    "accepted": 4927.0,
+    "acceptance_pct": 96.5,
+    "accepted_per_draft": 4.75
+  },
+  "peak_vram_mib": 23510.8,
+  "peak_vram_gib": 22.96
+}

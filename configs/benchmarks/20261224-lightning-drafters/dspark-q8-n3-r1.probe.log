@@ -1,0 +1,6 @@
+context ~71885 chars
+code   chat-sampling  temp=1.0  decode= 62.61 tok/s  acc=0.554  mean_len=2.66  (498/899)  n_out=800
+code   code-sampling  temp=0.2  decode=  66.7 tok/s  acc=0.612  mean_len=2.83  (517/845)  n_out=800
+prose  chat-sampling  temp=1.0  decode= 52.01 tok/s  acc=0.394  mean_len=2.18  (433/1098)  n_out=800
+prose  code-sampling  temp=0.2  decode=  53.6 tok/s  acc=0.422  mean_len=2.26  (446/1057)  n_out=800
+wrote /data/llm/benchmarks/lightning-drafters-20261224/dspark-q8-n3-r1.probe.json

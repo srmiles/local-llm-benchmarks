@@ -126,6 +126,7 @@ Card 1 carries four co-resident services (~20.5 GiB); card 2 runs Nemotron alone
 
 ## Latest
 
+- **2026-12-24** — **NVIDIA's DSpark and DFlash drafters for Nemotron 3.5 Lightning** lose to its MTP head on real code and prose, and to no drafter on prose. As published they run at half speed here: SYCL sends their scaled NVFP4 weights to the CPU (#78). `:8011` stays on MTP. ([write-up](models/tested/nemotron-3.5-lightning-30b-a3b.md))
 - **2026-12-24** — **Nemotron-Labs Cascade 3 30B-A3B** (NVIDIA, agentic coding, no MTP head) matches Lightning undrafted: **74.8 tok/s solo**, 2,113 prefill @ 12K, 18.88 GiB at 128K. A community DFlash-2 drafter reaches 150 on the harness but **loses to solo on real code and prose at every setting** (#76). The same probe shows **MTP slows Lightning by 16–21 % on prose** and gains 10 % on temp-0.2 code (#77). Quality untested. ([write-up](models/tested/2026-12-24-nemotron-cascade-3.md))
 - **2026-12-21** — **Muse Glimmer 1.5 30B** (Meta, dense 29.6B, QAT Q4_K) runs fully on one B60 on the stock `e339c7d31-clean` image: **80.1 tok/s with DFlash-2** (86.5 % acceptance) and 25.3 undrafted, with 1,018 prefill @ 12K and 21.57 GiB at 128K. It does not displace Nemotron + MTP (130.6). `--reasoning off` is not honoured. ([write-up](models/tested/2026-12-21-muse-glimmer-15-30b.md))
 - **2026-12-05** — **A/B of `e339c7d31-clean` vs prod:** Nemotron +31 % confirmed, E2B +7 % passes, Ornith ambiguous (MTP acceptance swing), **Gemma 4 26B regresses badly** (prefill −89 %). **`:8006` E2B promoted** after the A/B; Ornith, embed and llm2 stay on prod (#75).
@@ -138,7 +139,7 @@ Card 1 carries four co-resident services (~20.5 GiB); card 2 runs Nemotron alone
 - **2026-10-24** — #29864 XMX kernel: Ornith +30%, Nemotron flat (#58). NVIDIA Bolt E4B / 74B and Nemotron-3.5-Embed / Rerank benched — none displaces an incumbent; Embed-8B wins prose at ~16× the cost (#61). **The prod reranker lowers NDCG on EmbeddingGemma's top 50** (#62). A bench-script race cost a card-2 reboot (#59).
 - **2026-09-09** — MiniCPM5-2B + DSpark: 302.65 tok/s, repo decode record (#55–#57). Spark-X2.5-4B beats Ornith undrafted (#52–#54).
 
-Full dated log: **[`docs/updates.md`](docs/updates.md)** · numbered findings: **[`docs/findings.md`](docs/findings.md)** (#1–#77).
+Full dated log: **[`docs/updates.md`](docs/updates.md)** · numbered findings: **[`docs/findings.md`](docs/findings.md)** (#1–#78).
 
 ## Chat / instruct benchmarks
 
@@ -259,7 +260,7 @@ b70-serve runs only Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.8-Flash-Next, Inkling 2 Mi
 ## Docs
 
 - [`docs/updates.md`](docs/updates.md) — dated stack changes and build lineage
-- [`docs/findings.md`](docs/findings.md) — numbered findings #1–#77
+- [`docs/findings.md`](docs/findings.md) — numbered findings #1–#78
 - [`docs/build-history.md`](docs/build-history.md) — llama.cpp SYCL build history + per-release impact
 - [`docs/track2-quality-bakeoff.md`](docs/track2-quality-bakeoff.md) — Ornith 9B vs Gemma 4 E2B quality bake-off
 - [`docs/research/`](docs/research/) — runtime/hardware alternatives, OpenVINO, Ornith 1.5, LMCache
