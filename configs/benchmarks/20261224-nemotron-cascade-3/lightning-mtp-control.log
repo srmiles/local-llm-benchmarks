@@ -1,0 +1,99 @@
+=== lightning-mtp-control healthy after 0s ===
+=== warmup ===
+
+=== prefill (3 samples/size, cache_prompt=false, server prompt_ms) ===
+  size~500 s1: n=475 ms=646.5 tps=735
+  size~500 s2: n=473 ms=463.8 tps=1020
+  size~500 s3: n=470 ms=461.3 tps=1019
+  MEAN ~500: 924 tok/s
+
+  size~2000 s1: n=1806 ms=1047.9 tps=1723
+  size~2000 s2: n=1806 ms=960.4 tps=1880
+  size~2000 s3: n=1806 ms=964.7 tps=1872
+  MEAN ~2000: 1825 tok/s
+
+  size~5000 s1: n=4475 ms=2366.9 tps=1891
+  size~5000 s2: n=4475 ms=2259.9 tps=1980
+  size~5000 s3: n=4475 ms=2256.8 tps=1983
+  MEAN ~5000: 1951 tok/s
+
+  size~12000 s1: n=10694 ms=5219.9 tps=2049
+  size~12000 s2: n=10694 ms=5175.5 tps=2066
+  size~12000 s3: n=10698 ms=5233.5 tps=2044
+  MEAN ~12000: 2053 tok/s
+
+=== decode + acceptance (20 runs x 300 tok, temp=0.6 top-p=0.95 top-k=20) ===
+  run 1: 131.85 tok/s  (predicted_n=300)
+  run 2: 131.21 tok/s  (predicted_n=300)
+  run 3: 130.04 tok/s  (predicted_n=300)
+  run 4: 131.51 tok/s  (predicted_n=300)
+  run 5: 130.97 tok/s  (predicted_n=300)
+  run 6: 126.57 tok/s  (predicted_n=300)
+  run 7: 131.40 tok/s  (predicted_n=300)
+  run 8: 131.46 tok/s  (predicted_n=300)
+  run 9: 131.18 tok/s  (predicted_n=300)
+  run10: 132.03 tok/s  (predicted_n=300)
+  run11: 131.17 tok/s  (predicted_n=300)
+  run12: 126.90 tok/s  (predicted_n=300)
+  run13: 131.76 tok/s  (predicted_n=300)
+  run14: 131.67 tok/s  (predicted_n=300)
+  run15: 131.07 tok/s  (predicted_n=300)
+  run16: 130.94 tok/s  (predicted_n=300)
+  run17: 132.18 tok/s  (predicted_n=300)
+  run18: 130.76 tok/s  (predicted_n=300)
+  run19: 131.44 tok/s  (predicted_n=300)
+  run20: 132.03 tok/s  (predicted_n=300)
+
+=== summary ===
+{
+  "name": "lightning-mtp-control",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-24T01:27:55Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 473,
+      "tps_mean": 924.5,
+      "tps_median": 1018.9
+    },
+    "2000": {
+      "n": 1806,
+      "tps_mean": 1825.3,
+      "tps_median": 1872.1
+    },
+    "5000": {
+      "n": 4475,
+      "tps_mean": 1951.2,
+      "tps_median": 1980.2
+    },
+    "12000": {
+      "n": 10695,
+      "tps_mean": 2053.0,
+      "tps_median": 2048.7
+    }
+  },
+  "decode": {
+    "mean": 130.91,
+    "median": 131.3,
+    "min": 126.57,
+    "max": 132.18,
+    "stdev": 1.51,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 761.0,
+    "draft_tokens": 5235.0,
+    "accepted": 5219.0,
+    "acceptance_pct": 99.7,
+    "accepted_per_draft": 6.86
+  },
+  "peak_vram_mib": 22998.6,
+  "peak_vram_gib": 22.46
+}
+
+wrote /data/llm/benchmarks/nemotron-cascade-3-20261224/lightning-mtp-control.json

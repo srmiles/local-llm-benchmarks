@@ -1,0 +1,20 @@
+== 2026-12-24T01:32:23Z holding gpu1.lock
+card2 empty (dev 1, 415 MiB)
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (sweep-dflash2-n7-p06) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T01:33:05Z sweep-dflash2-n7-p06 healthy
+== 2026-12-24T01:34:17Z sweep-dflash2-n7-p06 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (sweep-dflash2-n7-p08) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T01:34:41Z sweep-dflash2-n7-p08 healthy
+== 2026-12-24T01:35:52Z sweep-dflash2-n7-p08 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (sweep-dflash2-n3-p06) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T01:36:16Z sweep-dflash2-n3-p06 healthy
+== 2026-12-24T01:37:28Z sweep-dflash2-n3-p06 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (sweep-dflash2-n7-p06-think) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T01:37:52Z sweep-dflash2-n7-p06-think healthy
+== 2026-12-24T01:39:08Z sweep-dflash2-n7-p06-think probe rc=0
+== 2026-12-24T01:39:11Z DONE
+== 2026-12-24T01:39:11Z teardown

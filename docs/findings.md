@@ -439,3 +439,16 @@ Numbered findings accumulated over the stack's build-out. Referenced from the ma
     - **Ornith:** decode +5 %, prefill +18 %, but MTP acceptance −11.7 pt in r1 and +1.5 pt in r2. It needs a third round before `:8002` moves.
     - **Gemma 26B:** flat 185 tok/s prefill is the CPU-fallback shape (#69). The split count and whether a local patch is missing on the clean image are not yet checked. Do not launch Gemma-26B on the clean image; no running slot uses it.
     - 0 CCS resets in the 40-minute window. [Write-up.](../models/tested/2026-12-05-e339c7d31-ab.md)
+
+76. **Nemotron-Labs Cascade 3 30B-A3B runs at Lightning's undrafted speed (tg128 76.4 vs 76.7), and its community DFlash-2 drafter is a harness-only win: 150 tok/s on filler text, 28–67 on real code and prose, against a flat ~70 with no drafter.**
+    - `bench-candidate.py` decodes repeated filler, where DFlash-2 accepts 97 % at p-min 0.35. On the 20K-token code/prose probe it accepts 25–44 % at the same setting.
+    - Swept p-min 0 / 0.35 / 0.6 / 0.8, n-max 3 and 7, and thinking on: none beats solo in any cell. Lightning's MTP head loads on Cascade 3 but drafts only 1.8 tokens (79.6 harness, 51–57 probe).
+    - **Rule:** never rank a drafted config on harness decode alone. Run the probe, with a solo arm beside it. This extends #34.
+    - **Rule:** card 2 is shared with the vision jobs through `flock /srv/fast/gpu1.lock`. Bench runners must hold it.
+    - [Write-up.](../models/tested/2026-12-24-nemotron-cascade-3.md)
+
+77. **MTP makes Nemotron 3.5 Lightning 16–21 % slower on prose (55–58 vs 69.8–69.9 tok/s solo) and about 10 % faster on temp-0.2 code (77.4 / 76.6 vs 69.9). Temp-1.0 code is unstable: 56.9 and 75.2 in two rounds.**
+    - Measured on `e339c7d31-clean` with the `:8011` spec settings (n-max 7 / p-min 0.6), 20K-token prompts, 800 output tokens, two MTP rounds and one solo round.
+    - #34 tuned p-min without a solo arm, so it could not show this. The 1.71× from #72 is the filler-text figure.
+    - Solo should also return VRAM (the MTP head file alone is 2.03 GiB). Solo Lightning's peak was not measured.
+    - `:8011` was not changed. It serves code at temp 0.2, where MTP still wins. [Write-up.](../models/tested/2026-12-24-nemotron-cascade-3.md)

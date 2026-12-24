@@ -1,0 +1,50 @@
+{
+  "name": "lightning-mtp-control",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-24T01:27:55Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 473,
+      "tps_mean": 924.5,
+      "tps_median": 1018.9
+    },
+    "2000": {
+      "n": 1806,
+      "tps_mean": 1825.3,
+      "tps_median": 1872.1
+    },
+    "5000": {
+      "n": 4475,
+      "tps_mean": 1951.2,
+      "tps_median": 1980.2
+    },
+    "12000": {
+      "n": 10695,
+      "tps_mean": 2053.0,
+      "tps_median": 2048.7
+    }
+  },
+  "decode": {
+    "mean": 130.91,
+    "median": 131.3,
+    "min": 126.57,
+    "max": 132.18,
+    "stdev": 1.51,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 761.0,
+    "draft_tokens": 5235.0,
+    "accepted": 5219.0,
+    "acceptance_pct": 99.7,
+    "accepted_per_draft": 6.86
+  },
+  "peak_vram_mib": 22998.6,
+  "peak_vram_gib": 22.46
+}

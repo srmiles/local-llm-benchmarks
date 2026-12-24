@@ -1,0 +1,99 @@
+=== cascade3-lightning-mtp healthy after 0s ===
+=== warmup ===
+
+=== prefill (3 samples/size, cache_prompt=false, server prompt_ms) ===
+  size~500 s1: n=473 ms=619.7 tps=763
+  size~500 s2: n=476 ms=467.0 tps=1019
+  size~500 s3: n=475 ms=469.9 tps=1011
+  MEAN ~500: 931 tok/s
+
+  size~2000 s1: n=1809 ms=1046.6 tps=1729
+  size~2000 s2: n=1809 ms=997.6 tps=1813
+  size~2000 s3: n=1808 ms=999.8 tps=1808
+  MEAN ~2000: 1783 tok/s
+
+  size~5000 s1: n=4477 ms=2461.0 tps=1819
+  size~5000 s2: n=4474 ms=2355.1 tps=1900
+  size~5000 s3: n=4473 ms=2387.2 tps=1874
+  MEAN ~5000: 1864 tok/s
+
+  size~12000 s1: n=10695 ms=5403.2 tps=1979
+  size~12000 s2: n=10698 ms=5399.0 tps=1981
+  size~12000 s3: n=10695 ms=5363.1 tps=1994
+  MEAN ~12000: 1985 tok/s
+
+=== decode + acceptance (20 runs x 300 tok, temp=0.6 top-p=0.95 top-k=20) ===
+  run 1: 78.63 tok/s  (predicted_n=300)
+  run 2: 79.47 tok/s  (predicted_n=300)
+  run 3: 80.55 tok/s  (predicted_n=300)
+  run 4: 80.21 tok/s  (predicted_n=300)
+  run 5: 79.83 tok/s  (predicted_n=300)
+  run 6: 78.51 tok/s  (predicted_n=300)
+  run 7: 87.65 tok/s  (predicted_n=300)
+  run 8: 79.93 tok/s  (predicted_n=300)
+  run 9: 79.55 tok/s  (predicted_n=300)
+  run10: 81.87 tok/s  (predicted_n=300)
+  run11: 82.08 tok/s  (predicted_n=300)
+  run12: 78.92 tok/s  (predicted_n=300)
+  run13: 79.62 tok/s  (predicted_n=300)
+  run14: 82.57 tok/s  (predicted_n=300)
+  run15: 60.03 tok/s  (predicted_n=300)
+  run16: 74.48 tok/s  (predicted_n=300)
+  run17: 84.61 tok/s  (predicted_n=300)
+  run18: 79.64 tok/s  (predicted_n=300)
+  run19: 75.54 tok/s  (predicted_n=300)
+  run20: 78.76 tok/s  (predicted_n=300)
+
+=== summary ===
+{
+  "name": "cascade3-lightning-mtp",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-24T01:23:57Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 475,
+      "tps_mean": 931.1,
+      "tps_median": 1010.8
+    },
+    "2000": {
+      "n": 1809,
+      "tps_mean": 1783.4,
+      "tps_median": 1808.3
+    },
+    "5000": {
+      "n": 4475,
+      "tps_mean": 1864.2,
+      "tps_median": 1873.7
+    },
+    "12000": {
+      "n": 10696,
+      "tps_mean": 1985.0,
+      "tps_median": 1981.5
+    }
+  },
+  "decode": {
+    "mean": 79.12,
+    "median": 79.63,
+    "min": 60.03,
+    "max": 87.65,
+    "stdev": 5.31,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1721.0,
+    "draft_tokens": 3115.0,
+    "accepted": 3021.0,
+    "acceptance_pct": 97.0,
+    "accepted_per_draft": 1.76
+  },
+  "peak_vram_mib": 22243.7,
+  "peak_vram_gib": 21.72
+}
+
+wrote /data/llm/benchmarks/nemotron-cascade-3-20261224/cascade3-lightning-mtp.json

@@ -1,0 +1,50 @@
+{
+  "name": "cascade3-lightning-mtp",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-24T01:23:57Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 475,
+      "tps_mean": 931.1,
+      "tps_median": 1010.8
+    },
+    "2000": {
+      "n": 1809,
+      "tps_mean": 1783.4,
+      "tps_median": 1808.3
+    },
+    "5000": {
+      "n": 4475,
+      "tps_mean": 1864.2,
+      "tps_median": 1873.7
+    },
+    "12000": {
+      "n": 10696,
+      "tps_mean": 1985.0,
+      "tps_median": 1981.5
+    }
+  },
+  "decode": {
+    "mean": 79.12,
+    "median": 79.63,
+    "min": 60.03,
+    "max": 87.65,
+    "stdev": 5.31,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1721.0,
+    "draft_tokens": 3115.0,
+    "accepted": 3021.0,
+    "acceptance_pct": 97.0,
+    "accepted_per_draft": 1.76
+  },
+  "peak_vram_mib": 22243.7,
+  "peak_vram_gib": 21.72
+}

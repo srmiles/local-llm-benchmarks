@@ -1,0 +1,33 @@
+== 2026-12-24T01:12:38Z holding gpu1.lock
+card2 empty (dev 1, 228 MiB)
+== 2026-12-24T01:12:38Z split check
+== 2026-12-24T01:12:51Z splits=2
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (cascade3-solo) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T01:13:11Z cascade3-solo healthy
+== 2026-12-24T01:15:25Z cascade3-solo harness rc=0
+== 2026-12-24T01:16:19Z cascade3-solo probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (cascade3-dflash2-p0) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T01:16:43Z cascade3-dflash2-p0 healthy
+== 2026-12-24T01:18:24Z cascade3-dflash2-p0 harness rc=0
+== 2026-12-24T01:20:04Z cascade3-dflash2-p0 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (cascade3-dflash2-p035) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T01:20:28Z cascade3-dflash2-p035 healthy
+== 2026-12-24T01:22:03Z cascade3-dflash2-p035 harness rc=0
+== 2026-12-24T01:23:18Z cascade3-dflash2-p035 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (cascade3-lightning-mtp) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T01:23:52Z cascade3-lightning-mtp healthy
+== 2026-12-24T01:26:05Z cascade3-lightning-mtp harness rc=0
+== 2026-12-24T01:27:16Z cascade3-lightning-mtp probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (lightning-mtp-control) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T01:27:50Z lightning-mtp-control healthy
+== 2026-12-24T01:29:31Z lightning-mtp-control harness rc=0
+== 2026-12-24T01:30:44Z lightning-mtp-control probe rc=0
+== 2026-12-24T01:31:46Z llama-bench cascade3 rc=0
+== 2026-12-24T01:32:23Z llama-bench lightning-control rc=0
+== 2026-12-24T01:32:23Z DONE
+== 2026-12-24T01:32:23Z teardown
