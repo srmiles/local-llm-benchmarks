@@ -459,5 +459,6 @@ Numbered findings accumulated over the stack's build-out. Referenced from the ma
     - Code/prose probe, two rounds: DSpark's best setting (n3) gives 51–67 tok/s and DFlash 48–67. MTP gives 54–77 and solo a flat 70. On filler text DSpark reads 139.7, above MTP's 131.3: harness decode misleads again (#76).
     - `ggml-sycl.cpp:7416` (`e339c7d31`) returns false for any op whose weight carries a separate scale. Folding the scales into Q8_0 weights took DSpark n7 from 66.4 to 139.7 on the harness and roughly doubled the probe.
     - **Rule:** near-100 % acceptance with low decode means the draft pass is slow. Check the drafter's tensor types against `supports_op` before blaming the drafter.
-    - **Rule:** any GGUF with `.scale` tensors needs folding first on this build. Newer upstream builds were not checked.
+    - **Rule: avoid NVFP4 GGUFs on the B60 under llama.cpp SYCL.** Scaled tensors (`.scale`) go to the CPU. Unscaled ones run on the GPU, but without the reordered layout Q4_0 and Q8_0 get (`ggml-sycl.cpp:4368-4382`) and without XMX. Use a Q4_0 / Q8_0 file, or fold it first. Newer upstream builds were not checked.
+    - This is a llama.cpp limit, not a card limit: b70-serve runs Inkling 2 Mini's NVFP4 release at 70.8 tok/s on a B60, against 14.4 here (that gap also includes #69's missing kernels).
     - [Write-up.](../models/tested/nemotron-3.5-lightning-30b-a3b.md)
