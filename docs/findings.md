@@ -443,6 +443,7 @@ Numbered findings accumulated over the stack's build-out. Referenced from the ma
 76. **Nemotron-Labs Cascade 3 30B-A3B runs at Lightning's undrafted speed (tg128 76.4 vs 76.7), and its community DFlash-2 drafter is a harness-only win: 150 tok/s on filler text, 28–67 on real code and prose, against a flat ~70 with no drafter.**
     - `bench-candidate.py` decodes repeated filler, where DFlash-2 accepts 97 % at p-min 0.35. On the 20K-token code/prose probe it accepts 25–44 % at the same setting.
     - Swept p-min 0 / 0.35 / 0.6 / 0.8, n-max 3 and 7, and thinking on: none beats solo in any cell. Lightning's MTP head loads on Cascade 3 but drafts only 1.8 tokens (79.6 harness, 51–57 probe).
+    - A community MTP head distilled for Cascade 3 (MLX, converted to GGUF here) also loses in every cell: 35–62 tok/s vs a flat 70, though 90.7 on the harness.
     - **Rule:** never rank a drafted config on harness decode alone. Run the probe, with a solo arm beside it. This extends #34.
     - **Rule:** card 2 is shared with the vision jobs through `flock /srv/fast/gpu1.lock`. Bench runners must hold it.
     - [Write-up.](../models/tested/2026-12-24-nemotron-cascade-3.md)

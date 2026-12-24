@@ -47,9 +47,27 @@ Raw results, runners and server logs: [`configs/benchmarks/20261224-nemotron-cas
 | **Lightning solo** | 69.8 | 69.9 | 69.8 | 69.9 |
 | **Lightning + MTP** (r1 / r2) | 56.9 / 75.2 | **77.4 / 76.6** | 57.0 / 55.4 | 56.4 / 58.3 |
 
-- **Drafting costs more than it returns here unless chains are long.** Lightning + MTP wins only where it accepts more than 4 tokens per draft. Every arm accepting fewer than about 3.2 lost to solo.
+- **Drafting costs more than it returns here unless chains are long.** Lightning + MTP wins only where it accepts 3.1 or more tokens per draft. Every cell at about 2.2 or fewer lost to solo. (The probe's `mean_len` counts one extra token: accepted per draft is `mean_len` − 1.)
 - **Lightning + MTP on prose is 16–21 % slower than Lightning alone.** On temp-0.2 code, the `:8011` server default, MTP is worth +10 %.
 - **Solo speed is content-independent** (69.6–70.0 across 12 cells). Drafted cells are single runs and vary: Lightning + MTP on temp-1.0 code gave 56.9, then 75.2.
+
+## Follow-up: a Cascade-specific MTP head (same day)
+
+**It does not help either.** [MrKingLollipop's oQ4e-MTP](https://huggingface.co/MrKingLollipop/Nemotron-Labs-Cascade-3-30B-A3B-oQ4e-MTP) is Lightning's MTP head distilled on Cascade 3's own output, published for MLX only. [`make-mtp-gguf.py`](../../configs/benchmarks/20261224-nemotron-cascade-3/mtp/make-mtp-gguf.py) dequantizes it (4-bit to Q8_0) into Lightning's MTP GGUF layout. Every tensor still correlates 0.93–1.00 with Lightning's head, so the layout is right.
+
+| Decode tok/s (acceptance) | Code, temp 1.0 | Code, temp 0.2 | Prose, temp 1.0 | Prose, temp 0.2 |
+|---|---|---|---|---|
+| **Solo (r3)** | **69.8** | **69.7** | **69.8** | **69.7** |
+| Distilled, n3, p-min 0 | 40.9 (24 %) | 50.7 (40 %) | 38.8 (22 %) | 35.4 (17 %) |
+| Distilled, n3, p-min 0.6 | 54.8 (55 %) | 61.2 (72 %) | 51.4 (44 %) | 54.1 (52 %) |
+| Distilled, n3, p-min 0.8 | 59.2 (78 %) | 61.5 (86 %) | 57.1 (68 %) | 56.3 (62 %) |
+| Distilled, n7, p-min 0.6 | 55.0 (54 %) | 58.8 (64 %) | 52.2 (46 %) | 51.2 (43 %) |
+| Distilled, n3, p-min 0.6, thinking on | 53.5 (53 %) | 56.9 (61 %) | 55.5 (58 %) | 53.5 (51 %) |
+| Lightning's head, Cascade's embeddings, n7, p-min 0.6 | 46.9 (27 %) | 47.1 (28 %) | 49.0 (38 %) | 47.8 (37 %) |
+
+- **Harness:** distilled n3 / p-min 0.6 reaches 90.7 tok/s (σ 7.5, 93.6 %, 21.54 GiB), again only on filler text.
+- **Acceptance is too low to pay.** At p-min 0 it accepts 0.5–1.2 tokens per draft here; its author reports about 1.4 on agentic traces.
+- **Embeddings:** llama.cpp's MTP graph uses the draft file's own `token_embd` and `output`. Giving Lightning's head Cascade's copies made it slower than the stock file (47–49 vs 51–57), so the first graft arm was not held back by them.
 
 ## Not done
 

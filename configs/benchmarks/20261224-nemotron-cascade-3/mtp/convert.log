@@ -1,0 +1,18 @@
+blk.52.attn_k.weight                     cos vs Lightning 0.9784
+blk.52.attn_norm.weight                  cos vs Lightning 1.0000
+blk.52.attn_output.weight                cos vs Lightning 0.9867
+blk.52.attn_q.weight                     cos vs Lightning 0.9706
+blk.52.attn_v.weight                     cos vs Lightning 0.9881
+blk.52.exp_probs_b.bias                  cos vs Lightning 1.0000
+blk.52.ffn_down_exps.weight              cos vs Lightning 0.9954
+blk.52.ffn_down_shexp.weight             cos vs Lightning 0.9601
+blk.52.ffn_gate_inp.weight               cos vs Lightning 0.9320
+blk.52.ffn_up_exps.weight                cos vs Lightning 0.9958
+blk.52.ffn_up_shexp.weight               cos vs Lightning 0.9335
+blk.52.nextn.eh_proj.weight              cos vs Lightning 0.9811
+blk.52.nextn.enorm.weight                cos vs Lightning 1.0000
+blk.52.nextn.hnorm.weight                cos vs Lightning 1.0000
+blk.52.nextn.shared_head_norm.weight     cos vs Lightning 1.0000
+blk.52.post_attention_norm.weight        cos vs Lightning 1.0000
+wrote /srv/fast/models/nemotron-cascade-3-30b-a3b/mtp-cascade3-distilled-Q8_0.gguf
+wrote /srv/fast/models/nemotron-cascade-3-30b-a3b/mtp-cascade3-graft-Q8_0.gguf

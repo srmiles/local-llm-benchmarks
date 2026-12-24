@@ -1,0 +1,6 @@
+context ~71885 chars
+code   chat-sampling  temp=1.0  decode= 53.46 tok/s  acc=0.526  mean_len=1.80  (236/449)  n_out=800
+code   code-sampling  temp=0.2  decode= 56.93 tok/s  acc=0.606  mean_len=2.05  (297/490)  n_out=800
+prose  chat-sampling  temp=1.0  decode= 55.46 tok/s  acc=0.582  mean_len=1.90  (258/443)  n_out=800
+prose  code-sampling  temp=0.2  decode= 53.53 tok/s  acc=0.511  mean_len=1.80  (249/487)  n_out=800
+wrote /data/llm/benchmarks/nemotron-cascade-3-20261224/mtp/distilled-n3-p06-think.probe.json
