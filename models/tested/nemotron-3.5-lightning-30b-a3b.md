@@ -209,6 +209,27 @@ Sampling was the smaller half. The slot had been serving NVIDIA's **chat** defau
 
 Raw results: `/data/llm/benchmarks/20260822-codetune/`. Probe: `/data/llm/benchmarks/probe-codetune.py`, sweep driver `/data/llm/benchmarks/sweep-pmin.sh`.
 
+### NVIDIA's external drafters: DSpark and DFlash (2026-12-24) — finding #78
+
+**Neither replaces the MTP head, and no drafter beats solo on prose.** NVIDIA's card recommends DSpark by default. Tested on `e339c7d31-clean`, card 2, `-c 131072`, with 20K-token code/prose prompts and 800 output tokens. Two rounds per drafted arm, shown as r1 / r2.
+
+| Decode tok/s | Code, temp 1.0 | Code, temp 0.2 | Prose, temp 1.0 | Prose, temp 0.2 | Harness (filler) |
+|---|---|---|---|---|---|
+| **Solo** (one round) | 69.8 | 69.8 | **69.9** | **69.9** | not run |
+| **MTP, n7, p-min 0.6** (`:8011`) | **70.2 / 76.5** | **68.3 / 72.7** | 55.5 / 54.4 | 56.8 / 58.0 | 131.3 (earlier window) |
+| DSpark Q8_0, n3 | 62.6 / 63.5 | 66.7 / 56.9 | 52.0 / 51.2 | 53.6 / 51.3 | — |
+| DSpark Q8_0, n5 | 58.2 / 55.9 | 63.5 / 62.7 | 43.7 / 42.0 | 45.6 / 42.2 | — |
+| DSpark Q8_0, n7 | 49.6 / 55.3 | 52.0 / 47.2 | 36.1 / 36.4 | 37.8 / 37.4 | 139.7 |
+| DFlash Q8_0, n7, p-min 0.6 | 56.7 / 63.7 | 67.1 / 63.1 | 48.7 / 48.7 | 49.6 / 48.3 | 120.6 |
+| DSpark as published (NVFP4), n3 | 34.4 | 32.0 | 25.5 | 26.0 | — |
+| DSpark as published (NVFP4), n7 | 26.2 | 30.2 | 18.2 | 19.3 | 66.4 |
+| DFlash as published (NVFP4), n7, p-min 0.6 | 24.9 | 27.5 | 21.4 | 22.1 | 57.9 |
+
+- **The published GGUFs are about 2× slower on SYCL.** [ggml-org's files](https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF) store a separate scale beside each NVFP4 weight, and `ggml-sycl.cpp:7416` in this build rejects any op with one, so those multiplies are not offered to the GPU. [`fold-nvfp4.py`](../../configs/benchmarks/20261224-lightning-drafters/fold-nvfp4.py) folds the scale in and writes Q8_0 (worst relative error 0.6 %).
+- **DSpark has no confidence head in this release.** llama.cpp refuses any p-min above 0, so it always drafts the full length. On prose at n7 only about 18–20 % of drafted tokens are accepted.
+- **VRAM:** 22.5 GiB with DSpark, 22.96 GiB with DFlash.
+- Raw results: [`configs/benchmarks/20261224-lightning-drafters/`](../../configs/benchmarks/20261224-lightning-drafters/). `:8011` was not changed.
+
 ### Context growth is a client-side cost, not a server one
 
 Prefix reuse works: LCP similarity is 0.99+ on most turns, and `--cache-ram` (8 GiB default) and `-ctxcp` (32 checkpoints × 8,192 spacing = 262K of coverage) are both adequate untouched. What hurts is the size of the conversation itself. At 82,763 tokens prefill has decayed to **1,031 tok/s** from 1,772 at 12K, so each time the client rewrites history — two events in the observed window, `f_sim_best` dropping to 0.16 and 0.14, i.e. opencode compaction — the server re-prefills **70,500 tokens in 68 seconds**. Halving the agent's compaction threshold roughly halves both that stall and the decode penalty. No server flag fixes it.

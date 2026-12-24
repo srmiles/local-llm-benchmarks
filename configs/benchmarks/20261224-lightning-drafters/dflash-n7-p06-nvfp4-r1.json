@@ -1,0 +1,50 @@
+{
+  "name": "dflash-n7-p06-r1",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-24T02:44:39Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 473,
+      "tps_mean": 599.2,
+      "tps_median": 622.1
+    },
+    "2000": {
+      "n": 1806,
+      "tps_mean": 942.4,
+      "tps_median": 954.9
+    },
+    "5000": {
+      "n": 4474,
+      "tps_mean": 1007.0,
+      "tps_median": 990.5
+    },
+    "12000": {
+      "n": 10694,
+      "tps_mean": 1032.5,
+      "tps_median": 1032.1
+    }
+  },
+  "decode": {
+    "mean": 58.39,
+    "median": 57.87,
+    "min": 56.73,
+    "max": 61.67,
+    "stdev": 1.44,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 1028.0,
+    "draft_tokens": 5085.0,
+    "accepted": 4939.0,
+    "acceptance_pct": 97.1,
+    "accepted_per_draft": 4.8
+  },
+  "peak_vram_mib": 23215.0,
+  "peak_vram_gib": 22.67
+}

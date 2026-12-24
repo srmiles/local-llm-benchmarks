@@ -1,0 +1,99 @@
+=== dspark-q8-n7-r1 healthy after 0s ===
+=== warmup ===
+
+=== prefill (3 samples/size, cache_prompt=false, server prompt_ms) ===
+  size~500 s1: n=475 ms=632.6 tps=751
+  size~500 s2: n=475 ms=448.1 tps=1060
+  size~500 s3: n=473 ms=448.7 tps=1054
+  MEAN ~500: 955 tok/s
+
+  size~2000 s1: n=1809 ms=1027.7 tps=1760
+  size~2000 s2: n=1804 ms=946.3 tps=1906
+  size~2000 s3: n=1808 ms=954.6 tps=1894
+  MEAN ~2000: 1854 tok/s
+
+  size~5000 s1: n=4476 ms=2308.0 tps=1939
+  size~5000 s2: n=4476 ms=2215.1 tps=2021
+  size~5000 s3: n=4473 ms=2222.6 tps=2012
+  MEAN ~5000: 1991 tok/s
+
+  size~12000 s1: n=10697 ms=5045.5 tps=2120
+  size~12000 s2: n=10695 ms=5045.3 tps=2120
+  size~12000 s3: n=10697 ms=5031.7 tps=2126
+  MEAN ~12000: 2122 tok/s
+
+=== decode + acceptance (20 runs x 300 tok, temp=0.6 top-p=0.95 top-k=20) ===
+  run 1: 140.10 tok/s  (predicted_n=300)
+  run 2: 139.47 tok/s  (predicted_n=300)
+  run 3: 139.56 tok/s  (predicted_n=300)
+  run 4: 140.49 tok/s  (predicted_n=300)
+  run 5: 139.13 tok/s  (predicted_n=300)
+  run 6: 138.69 tok/s  (predicted_n=300)
+  run 7: 140.81 tok/s  (predicted_n=300)
+  run 8: 140.19 tok/s  (predicted_n=300)
+  run 9: 138.60 tok/s  (predicted_n=300)
+  run10: 139.53 tok/s  (predicted_n=300)
+  run11: 140.18 tok/s  (predicted_n=300)
+  run12: 139.48 tok/s  (predicted_n=300)
+  run13: 139.64 tok/s  (predicted_n=300)
+  run14: 140.22 tok/s  (predicted_n=300)
+  run15: 139.70 tok/s  (predicted_n=300)
+  run16: 140.11 tok/s  (predicted_n=300)
+  run17: 140.16 tok/s  (predicted_n=300)
+  run18: 140.46 tok/s  (predicted_n=300)
+  run19: 139.15 tok/s  (predicted_n=300)
+  run20: 100.45 tok/s  (predicted_n=17)
+
+=== summary ===
+{
+  "name": "dspark-q8-n7-r1",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-24T03:00:16Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 474,
+      "tps_mean": 955.0,
+      "tps_median": 1054.1
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 1853.5,
+      "tps_median": 1894.1
+    },
+    "5000": {
+      "n": 4475,
+      "tps_mean": 1990.8,
+      "tps_median": 2012.5
+    },
+    "12000": {
+      "n": 10696,
+      "tps_mean": 2121.9,
+      "tps_median": 2120.1
+    }
+  },
+  "decode": {
+    "mean": 137.81,
+    "median": 139.67,
+    "min": 100.45,
+    "max": 140.81,
+    "stdev": 8.81,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 725.0,
+    "draft_tokens": 4986.0,
+    "accepted": 4972.0,
+    "acceptance_pct": 99.7,
+    "accepted_per_draft": 6.86
+  },
+  "peak_vram_mib": 23042.8,
+  "peak_vram_gib": 22.5
+}
+
+wrote /data/llm/benchmarks/lightning-drafters-20261224/dspark-q8-n7-r1.json

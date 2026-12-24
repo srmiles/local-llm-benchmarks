@@ -449,7 +449,15 @@ Numbered findings accumulated over the stack's build-out. Referenced from the ma
     - [Write-up.](../models/tested/2026-12-24-nemotron-cascade-3.md)
 
 77. **MTP makes Nemotron 3.5 Lightning 16–21 % slower on prose (55–58 vs 69.8–69.9 tok/s solo) and about 10 % faster on temp-0.2 code (77.4 / 76.6 vs 69.9). Temp-1.0 code is unstable: 56.9 and 75.2 in two rounds.**
+    - **Two more rounds the same day (#78) shrink the code gain:** temp-0.2 code 68.3 / 72.7, so about +6 % over four rounds. Temp-1.0 code 70.2 / 76.5. Prose repeats at 54–58.
     - Measured on `e339c7d31-clean` with the `:8011` spec settings (n-max 7 / p-min 0.6), 20K-token prompts, 800 output tokens, two MTP rounds and one solo round.
     - #34 tuned p-min without a solo arm, so it could not show this. The 1.71× from #72 is the filler-text figure.
     - Solo should also return VRAM (the MTP head file alone is 2.03 GiB). Solo Lightning's peak was not measured.
     - `:8011` was not changed. It serves code at temp 0.2, where MTP still wins. [Write-up.](../models/tested/2026-12-24-nemotron-cascade-3.md)
+
+78. **NVIDIA's DSpark and DFlash drafters do not beat the MTP head on Nemotron 3.5 Lightning, and their published NVFP4 GGUFs run at about half speed on SYCL because the scaled multiplies fall back to the CPU.**
+    - Code/prose probe, two rounds: DSpark's best setting (n3) gives 51–67 tok/s and DFlash 48–67. MTP gives 54–77 and solo a flat 70. On filler text DSpark reads 139.7, above MTP's 131.3: harness decode misleads again (#76).
+    - `ggml-sycl.cpp:7416` (`e339c7d31`) returns false for any op whose weight carries a separate scale. Folding the scales into Q8_0 weights took DSpark n7 from 66.4 to 139.7 on the harness and roughly doubled the probe.
+    - **Rule:** near-100 % acceptance with low decode means the draft pass is slow. Check the drafter's tensor types against `supports_op` before blaming the drafter.
+    - **Rule:** any GGUF with `.scale` tensors needs folding first on this build. Newer upstream builds were not checked.
+    - [Write-up.](../models/tested/nemotron-3.5-lightning-30b-a3b.md)

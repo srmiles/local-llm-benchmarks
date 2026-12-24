@@ -1,0 +1,6 @@
+context ~71885 chars
+code   chat-sampling  temp=1.0  decode= 70.18 tok/s  acc=0.662  mean_len=3.63  (555/838)  n_out=800
+code   code-sampling  temp=0.2  decode= 68.27 tok/s  acc=0.640  mean_len=3.48  (530/828)  n_out=800
+prose  chat-sampling  temp=1.0  decode= 55.45 tok/s  acc=0.498  mean_len=2.39  (412/828)  n_out=800
+prose  code-sampling  temp=0.2  decode= 56.77 tok/s  acc=0.521  mean_len=2.43  (416/799)  n_out=800
+wrote /data/llm/benchmarks/lightning-drafters-20261224/mtp-n7-p06-r1.probe.json
