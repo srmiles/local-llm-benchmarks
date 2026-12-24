@@ -126,6 +126,7 @@ Card 1 carries four co-resident services (~20.5 GiB); card 2 runs Nemotron alone
 
 ## Latest
 
+- **2026-12-24** — **Nemotron-Labs Cascade 3 30B-A3B** (NVIDIA, agentic coding, no MTP head) matches Lightning undrafted: **74.8 tok/s solo**, 2,113 prefill @ 12K, 18.88 GiB at 128K. A community DFlash-2 drafter reaches 150 on the harness but **loses to solo on real code and prose at every setting** (#76). The same probe shows **MTP slows Lightning by 16–21 % on prose** and gains 10 % on temp-0.2 code (#77). Quality untested. ([write-up](models/tested/2026-12-24-nemotron-cascade-3.md))
 - **2026-12-21** — **Muse Glimmer 1.5 30B** (Meta, dense 29.6B, QAT Q4_K) runs fully on one B60 on the stock `e339c7d31-clean` image: **80.1 tok/s with DFlash-2** (86.5 % acceptance) and 25.3 undrafted, with 1,018 prefill @ 12K and 21.57 GiB at 128K. It does not displace Nemotron + MTP (130.6). `--reasoning off` is not honoured. ([write-up](models/tested/2026-12-21-muse-glimmer-15-30b.md))
 - **2026-12-05** — **A/B of `e339c7d31-clean` vs prod:** Nemotron +31 % confirmed, E2B +7 % passes, Ornith ambiguous (MTP acceptance swing), **Gemma 4 26B regresses badly** (prefill −89 %). **`:8006` E2B promoted** after the A/B; Ornith, embed and llm2 stay on prod (#75).
 - **2026-12-05** — **Qwen4-35B-A3B** (35B/3B + 20B n-gram table kept in RAM) runs fully on GPU at UD-Q3_K_XL: **69.9 tok/s with MTP at 64K** (128K + MTP OOMs), 55.3 undrafted, vs Nemotron + MTP 130.8 on the same image (#74). **`:8011` Nemotron promoted to `e339c7d31-clean`** (#73).
@@ -137,7 +138,7 @@ Card 1 carries four co-resident services (~20.5 GiB); card 2 runs Nemotron alone
 - **2026-10-24** — #29864 XMX kernel: Ornith +30%, Nemotron flat (#58). NVIDIA Bolt E4B / 74B and Nemotron-3.5-Embed / Rerank benched — none displaces an incumbent; Embed-8B wins prose at ~16× the cost (#61). **The prod reranker lowers NDCG on EmbeddingGemma's top 50** (#62). A bench-script race cost a card-2 reboot (#59).
 - **2026-09-09** — MiniCPM5-2B + DSpark: 302.65 tok/s, repo decode record (#55–#57). Spark-X2.5-4B beats Ornith undrafted (#52–#54).
 
-Full dated log: **[`docs/updates.md`](docs/updates.md)** · numbered findings: **[`docs/findings.md`](docs/findings.md)** (#1–#75).
+Full dated log: **[`docs/updates.md`](docs/updates.md)** · numbered findings: **[`docs/findings.md`](docs/findings.md)** (#1–#77).
 
 ## Chat / instruct benchmarks
 
@@ -196,6 +197,7 @@ Decode = steady-state single-stream tok/s. Prefill measured at the context noted
 | Model | Quant | Params | Decode | Prefill | VRAM |
 |---|---|---|---|---|---|
 | [**Nemotron 3.5 Lightning 30B-A3B + MTP**](models/tested/nemotron-3.5-lightning-30b-a3b.md) ⭐ **DEPLOYED :8011** (e339c7d31-clean) | Q4_0 + MTP Q8_0, n-max 7 / p-min 0.6 | 31.6B / 3B (`nemotron_h` Mamba2 hybrid) | **130.6** (98.9 on b12123) | 2,049 @ 12K | 22.64 GiB |
+| [Nemotron-Labs Cascade 3 30B-A3B](models/tested/2026-12-24-nemotron-cascade-3.md) (e339c7d31-clean) | Q4_0, no drafter | 31.6B / 3B (`nemotron_h` Mamba2 hybrid) | 74.81 (σ 0.3) · ~70 on real 20K prompts · tg128 76.4 (DFlash-2: 150 harness, 28–67 real) | 2,113 @ 12K · pp4096 1,921 | 18.88 GiB @ 128K |
 | [Qwen4-35B-A3B + MTP](models/tested/2026-12-05-qwen4-35b-a3b.md) (e339c7d31-clean) | UD-Q3_K_XL + MTP Q8_0, n-max 7 / p-min 0.6; n-gram table (IQ4_NL, 10.7 GiB) in RAM via `-ot per_layer_token_embd=CPU` | 35B / 3B + 20B n-gram (`qwen4_moe`) | 69.87 @ 64K · 54.61 solo · tg128 55.3 | 1,517 @ 12K · pp4096 1,548 | 22.93 GiB @ 64K · 21.57 solo @ 128K |
 | [Muse Glimmer 1.5 30B + DFlash-2](models/tested/2026-12-21-muse-glimmer-15-30b.md) (e339c7d31-clean) | INT4-Q4_K (QAT) + DFlash-2 Q4_K, n-max 3 | 29.6B dense (`muse-glimmer`, SWA 3:1) | 80.14 (σ 11.7) · 25.34 solo | 988 @ 12K | 21.57 GiB @ 128K · 17.07 solo |
 | [MiniCPM5-15B-A2.5B + DSpark](models/tested/2026-12-05-minicpm5-15b-a2.5b.md) (e339c7d31-clean) | Q4_0 + DSpark (0.8 GiB), n-max 7 / p-min 0.6 | ~15B / 2.5B (`minicpm5_moe`, 160 exp / 16 active) | **128.56** (σ 4.0) · 94.85 solo · tg128 99.2 | 1,768 @ 12K · pp4096 1,989 | 15.46 GiB @ 128K · 11.84 solo |
@@ -257,7 +259,7 @@ b70-serve runs only Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.8-Flash-Next, Inkling 2 Mi
 ## Docs
 
 - [`docs/updates.md`](docs/updates.md) — dated stack changes and build lineage
-- [`docs/findings.md`](docs/findings.md) — numbered findings #1–#63
+- [`docs/findings.md`](docs/findings.md) — numbered findings #1–#77
 - [`docs/build-history.md`](docs/build-history.md) — llama.cpp SYCL build history + per-release impact
 - [`docs/track2-quality-bakeoff.md`](docs/track2-quality-bakeoff.md) — Ornith 9B vs Gemma 4 E2B quality bake-off
 - [`docs/research/`](docs/research/) — runtime/hardware alternatives, OpenVINO, Ornith 1.5, LMCache

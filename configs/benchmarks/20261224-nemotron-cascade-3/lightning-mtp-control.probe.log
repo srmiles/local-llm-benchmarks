@@ -1,0 +1,6 @@
+context ~71885 chars
+code   chat-sampling  temp=1.0  decode= 56.87 tok/s  acc=0.582  mean_len=3.17  (505/868)  n_out=800
+code   code-sampling  temp=0.2  decode= 77.35 tok/s  acc=0.713  mean_len=4.45  (600/841)  n_out=800
+prose  chat-sampling  temp=1.0  decode=  57.0 tok/s  acc=0.525  mean_len=2.46  (417/794)  n_out=800
+prose  code-sampling  temp=0.2  decode= 56.38 tok/s  acc=0.511  mean_len=2.44  (426/834)  n_out=800
+wrote /data/llm/benchmarks/nemotron-cascade-3-20261224/lightning-mtp-control.probe.json

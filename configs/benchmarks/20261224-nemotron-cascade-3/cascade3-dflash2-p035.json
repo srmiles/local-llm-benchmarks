@@ -1,0 +1,50 @@
+{
+  "name": "cascade3-dflash2-p035",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-24T01:20:32Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 475,
+      "tps_mean": 956.3,
+      "tps_median": 1051.8
+    },
+    "2000": {
+      "n": 1809,
+      "tps_mean": 1825.4,
+      "tps_median": 1846.1
+    },
+    "5000": {
+      "n": 4475,
+      "tps_mean": 1916.0,
+      "tps_median": 1937.2
+    },
+    "12000": {
+      "n": 10696,
+      "tps_mean": 2060.7,
+      "tps_median": 2060.5
+    }
+  },
+  "decode": {
+    "mean": 146.77,
+    "median": 150.44,
+    "min": 121.55,
+    "max": 151.99,
+    "stdev": 9.68,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 783.0,
+    "draft_tokens": 5355.0,
+    "accepted": 5188.0,
+    "acceptance_pct": 96.9,
+    "accepted_per_draft": 6.63
+  },
+  "peak_vram_mib": 21678.1,
+  "peak_vram_gib": 21.17
+}

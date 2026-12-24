@@ -1,0 +1,6 @@
+context ~71885 chars
+code   chat-sampling  temp=1.0  decode= 47.98 tok/s  acc=0.316  mean_len=2.13  (376/1191)  n_out=800
+code   code-sampling  temp=0.2  decode= 57.93 tok/s  acc=0.440  mean_len=2.75  (477/1084)  n_out=800
+prose  chat-sampling  temp=1.0  decode= 43.07 tok/s  acc=0.254  mean_len=1.75  (156/613)  n_out=462
+prose  code-sampling  temp=0.2  decode=  44.2 tok/s  acc=0.275  mean_len=1.81  (237/862)  n_out=649
+wrote /data/llm/benchmarks/nemotron-cascade-3-20261224/cascade3-dflash2-p035.probe.json

@@ -1,0 +1,16 @@
+== 2026-12-24T01:39:16Z holding gpu1.lock
+card2 empty (dev 1, 228 MiB)
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (lightning-solo-control) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T01:39:37Z lightning-solo-control healthy
+== 2026-12-24T01:40:46Z lightning-solo-control probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (lightning-mtp-control-r2) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T01:41:09Z lightning-mtp-control-r2 healthy
+== 2026-12-24T01:42:22Z lightning-mtp-control-r2 probe rc=0
+card2 empty (dev 1, 228 MiB)
+llamacpp-bench (cascade3-solo-r2) starting on :8020 card2 image=llama.cpp:sycl-f16-e339c7d31-clean
+== 2026-12-24T01:42:46Z cascade3-solo-r2 healthy
+== 2026-12-24T01:43:49Z cascade3-solo-r2 probe rc=0
+== 2026-12-24T01:43:52Z DONE
+== 2026-12-24T01:43:52Z teardown
