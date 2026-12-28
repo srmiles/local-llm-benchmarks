@@ -1,0 +1,110 @@
+{
+ "summary": {
+  "correct": 9,
+  "n": 10,
+  "tokens": 25769,
+  "s": 403.5
+ },
+ "rows": [
+  {
+   "q": "What is the remainder when 7^2026 is divided by 100?",
+   "want": "49",
+   "got": "49",
+   "ok": true,
+   "tokens": 1548,
+   "s": 24.2,
+   "finish": "stop",
+   "thought": 2798
+  },
+  {
+   "q": "How many positive divisors does 5040 have?",
+   "want": "60",
+   "got": "60",
+   "ok": true,
+   "tokens": 1393,
+   "s": 21.6,
+   "finish": "stop",
+   "thought": 2113
+  },
+  {
+   "q": "A fair die is rolled three times. How many of the 216 outcomes have a sum of 10?",
+   "want": "27",
+   "got": "27",
+   "ok": true,
+   "tokens": 4413,
+   "s": 69.4,
+   "finish": "stop",
+   "thought": 10314
+  },
+  {
+   "q": "What is the sum of all primes less than 50?",
+   "want": "328",
+   "got": null,
+   "ok": false,
+   "tokens": 6000,
+   "s": 95.0,
+   "finish": "length",
+   "thought": 11756
+  },
+  {
+   "q": "How many trailing zeros does 125! have?",
+   "want": "31",
+   "got": "31",
+   "ok": true,
+   "tokens": 1771,
+   "s": 27.6,
+   "finish": "stop",
+   "thought": 4445
+  },
+  {
+   "q": "How many ways can 8 people be split into two unlabeled teams of 4?",
+   "want": "35",
+   "got": "35",
+   "ok": true,
+   "tokens": 1797,
+   "s": 27.9,
+   "finish": "stop",
+   "thought": 5582
+  },
+  {
+   "q": "Find the smallest positive integer n such that n is 2 mod 3, 3 mod 5 and 2 mod 7.",
+   "want": "23",
+   "got": "23",
+   "ok": true,
+   "tokens": 1628,
+   "s": 25.3,
+   "finish": "stop",
+   "thought": 2811
+  },
+  {
+   "q": "What does this Python print? print(sum(i*i for i in range(1, 21) if i % 3 == 0))",
+   "want": "819",
+   "got": "819",
+   "ok": true,
+   "tokens": 2690,
+   "s": 42.0,
+   "finish": "stop",
+   "thought": 5610
+  },
+  {
+   "q": "How many integers from 1 to 1000 inclusive are divisible by 6 or 8 but not by both?",
+   "want": "209",
+   "got": "209",
+   "ok": true,
+   "tokens": 2543,
+   "s": 39.6,
+   "finish": "stop",
+   "thought": 5266
+  },
+  {
+   "q": "A triangle has sides 13, 14 and 15. What is its area?",
+   "want": "84",
+   "got": "84",
+   "ok": true,
+   "tokens": 1986,
+   "s": 30.9,
+   "finish": "stop",
+   "thought": 4472
+  }
+ ]
+}

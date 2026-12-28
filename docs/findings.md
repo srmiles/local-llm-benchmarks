@@ -462,3 +462,10 @@ Numbered findings accumulated over the stack's build-out. Referenced from the ma
     - **Rule: avoid NVFP4 GGUFs on the B60 under llama.cpp SYCL.** Scaled tensors (`.scale`) go to the CPU. Unscaled ones run on the GPU, but without the reordered layout Q4_0 and Q8_0 get (`ggml-sycl.cpp:4368-4382`) and without XMX. Use a Q4_0 / Q8_0 file, or fold it first. Newer upstream builds were not checked.
     - This is a llama.cpp limit, not a card limit: b70-serve runs Inkling 2 Mini's NVFP4 release at 70.8 tok/s on a B60, against 14.4 here (that gap also includes #69's missing kernels).
     - [Write-up.](../models/tested/nemotron-3.5-lightning-30b-a3b.md)
+
+79. **Nemotron-Labs Dory 2.0 4B (`dory2`, looped gated-delta hybrid) needs a SYCL patch to run on the GPU: with it, 2 loops give 46.0 tok/s at Q8_0 and 57.4 at Q4_K_M; without it, 26.0 and a fifth of the prefill (346 vs 1,749 tok/s @ 12K, Q8_0).**
+    - PR ggml-org/llama.cpp#32766 blocks gated-delta nets with unequal key/value widths (Dory: 64/32) on every backend except CPU, CUDA and Metal (`ggml_backend_dev_supports_op` in `ggml-backend.cpp`). The [patch](../configs/benchmarks/20261228-dory2/0001-sycl-rectangular-gated-delta-net-64x32.patch) adds the shape to the SYCL kernel; 103/103 supported op tests pass.
+    - Loops cost decode: 66.2 / 46.0 / 28.5 tok/s at 1 / 2 / 4 loops (Q8_0). On ten short maths questions they saved 13 % and 21 % of the tokens, so total time still rose (404 / 503 / 731 s). Accuracy was not measured in any useful way.
+    - **Build trick:** the bench image contains the whole oneAPI toolchain. Mount a source tree from `/srv/fast` into it, build there, then `COPY` the 180 MB of binaries onto that image. The build took about 10 minutes and hardly touched the root disk, which is 99 % full.
+    - **Rule:** `GGML_SCHED_DEBUG=2` prints several graphs per load. Read "splits =" from `sched_reserve`, not the number of CPU split lines.
+    - [Write-up.](../models/tested/2026-12-28-nemotron-labs-dory-2.md)

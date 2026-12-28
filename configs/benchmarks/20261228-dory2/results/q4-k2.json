@@ -1,0 +1,50 @@
+{
+  "name": "q4-k2",
+  "port": 8020,
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "ts": "2026-12-28T14:07:53Z",
+  "load_seconds": 0.0,
+  "prefill": {
+    "500": {
+      "n": 473,
+      "tps_mean": 1365.8,
+      "tps_median": 1432.5
+    },
+    "2000": {
+      "n": 1807,
+      "tps_mean": 1726.9,
+      "tps_median": 1755.0
+    },
+    "5000": {
+      "n": 4475,
+      "tps_mean": 1742.2,
+      "tps_median": 1755.6
+    },
+    "12000": {
+      "n": 10696,
+      "tps_mean": 1751.7,
+      "tps_median": 1751.7
+    }
+  },
+  "decode": {
+    "mean": 57.24,
+    "median": 57.42,
+    "min": 54.61,
+    "max": 57.58,
+    "stdev": 0.65,
+    "n": 20
+  },
+  "spec": {
+    "drafts": 0.0,
+    "draft_tokens": 0.0,
+    "accepted": 0.0,
+    "acceptance_pct": null,
+    "accepted_per_draft": null
+  },
+  "peak_vram_mib": 7117.7,
+  "peak_vram_gib": 6.95
+}
