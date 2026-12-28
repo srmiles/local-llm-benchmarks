@@ -1,0 +1,34 @@
+== 2026-12-28T13:24:25Z holding gpu1.lock
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (q8-k2) starting on :8020 card2 image=llama.cpp:sycl-f16-pr32766-dory-rectgdn
+== 2026-12-28T13:24:32Z q8-k2 healthy
+== 2026-12-28T13:28:05Z q8-k2 harness rc=0
+== 2026-12-28T13:29:30Z q8-k2 probe rc=0
+== 2026-12-28T13:38:34Z q8-k2 reason rc=0 {'correct': 10, 'n': 10, 'tokens': 22538, 's': 544.2}
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (q8-k1) starting on :8020 card2 image=llama.cpp:sycl-f16-pr32766-dory-rectgdn
+== 2026-12-28T13:38:44Z q8-k1 healthy
+== 2026-12-28T13:40:54Z q8-k1 harness rc=0
+== 2026-12-28T13:41:47Z q8-k1 probe rc=0
+== 2026-12-28T13:48:31Z q8-k1 reason rc=0 {'correct': 9, 'n': 10, 'tokens': 25769, 's': 403.5}
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (q8-k4) starting on :8020 card2 image=llama.cpp:sycl-f16-pr32766-dory-rectgdn
+== 2026-12-28T13:48:40Z q8-k4 healthy
+== 2026-12-28T13:53:27Z q8-k4 harness rc=0
+== 2026-12-28T13:55:26Z q8-k4 probe rc=0
+== 2026-12-28T14:07:37Z q8-k4 reason rc=0 {'correct': 10, 'n': 10, 'tokens': 20443, 's': 730.8}
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (q4-k2) starting on :8020 card2 image=llama.cpp:sycl-f16-pr32766-dory-rectgdn
+== 2026-12-28T14:07:53Z q4-k2 healthy
+== 2026-12-28T14:10:19Z q4-k2 harness rc=0
+== 2026-12-28T14:11:29Z q4-k2 probe rc=0
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (q4-k1) starting on :8020 card2 image=llama.cpp:sycl-f16-pr32766-dory-rectgdn
+== 2026-12-28T14:11:39Z q4-k1 healthy
+== 2026-12-28T14:13:21Z q4-k1 harness rc=0
+card2 empty (dev 1, 415 MiB)
+llamacpp-bench (q4-k4) starting on :8020 card2 image=llama.cpp:sycl-f16-pr32766-dory-rectgdn
+== 2026-12-28T14:13:30Z q4-k4 healthy
+== 2026-12-28T14:17:37Z q4-k4 harness rc=0
+== 2026-12-28T14:17:40Z DONE
+== 2026-12-28T14:17:40Z teardown
